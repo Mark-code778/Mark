@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#222}</style>
+<script type="importmap">{"imports":{"three":"./three/three.module.js","three/addons/":"./three/addons/"}}</script></head><body>
+<script type="module">
+// Просмотр модели-кандидата с трёх сторон (для проверки качества перед добавлением в ролик)
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search);
+const W=1800,H=760;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.toneMapping=THREE.AgXToneMapping;r.setScissorTest(true);
+document.body.appendChild(r.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8d99a8);
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+const sun=new THREE.DirectionalLight(0xffe8cc,3);sun.position.set(4,8,5);scene.add(sun);
+const g=await new GLTFLoader().loadAsync(q.get('m'));
+const o=g.scene;scene.add(o);
+const info={meshes:0,tris:0,skinned:0,bones:[],anims:g.animations.map(a=>a.name+':'+a.duration.toFixed(1))};
+o.traverse(c=>{if(c.isMesh){info.meshes++;info.tris+=(c.geometry.index?c.geometry.index.count:c.geometry.attributes.position.count)/3;if(c.isSkinnedMesh)info.skinned++;}if(c.isBone&&info.bones.length<80)info.bones.push(c.name)});
+if(g.animations.length&&q.get('anim')){const mx=new THREE.AnimationMixer(o);mx.clipAction(g.animations[0]).play();mx.update(+q.get('anim'));}
+o.updateMatrixWorld(true);
+const box=new THREE.Box3().setFromObject(o);const sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+info.size=sz.toArray().map(v=>+v.toFixed(2));
+const R=Math.max(sz.x,sz.y,sz.z);
+const views=(q.get('views')||'0,90,35').split(',').map(Number);
+const cam=new THREE.PerspectiveCamera(30,(W/views.length)/H,R/100,R*20);
+views.forEach((deg,i)=>{const a=deg*Math.PI/180;const d=R*2.1;
+cam.position.set(c.x+Math.sin(a)*d,c.y+R*0.25,c.z+Math.cos(a)*d);cam.lookAt(c);
+const w=W/views.length;r.setViewport(i*w,0,w,H);r.setScissor(i*w,0,w,H);r.render(scene,cam);});
+window.info=info;window.done=true;
+</script></body></html>

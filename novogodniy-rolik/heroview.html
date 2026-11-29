@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111}</style>
+<script type="importmap">{"imports":{"three":"./three/three.module.js","three/addons/":"./three/addons/"}}</script></head><body>
+<script type="module">
+// Фото героев с трёх сторон: ?who=tree|girl&views=0,90,35
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {buildTree, buildGirl} from './src/heroes.js';
+const q=new URLSearchParams(location.search), who=q.get('who')||'tree';
+const views=(q.get('views')||'0,90,35').split(',').map(Number);
+const W=1800,H=760, w=W/views.length;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.toneMapping=THREE.AgXToneMapping;r.toneMappingExposure=+(q.get('exp')||1.1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x1d2a44);scene.fog=new THREE.Fog(0x1d2a44,14,40);
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.35;
+scene.add(new THREE.HemisphereLight(0x8fa6d8,0x3a3f55,0.8));
+const key=new THREE.DirectionalLight(0xffc89a,2.2);key.position.set(-4,5,3);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-4,right:4,top:6,bottom:-1,near:0.5,far:20});key.shadow.bias=-0.0005;scene.add(key);
+const rim=new THREE.DirectionalLight(0x9ab8ff,1.6);rim.position.set(3,3,-5);scene.add(rim);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshStandardMaterial({color:0xdfe6f2,roughness:0.9}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+let obj,center,dist;
+if(who==='tree'){obj=buildTree();obj.userData.update(1.3,+(q.get('ig')||1),0);center=new THREE.Vector3(0,2.5,0);dist=10;}
+else{obj=buildGirl();const pose=q.get('pose');if(pose==='push')obj.userData.pose({lPush:0.9,lean:0.3,armSpread:0.9,lArm:0.3,rArm:-0.2,look:0.1});
+ center=new THREE.Vector3(0,0.8,0);dist=3.6;}
+scene.add(obj);
+const cam=new THREE.PerspectiveCamera(30,w/H,0.05,100);
+const comp=new EffectComposer(r);comp.setSize(W,H);
+const rp=new RenderPass(scene,cam);comp.addPass(rp);
+const bloom=new UnrealBloomPass(new THREE.Vector2(w,H),0.28,0.4,1.4);comp.addPass(bloom);comp.addPass(new OutputPass());
+// рендерим каждую точку отдельно и склеиваем на 2D-холсте
+const out=document.createElement('canvas');out.width=W;out.height=H;const g=out.getContext('2d');
+r.setSize(w,H);comp.setSize(w,H);
+views.forEach((deg,i)=>{const a=deg*Math.PI/180;cam.aspect=w/H;cam.updateProjectionMatrix();
+ const yUp=+(q.get('yup')||0.25);cam.position.set(Math.sin(a)*dist,center.y+dist*yUp*0.4,Math.cos(a)*dist);cam.lookAt(center);
+ comp.render();g.drawImage(r.domElement,i*w,0);});
+document.body.innerHTML='';document.body.appendChild(out);
+window.info={ok:true};window.done=true;
+</script></body></html>

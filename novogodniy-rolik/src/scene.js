@@ -10,6 +10,7 @@ import { Font } from 'three/addons/loaders/FontLoader.js';
 import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { buildTree, buildGirl, rng, clamp, smooth, smoother } from './heroes.js';
+import { buildHelena } from './helena.js';
 
 const FPS = 30, FRAMES = 300, W = 1920, H = 1080;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -25,7 +26,7 @@ export const T = { rise: 1.506, ice: 3.034, orbit: 4.18, flash: 7.618, title: 8.
 export const st = {
   exposure: 1, fog: 1, snowfall: 1, treeLights: 1, starGlow: 1, sunset: 1, bloom: 1, dof: 1, vignette: 1, grain: 1,
   iceShine: 1, lamps: 1, warmth: 1,
-  text: 'С новым\nнаступающим!', font: 'Lobster', size: 1,
+  text: 'С наступающим\nНовым годом!', font: 'Lobster', size: 1,
 };
 
 export async function createScene(opts = {}) {
@@ -162,11 +163,11 @@ export async function createScene(opts = {}) {
 
   // ---------- герои ----------
   const tree = buildTree(); scene.add(tree);
-  const girl = buildGirl(); scene.add(girl);
+  const girl = opts.girlUrl === false ? buildGirl() : await buildHelena(opts.girlUrl || base + 'modeli/helena.glb'); scene.add(girl);
   girl.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
 
   // путь девочки
-  const path = new THREE.CatmullRomCurve3([V(-2.6, 0, 18.5), V(-0.8, 0, 12), V(1.2, 0, 7), V(3.4, 0, 3.0), V(4.2, 0, -0.6), V(2.6, 0, -3.6), V(-0.6, 0, -4.4), V(-3.4, 0, -2.8), V(-4.1, 0, 0.4), V(-3.7, 0, 2.6), V(-3.0, 0, 4.0)], false, 'centripetal');
+  const path = new THREE.CatmullRomCurve3([V(-2.6, 0, 18.5), V(-0.8, 0, 12), V(1.2, 0, 7), V(3.4, 0, 3.0), V(4.2, 0, -0.6), V(2.6, 0, -3.6), V(-0.6, 0, -4.4), V(-3.4, 0, -2.8), V(-4.3, 0, 0.4), V(-4.6, 0, 2.3), V(-4.6, 0, 3.6)], false, 'centripetal');
   const PL = path.getLength();
   const T_STOP = 8.55;
   const speedAt = (t) => t < T.ice ? 4.2 : t < 5.2 ? lerp(4.2, 5.0, smooth(T.ice, 3.6, t)) : lerp(5.0, 0, smooth(5.2, T_STOP, t));

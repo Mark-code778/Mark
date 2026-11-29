@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { createScene } from './scene.js';
 
-export async function initPanel({ fontData, audio, systemFonts } = {}) {
-  const S = await createScene({ base: './', fontData, systemFonts });
+export async function initPanel({ fontData, audio, systemFonts, girlUrl } = {}) {
+  const S = await createScene({ base: './', fontData, systemFonts, girlUrl });
   document.body.appendChild(S.renderer.domElement);
   const st = S.st;
   const knob = (name, key, min = 0, max = 2.5, step = 0.05) => ({ name, type: 'range', min, max, step, get: () => st[key], set: (v) => { st[key] = v; } });

@@ -15,8 +15,8 @@ panel = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta nam
 open(os.path.join(ROOT, 'panel.html'), 'w', encoding='utf-8').write(panel)
 
 # 2) один файл: модули склеены, шрифты и звук внутри
-heroes = rd('src/heroes.js')
-scene = rd('src/scene.js').replace("import { buildTree, buildGirl, rng, clamp, smooth, smoother } from './heroes.js';\n", '').replace('const lerp = (a, b, t) => a + (b - a) * t;\n', '')
+heroes = rd('src/heroes.js') + '\n' + rd('src/helena.js').replace('const V = (x, y, z) => new THREE.Vector3(x, y, z);\n', '').replace("import * as THREE from 'three';\n", '')
+scene = rd('src/scene.js').replace("import { buildTree, buildGirl, rng, clamp, smooth, smoother } from './heroes.js';\n", '').replace('const lerp = (a, b, t) => a + (b - a) * t;\n', '').replace("import { buildHelena } from './helena.js';\n", '')
 init = rd('src/panel-init.js').replace("import { createScene } from './scene.js';\n", '')
 def strip_three_import(code):  # оставляем импорты three, убираем дубль 'import * as THREE'
     return code
@@ -40,7 +40,7 @@ single = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta na
 <script type="module">
 {code}
 const fontData = {{ {fd} }};
-await initPanel({{ fontData, systemFonts: false, audio: [{', '.join(aud)}] }});
+await initPanel({{ fontData, systemFonts: false, girlUrl: 'data:model/gltf-binary;base64,{base64.b64encode(open(os.path.join(ROOT, 'modeli', 'helena.glb'), 'rb').read()).decode()}', audio: [{', '.join(aud)}] }});
 </script>
 <script>{editor}</script></body></html>'''
 out = os.path.join(ROOT, 'novogodniy_rolik.html')

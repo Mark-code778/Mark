@@ -100,6 +100,7 @@ function drawObj(g, ob, t, info, figs) {
   if (pwA > 0.01) power(g, X, Y - (ob.ph || 40) * s, (ob.pr || 60) * s, t, pwA, 7);
   const fn = OBJ[ob.o]; if (!fn) { g.restore(); return; }
   const extra = {}; for (const k2 of ['open', 'level', 'k', 'a', 'mv', 'bend', 'fist', 'circle', 'drip', 'h', 'tilt']) if (Array.isArray(ob[k2]) && Array.isArray(ob[k2][0])) extra[k2] = key(t, ob[k2]);
+  if (Array.isArray(ob.label) && Array.isArray(ob.label[0])) { let L = ob.label[0][1]; for (const [tk, v] of ob.label) if (t >= tk) L = v; extra.label = L; }
   fn(g, X, Y, s, { ...ob, ...extra, rot, t });
   g.restore();
 }
@@ -109,7 +110,7 @@ function overlays(g, t, info, cam, M) {
   const ui = S().ui, CX = E.W / 2, GY = GROUND();
   if (info.dim) layer(g, cam, 1, (g) => { for (const d of [].concat(info.dim)) UI.dimension(g, t, { x1: CX + d.x1, y1: GY - d.y1, x2: CX + d.x2, y2: GY - d.y2, str: d.str, start: d.at || 0 }); });
   if (info.call) layer(g, cam, 1, (g) => { for (const c of [].concat(info.call)) { const p = ease.out(prog(t, c.at || 0, (c.at || 0) + 0.5)); if (p <= 0) continue; const ax = CX + c.p[0], ay = GY - c.p[1], tx = CX + c.to[0], ty = GY - c.to[1]; circle(g, ax, ay, 7, ui.cream); seg(g, [[ax, ay], [lerp(ax, tx, p), lerp(ay, ty, p)]], 3, alpha(ui.cream, 0.85)); const w = Math.min(c.w || 360, 900), h = 64, bx = clamp(tx, w / 2 + 40, E.W - w / 2 - 40); rr(g, bx - w / 2, ty - h / 2, w, h, 14); g.fillStyle = alpha('#120e18', 0.78 * p); g.fill(); fitText(g, c.str, bx, ty, w - 24, h - 10, { color: c.color || ui.gold, alpha: p }); } });
-  if (info.badge) { const b = info.badge; const a = ease.out(prog(t, b.at || 0, (b.at || 0) + 0.4)) * clamp((info.dur - t) / 0.3); const str = Array.isArray(b.str) ? at(b.str, t, '') : b.str; if (a > 0) UI.badge(g, { str, a, color: b.color || ui.gold }); }
+  if (info.badge) { const b = info.badge; const a = ease.out(prog(t, b.at || 0, (b.at || 0) + 0.4)) * clamp((info.dur - t) / 0.3); const str = Array.isArray(b.str) ? at(b.str, t, '') : b.str; if (a > 0) { const col = b.color || ui.gold, sz = V(38, 44); g.save(); g.globalAlpha *= a; g.font = `900 ${sz}px ${FONTS.ui}`; const tw = Math.min(g.measureText(str).width, E.W * 0.42); const bw = tw + 56, bh = sz * 1.7, bx = E.W - V(60, 50) - bw, by = V(110, 150) - bh / 2; rr(g, bx, by, bw, bh, 14); g.fillStyle = 'rgba(10,10,22,.72)'; g.fill(); g.strokeStyle = alpha(col, 0.7); g.lineWidth = 2.5; g.stroke(); fitText(g, str, bx + bw / 2, by + bh / 2, bw - 36, bh - 10, { color: col }); g.restore(); } }
   if (info.timer) { const m = info.timer, k = prog(t, m.t0 ?? 0, m.t1 ?? info.dur), v = lerp(m.from, m.to, m.ease === false ? k : ease.inOut(k)); const a = ease.out(prog(t, m.t0 ?? 0, (m.t0 ?? 0) + 0.3)); UI.readout(g, { label: m.label || null, value: (m.dec ? v.toFixed(m.dec) : Math.round(v).toLocaleString('ru-RU')) + (m.suf || ''), x: m.x ?? V(140, 90), y: m.y ?? E.H - V(190, 620), a, color: m.color || ui.gold, size: m.size || V(56, 60) }); }
   if (info.read) { for (const r of [].concat(info.read)) { const a = ease.out(prog(t, r.at || 0, (r.at || 0) + 0.35)) * clamp((info.dur - t) / 0.3); if (a > 0) UI.readout(g, { label: r.label || null, value: r.value, x: r.x ?? V(140, 90), y: r.y ?? E.H - V(190, 620), a, color: r.color || ui.gold, size: r.size || V(56, 60), align: r.align || 'left' }); } }
   if (info.big) { for (const b of [].concat(info.big)) { if (t < (b.at || 0) || t > (b.until ?? info.dur)) continue; UI.bigLine(g, t - (b.at || 0), { str: b.str, dur: (b.until ?? info.dur) - (b.at || 0), y: b.y ?? E.H * (b.top ? 0.2 : 0.5), size: b.size || V(84, 76), color: b.color === 'red' ? ui.accent : b.color === 'cream' ? ui.cream : b.color || ui.gold }); } }
@@ -158,7 +159,7 @@ TPL.st = (g, t, info) => {
 };
 TPL.face = (g, t, info) => {
   const setFn = SETS[info.set || 'void'];
-  const so = { ...(info.so || {}) };
+  const so = { ...(info.so || {}) }; for (const k2 in so) if (Array.isArray(so[k2]) && Array.isArray(so[k2][0])) so[k2] = key(t, so[k2]);
   let res; blurLayer(g, info.blur ?? 14, (g) => { res = setFn(g, t, info.bcam || { z: 1.6, x: info.bx || 0, y: info.by || -160 }, so); }); veil(g, '#120a10', info.veil ?? 0.35);
   const M = res?.M || mood('dusk'), of = WHO[info.w] || WHO.A;
   const r = (info.r || V(300, 330)) * (1 + (info.zoom ?? 0.04) * ease.inOut(t / info.dur));
@@ -183,7 +184,7 @@ TPL.face = (g, t, info) => {
 };
 TPL.line = (g, t, info) => {
   const setFn = SETS[info.set || 'void'];
-  blurLayer(g, info.blur ?? 12, (g) => setFn(g, t, { z: 1.3 + 0.05 * t, x: info.bx || 0, y: info.by || -100 }, info.so || {})); veil(g, '#0c0810', info.veil ?? 0.45);
+  blurLayer(g, info.blur ?? 12, (g) => setFn(g, t, { z: 1.3 + 0.05 * t, x: info.bx || 0, y: info.by || -100 }, Object.fromEntries(Object.entries(info.so || {}).map(([k2, v]) => [k2, Array.isArray(v) && Array.isArray(v[0]) ? key(t, v) : v])))); veil(g, '#0c0810', info.veil ?? 0.45);
   const ui = S().ui;
   const lines = [].concat(info.str);
   const gap = V(110, 120), y0 = E.H / 2 - ((lines.length - 1) * gap) / 2;
@@ -195,7 +196,7 @@ TPL.title = (g, t, info) => {
   const cam = { z: 1.02 + 0.05 * t / info.dur, x: -20 * t / info.dur };
   SETS[info.set || 'kremlinNight'](g, t, cam, { fireworks: true, ...(info.so || {}) }); veil(g, '#0c0810', 0.4);
   UI.titleCard(g, t, { lines: info.lines || ['ТОТ САМЫЙ НОВЫЙ ГОД,', 'КОТОРЫЙ МЫ НИКОГДА НЕ ЗАБУДЕМ'], dur: info.dur });
-  FX.snow(g, t, { count: 80, speed: 40 });
+  if (info.snow) FX.snow(g, t, { count: 80, speed: 40 });
 };
 TPL.q = (g, t, info) => {
   const ui = S().ui;
@@ -224,7 +225,7 @@ TPL.sub = (g, t, info) => {
 };
 TPL.endcard = (g, t, info) => {
   g.fillStyle = linGrad(g, 0, 0, 0, E.H, ['#120c1e', '#2a1a2e', '#4a2a2a']); g.fillRect(-E.W, -E.H, E.W * 3, E.H * 3); glow(g, E.W / 2, E.H * 0.95, E.W * 0.5, '#ff9a5a', 0.35); power(g, E.W / 2, E.H * 0.3, 380, t, 0.45, 8);
-  UI.titleCard(g, t, { lines: info.lines || ['С НАСТУПАЮЩИМ', 'НОВЫМ ГОДОМ!'], dur: info.dur + 10, y: E.H * 0.32 }); FX.snow(g, t, { count: 90, speed: 40 });
+  UI.titleCard(g, t, { lines: info.lines || ['ДО ВСТРЕЧИ В НОВОМ ВЫПУСКЕ', 'ЧТО ЕСЛИ…'], dur: info.dur + 10, y: E.H * 0.32 });
   const n = CAST.length, gap = V(170, 120);
   CAST.forEach((of, i) => { const k = ease.out(prog(t, 0.3 + i * 0.1, 0.8 + i * 0.1)); const x = E.W / 2 + (i - (n - 1) / 2) * gap, y = E.H - V(60, 300); const ps = posesAt(t, [[0, 'relaxed'], [0.9 + i * 0.1, 'wave']]); drawFigure(g, { x, y: y + (1 - k) * 40, s: V(0.95, 1.0), facing: 1, outfit: of, pose: breathe(ps, t, 1, i), expr: 'happy', alpha: k, rim: { color: '#ffb070', dir: [0, -1] } }); { const [hx, hy, hr] = headPos({ x, y: y + (1 - k) * 40, s: V(0.95, 1.0), pose: ps }); if (of.moustache && !of.santa) OBJ.moustache(g, hx + hr * 0.34, hy + hr * 0.22, hr); headExtras(g, of, hx, hy, hr, 1, false, {}); } });
 };

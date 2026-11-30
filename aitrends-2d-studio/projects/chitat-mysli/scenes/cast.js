@@ -1,22 +1,27 @@
-// cast.js — «Тот самый Новый год». Все взрослые одного роста (s общий), дети — kid: true (ниже).
-export const ARTEM = { top: 'hoodie', color: '#ee7a2b', head: 'none', legs: '#2e3448' };                         // Тёма — оранжевое худи
-export const LEHA = { top: 'hoodie', color: '#2f6fe0', head: 'none', legs: '#2b2b33' };                          // Лёха в обычной одежде — синее худи
-export const LEHA_DM = { top: 'trench', color: '#c8322a', legs: '#2f6fe0', head: 'none', santa: true, hoodBlue: true }; // Лёха — Дед Мороз: красный халат, синие штаны и капюшон
-export const MAMA = { top: 'dress', color: '#c24f7c', head: 'bun', apron: true };
+// cast.js — «Что если ты можешь читать мысли». Все взрослые одного роста (общий масштаб), ребёнок — kid: true (ниже).
+export const ARTEM = { top: 'hoodie', color: '#ee7a2b', head: 'none', legs: '#2e3448' };                 // Тёма — оранжевое худи
+export const LEHA = { top: 'hoodie', color: '#2f6fe0', head: 'none', legs: '#2b2b33' };                  // Лёха — синее худи
+export const MAMA = { top: 'dress', color: '#c24f7c', head: 'bun' };
 export const PAPA = { top: 'tshirt', color: '#6f8f45', head: 'none', legs: '#34405a' };
-export const BABA = { top: 'dress', color: '#8a5ad6', head: 'none', platok: '#d9534f' };                        // бабушка — фиолетовое платье, красный платок
-export const DED = { top: 'tracksuit', color: '#7a5a3a', color2: '#d9c9a8', head: 'none', legs: '#3a3a44', moustache: true, ushanka: false };
-export const TRACTOR = { top: 'trench', color: '#8b6b4a', head: 'none', legs: '#2a2a33', ushanka: '#5a4636' };   // тракторист — тулуп и ушанка
-export const KID = { top: 'dress', color: '#e8f2ff', head: 'none', kid: true, snowflake: true };                // дети-снежинки
-export const KID2 = { top: 'tshirt', color: '#5fbf7a', head: 'beanie', headColor: '#e2394f', kid: true };       // ребёнок во дворе
-export const KID3 = { top: 'tshirt', color: '#f2c21a', head: 'beanie', headColor: '#3a6ea5', kid: true };
-export const CHEF = { top: 'labcoat', head: 'none', chef: true, moustache: true };                                // Люсьен Оливье
-export const PETR = { top: 'suit', color: '#2f5a3a', color2: '#c0392b', head: 'curly', moustache: true };        // Пётр I
-export const SNEG = { top: 'dress', color: '#7fc8ff', head: 'none', kokoshnik: true };                          // Снегурочка
-export const OSTR = { top: 'suit', color: '#3a3540', color2: '#ffffff', head: 'none', beard: '#8b6b4a' };        // Островский
-export const MECH = { top: 'tracksuit', color: '#3a4a6a', color2: '#e1b12c', head: 'none', ushanka: '#3a3a44' };
+export const BABA = { top: 'dress', color: '#8a5ad6', head: 'none', platok: '#d9534f' };
+export const DED = { top: 'tracksuit', color: '#7a5a3a', color2: '#d9c9a8', head: 'none', legs: '#3a3a44', moustache: true };
+export const BEIGE = { top: 'trench', color: '#c8b08a', head: 'bun' };                                   // женщина в бежевом пальто
+export const BRIEF = { top: 'suit', color: '#2f3a52', color2: '#c0392b', head: 'none' };                 // мужчина с портфелем / в костюме
+export const STUD = { top: 'hoodie', color: '#5a6a7a', head: 'spiky', headphones: true };                // студент в наушниках
+export const OLDY = { top: 'dress', color: '#6a6a8a', head: 'none', platok: '#9aa0b0' };                // бабушка в метро
+export const GIRL = { top: 'tshirt', color: '#e86aa6', head: 'ponytail' };                               // девушка с телефоном
+export const SELLER = { top: 'tshirt', color: '#3fb0a5', head: 'bun' };                                  // продавщица
+export const STRICT = { top: 'suit', color: '#5a3a5a', color2: '#e8e0f0', head: 'bun', face: 'glasses' };// строгая женщина
+export const SOSED = { top: 'dress', color: '#3fb950', head: 'ponytail' };                               // соседка
+export const COLL = { top: 'tshirt', color: '#d9b43a', head: 'curly' };                                  // коллега
+export const GUARD = { top: 'suit', color: '#1e2230', color2: '#3a6ea5', head: 'cap', headColor: '#1e2230' };// охранник
+export const CLEAN = { top: 'tracksuit', color: '#4a8a6a', color2: '#ffffff', head: 'bun' };              // уборщица
+export const MOM2 = { top: 'trench', color: '#a04a4a', head: 'ponytail' };                               // мама мальчика
+export const BOY = { top: 'tshirt', color: '#f2c21a', head: 'none', kid: true };                         // пропавший мальчик
+export const SCI = { top: 'labcoat', face: 'glasses', head: 'none' };
+export const POK1 = { top: 'tshirt', color: '#8a5ad6', head: 'capBack', headColor: '#8a5ad6' };
+export const POK2 = { top: 'tshirt', color: '#5fa86a', head: 'none' };                                   // парень с дочкой
 export const MAN = { top: 'none' };
-
-export const WHO = { A: ARTEM, L: LEHA, Z: LEHA_DM, M: MAMA, P: PAPA, B: BABA, D: DED, T: TRACTOR, K: KID, Q: KID2, U: KID3, O: CHEF, I: PETR, S: SNEG, R: OSTR, N: MECH, X: MAN };
-export const CAST = [ARTEM, LEHA_DM, MAMA, PAPA, BABA, DED];
-export const POWER = '#ffd47e';   // «волшебное» тёплое свечение (новогоднее чудо)
+export const WHO = { A: ARTEM, L: LEHA, M: MAMA, P: PAPA, B: BABA, D: DED, W: BEIGE, Y: BRIEF, U: STUD, O: OLDY, G: GIRL, S: SELLER, T: STRICT, N: SOSED, C: COLL, R: GUARD, E: CLEAN, Q: MOM2, K: BOY, H: SCI, J: POK1, F: POK2, X: MAN };
+export const CAST = [ARTEM, LEHA, MAMA, PAPA, BABA, DED];
+export const POWER = '#7fe8ff';   // цвет телепатии — холодное бирюзовое свечение

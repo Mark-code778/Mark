@@ -3,6 +3,7 @@ import { E, V, S, clamp, lerp, ease, prog, key, alpha, seg, circle, ring, rr, po
 import { POSES } from '/engine/rig2d.js';
 import * as UI from '/engine/ui2d.js';
 import { OBJ, fitText, power } from './objs.js';
+import { NY } from './ny.js';
 import { POWER } from '../cast.js';
 
 const C = () => S().ui.blueprint, GOLD = () => S().ui.gold, RED = () => S().ui.accent, CREAM = () => S().ui.cream;
@@ -22,6 +23,70 @@ function head(g, x, y, r, o = {}) {
 }
 
 export const BP = {
+  // внутренний голос: голова со словами vs голова с картинками
+  voice(g, t, info) {
+    const L = E.W * 0.3, R = E.W * 0.7, y = E.H * 0.5;
+    head(g, L, y, 150, {}); head(g, R, y, 150, {});
+    const words = ['КУПИТЬ ХЛЕБ', 'ОН НЕ ПРАВ', 'ЧТО НА УЖИН?'];
+    words.forEach((w, i) => { const a = fade(t, 0.3 + i * 0.5); tag(g, w, L, y - 260 - i * 0 + (i - 1) * 70 - 60, 300, 56, CREAM(), a); });
+    const k = fade(t, info.split ?? 2.2);
+    if (k > 0) { for (const [i, o] of [['mandarin', 0], ['cup', 1], ['ball', 2]].entries()) { g.save(); g.globalAlpha *= k; OBJ[o[0]](g, R - 120 + i * 120, y - 230, 1.6, { steam: false, t, r: 14 }); g.restore(); } }
+    tag(g, info.l1 || 'ВНУТРЕННИЙ ГОЛОС', L, y + 260, 420, 64, GOLD(), fade(t, 0.2)); tag(g, info.l2 || 'ОБРАЗЫ БЕЗ СЛОВ', R, y + 260, 420, 64, C(), k);
+  },
+  // 6000 смен мыслей в день — счётчик
+  switches(g, t, info) {
+    const x = E.W * 0.32, y = E.H * 0.5; head(g, x, y, 170, {});
+    for (let i = 0; i < 10; i++) { const ph = (t * 1.3 + i * 0.1) % 1; ring(g, x + Math.cos(i * 2.4) * 90, y - 30 + Math.sin(i * 2.4) * 50, 6 + ph * 30, 2.5, alpha(GOLD(), 1 - ph)); }
+    const v = Math.round(6000 * ease.inOut(prog(t, 0.4, info.dur ? Math.min(info.dur - 0.6, 3) : 3)));
+    fitText(g, (v >= 6000 ? '6000+' : String(v)), E.W * 0.68, E.H * 0.45, E.W * 0.4, 190, { color: GOLD(), glow: 14, glowColor: GOLD() });
+    fitText(g, 'СМЕН МЫСЛЕЙ ЗА ДЕНЬ', E.W * 0.68, E.H * 0.62, E.W * 0.4, 60, { color: '#dfe8ff' });
+  },
+  // два мозга синхронизируются
+  sync(g, t, info) {
+    const L = E.W * 0.27, R = E.W * 0.73, y = E.H * 0.42, k = ease.inOut(prog(t, info.at ?? 0.8, (info.at ?? 0.8) + 2.5));
+    head(g, L, y, 130, {}); head(g, R, y, 130, {});
+    const yy = E.H * 0.78; for (const [side, ph] of [[0, 0], [1, 1]]) { g.strokeStyle = side ? C() : GOLD(); g.lineWidth = 4; g.beginPath(); for (let i = 0; i <= 120; i++) { const x = E.W * 0.12 + i / 120 * E.W * 0.76; const p = lerp(side ? 1.7 : 0, 0, k); const v = Math.sin(i * 0.18 + t * 4 + p) * 26 + Math.sin(i * 0.07 + t * 2 + p * 0.6) * 14; i ? g.lineTo(x, yy + v + side * (1 - k) * 60 - 30 * (1 - k)) : g.moveTo(x, yy + v + side * (1 - k) * 60 - 30 * (1 - k)); } g.stroke(); }
+    for (let i = 0; i < 5; i++) { const u = ((t * 0.6 + i / 5) % 1); circle(g, lerp(L + 140, R - 140, u), y - 20 + Math.sin(u * Math.PI) * -40, 6, alpha('#ffffff', 0.7 * (1 - Math.abs(u - 0.5) * 2) + 0.2)); }
+    tag(g, info.lbl || 'МОЗГИ РАБОТАЮТ В ОДНОМ РИТМЕ', E.W / 2, E.H * 0.17, 760, 66, GOLD(), fade(t, info.lblAt ?? 2.0));
+  },
+  // большинство людей: «да» (навязчивые мысли)
+  yes(g, t, info) {
+    const k = ease.out(prog(t, 0.4, 2.0)), cx = E.W / 2, cy = E.H * 0.52, R = 220, frac = (info.frac ?? 0.94) * k;
+    circle(g, cx, cy, R, alpha(C(), 0.15)); g.fillStyle = GOLD(); g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); g.closePath(); g.fill(); circle(g, cx, cy, R * 0.55, '#0b1324');
+    tag(g, info.center || 'ДА', cx, cy, 200, 90, GOLD(), fade(t, 0.6)); tag(g, info.lbl || 'СТРАННЫЕ МЫСЛИ БЫВАЮТ ПОЧТИ У ВСЕХ', cx, E.H * 0.13, 860, 66, CREAM(), fade(t, 0.2));
+  },
+  // половина времени — не о том, что делаешь
+  wander(g, t, info) {
+    const k = ease.out(prog(t, 0.4, 1.8)), cx = E.W * 0.36, cy = E.H * 0.52, R = 220;
+    circle(g, cx, cy, R, alpha(C(), 0.18)); g.fillStyle = RED(); g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 0.47 * k * Math.PI * 2); g.closePath(); g.fill();
+    tag(g, '≈ ПОЛОВИНА ВРЕМЕНИ', E.W * 0.7, E.H * 0.4, 520, 66, RED(), fade(t, 1.0)); tag(g, info.lbl || 'МЫСЛИ ГДЕ-ТО БРОДЯТ', E.W * 0.7, E.H * 0.55, 520, 66, CREAM(), fade(t, 1.6));
+    if (info.self) { tag(g, 'О СЕБЕ', E.W * 0.7, E.H * 0.7, 360, 70, GOLD(), fade(t, 0.3)); tag(g, 'О ТЕБЕ — ЧУТЬ-ЧУТЬ', E.W * 0.7, E.H * 0.82, 460, 60, C(), fade(t, info.self)); }
+  },
+  // декодер мыслей: томограф -> программа -> смысл
+  decoder(g, t, info) {
+    const y = E.H * 0.55; OBJ.mri(g, E.W * 0.2, y + 160, 1.3, {}); tag(g, 'ТОМОГРАФ', E.W * 0.2, y + 220, 280, 56, C(), fade(t, 0.2));
+    arrow(g, E.W * 0.33, y, E.W * 0.45, y, ease.inOut(prog(t, 0.6, 1.4)), GOLD());
+    rr(g, E.W * 0.46, y - 110, 300, 220, 14); g.strokeStyle = GOLD(); g.lineWidth = 4; g.stroke(); for (let i = 0; i < 6; i++) seg(g, [[E.W * 0.48, y - 80 + i * 30], [E.W * 0.48 + 260 * (0.3 + 0.7 * Math.abs(Math.sin(t * 2 + i))), y - 80 + i * 30]], 6, alpha(GOLD(), 0.7));
+    tag(g, 'ПРОГРАММА', E.W * 0.46 + 150, y + 160, 300, 56, GOLD(), fade(t, 1.0));
+    arrow(g, E.W * 0.63, y, E.W * 0.72, y, ease.inOut(prog(t, 1.6, 2.2)), GOLD());
+    NY.thought(g, E.W * 0.84, y - 10, 1.4, { label: info.say || 'ПРИМЕРНО: «Я ИДУ ДОМОЙ…»', alpha: fade(t, 2.2), w: 260, h: 120 });
+    if (info.lbl) tag(g, info.lbl, E.W / 2, E.H * 0.14, 820, 66, info.red ? RED() : CREAM(), fade(t, info.lblAt ?? 0.3));
+  },
+  // насколько точно угадывают мысли: незнакомцы / друзья / внимательные
+  guess(g, t, info) {
+    const rows = [['НЕЗНАКОМЦЫ', 0.2, C()], ['БЛИЗКИЕ ДРУЗЬЯ', 0.38, CREAM()], ['КТО СПРАШИВАЕТ И СЛУШАЕТ', 0.6, GOLD()]], x0 = E.W * 0.12, w = E.W * 0.48;
+    rows.forEach(([lbl, v, col], i) => { const a = fade(t, (info.ats || [0.3, 1.6, 3.4])[i]); if (a <= 0) return; const y = E.H * (0.32 + i * 0.2); fitText(g, lbl, x0 + 260, y - 46, 520, 46, { color: col, alpha: a }); rr(g, x0, y - 16, w, 32, 16); g.fillStyle = alpha(col, 0.15); g.fill(); rr(g, x0, y - 16, Math.max(32, w * v * ease.out(prog(t, (info.ats || [0.3, 1.6, 3.4])[i], (info.ats || [0.3, 1.6, 3.4])[i] + 1))), 32, 16); g.fillStyle = col; g.fill(); });
+    tag(g, info.lbl || 'УГАДЫВАЮТ МЫСЛИ ДРУГ ДРУГА', E.W * 0.78, E.H * 0.5, 520, 70, GOLD(), fade(t, 0.2));
+  },
+  // «спроси дважды»
+  twice(g, t, info) {
+    const L = E.W * 0.25, R = E.W * 0.75, y = E.H * 0.68;
+    UI.lineFigure(g, { x: L, y: y + 150, s: 1.3, color: '#e8f0ff' }); UI.lineFigure(g, { x: R, y: y + 150, s: 1.3, facing: -1, color: '#e8f0ff' });
+    const steps = info.steps || [['КАК ТЫ?', 0.3, 0], ['НОРМАЛЬНО', 1.4, 1], ['НЕТ, ПРАВДА. КАК ТЫ?', 2.6, 0]];
+    steps.forEach(([str, at, who], i) => { const a = fade(t, at); if (a <= 0) return; g.save(); g.globalAlpha *= a; OBJ.bubble(g, who ? R - 160 : L + 200, E.H * (0.22 + i * 0.16), 1.3, { label: str, w: 340, h: 90, tail: who ? -1 : 1 }); g.restore(); });
+    if (info.lbl) tag(g, info.lbl, E.W / 2, E.H * 0.9, 640, 60, GOLD(), fade(t, info.lblAt ?? 3.4));
+  },
+
   // 11 часовых поясов: волна Нового года с востока на запад
   zones(g, t, info) {
     const n = 11, x0 = E.W * 0.06, w = E.W * 0.88, y0 = E.H * 0.3, h = E.H * 0.36, cw = w / n;

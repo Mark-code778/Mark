@@ -8,6 +8,7 @@ export function headExtras(g, of, hx, hy, r, f = 1, big = false, o = {}) {
   const fx = big ? 0 : f * r * 0.34;           // смещение «лица» в профиль
   if (of.hoodBlue && !big) { g.fillStyle = '#2f6fe0'; g.beginPath(); g.ellipse(hx - f * r * 0.55, hy + r * 1.05, r * 0.7, r * 0.42, -0.3 * f, 0, 7); g.fill(); }
   if (of.hoodBlue && big) { g.fillStyle = '#2f6fe0'; g.beginPath(); g.ellipse(hx, hy + r * 1.25, r * 0.95, r * 0.35, 0, 0, 7); g.fill(); }
+  if (of.headphones) { const r2 = r * 1.12; g.strokeStyle = '#22252e'; g.lineWidth = r * 0.16; g.beginPath(); g.arc(hx, hy, r2, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); for (const sx of (big ? [-1, 1] : [-f])) { rr(g, hx + sx * r * 0.95 - r * 0.2, hy - r * 0.25, r * 0.4, r * 0.55, r * 0.15); g.fillStyle = '#e2394f'; g.fill(); } }
   if (of.santa) {
     const tilt = o.beardTilt || 0;
     // борода
@@ -42,6 +43,13 @@ const INK = () => S().ink;
 const BALLC = ['#e2394f', '#f2c21a', '#3a8ee0', '#c04fd0', '#3fb950', '#ff8a3a'];
 
 export const NY = {
+  bench(g, x, y, s, o) {   // парковая скамейка, (x,y) — центр на земле
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.fillStyle = '#3a3a44'; for (const dx of [-150, 150]) { g.fillRect(dx - 6, -62, 12, 62); g.fillRect(dx - 6, -130, 12, 70); }
+    g.fillStyle = '#7a5434'; g.beginPath(); g.roundRect(-190, -72, 380, 16, 5); g.fill();
+    g.beginPath(); g.roundRect(-190, -132, 380, 14, 5); g.fill(); g.beginPath(); g.roundRect(-190, -108, 380, 14, 5); g.fill();
+    g.restore();
+  },
   // ёлка: o.h высота (у.е. при s=1), o.lit 0..1 доля горящих огней, o.star, o.balls
   tree(g, x, y, s, o) {
     const h = (o.h || 300) * s, w = h * 0.55, t = o.t || 0, lit = o.lit ?? 1;
@@ -156,7 +164,9 @@ export const NY = {
     g.beginPath(); g.ellipse(x, y, w * 0.45, h * 0.42, 0, 0, 7); g.fill();
     const tx = o.tx ?? -0.35, ty = o.ty ?? 0.9; circle(g, x + tx * w * 0.6, y + ty * h * 0.75, h * 0.11, c); circle(g, x + tx * w * 0.85, y + ty * h * 1.05, h * 0.07, c);
     if (o.glow) glow(g, x, y, w * 0.7, o.glow, 0.25);
-    fitText(g, o.label || '', x, y, w * 0.78, h * 0.62, { color: o.ink || '#1e2140' });
+    let L = String(o.label || '');
+    if (!L.includes('\n') && L.length > 13 && L.includes(' ')) { const ws = L.split(' '); let best = L, bd = 1e9; for (let i = 1; i < ws.length; i++) { const a2 = ws.slice(0, i).join(' '), b2 = ws.slice(i).join(' '), d = Math.abs(a2.length - b2.length); if (d < bd) { bd = d; best = a2 + '\n' + b2; } } L = best; }
+    fitText(g, L, x, y, w * 0.8, h * 0.7, { color: o.ink || '#1e2140' });
     g.restore();
   },
   // шум чужих мыслей: много мелких облаков с обрывками слов

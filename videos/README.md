@@ -14,3 +14,10 @@
 - [Часть 1 (0:00–7:11)](chto-esli-otmotat-10-sekund-chast-1.mp4)
 - [Часть 2 (7:11–14:21)](chto-esli-otmotat-10-sekund-chast-2.mp4)
 - [Часть 3 (14:21–21:30)](chto-esli-otmotat-10-sekund-chast-3.mp4)
+
+## Что если бесконечные деньги
+1080p, 16:9, 21:29. Три части (GitHub не принимает файлы больше 100 МБ).
+
+- [Часть 1 (0:00–7:18)](chto-esli-beskonechnye-dengi-chast-1.mp4)
+- [Часть 2 (7:18–14:20)](chto-esli-beskonechnye-dengi-chast-2.mp4)
+- [Часть 3 (14:20–21:29)](chto-esli-beskonechnye-dengi-chast-3.mp4)

@@ -18,6 +18,8 @@
 ## Что если бесконечные деньги
 1080p, 16:9, 21:29. Три части (GitHub не принимает файлы больше 100 МБ).
 
+- **Одним файлом, 720p (95 МБ):** [chto-esli-beskonechnye-dengi-720p.mp4](chto-esli-beskonechnye-dengi-720p.mp4)
+
 - [Часть 1 (0:00–7:18)](chto-esli-beskonechnye-dengi-chast-1.mp4)
 - [Часть 2 (7:18–14:20)](chto-esli-beskonechnye-dengi-chast-2.mp4)
 - [Часть 3 (14:20–21:29)](chto-esli-beskonechnye-dengi-chast-3.mp4)

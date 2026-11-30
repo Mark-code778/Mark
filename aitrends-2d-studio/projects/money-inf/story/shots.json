@@ -1,0 +1,10996 @@
+{
+ "title": "Что если бесконечные деньги",
+ "duration": 1289.26,
+ "shots": [
+  {
+   "id": "s001",
+   "line": "Ночь. Крыша небоскреба, который ты купил вчера.",
+   "in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral"
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 0.0,
+   "end": 3.25
+  },
+  {
+   "id": "s002",
+   "line": "Просто так.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "relaxed",
+      "f": 1,
+      "e": "smirk"
+     }
+    ],
+    "cam": "right"
+   },
+   "start": 3.25,
+   "end": 4.25
+  },
+  {
+   "id": "s003",
+   "line": "Звонит телефон.",
+   "sfx": [
+    {
+     "at": 0,
+     "name": "phonering",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "phone",
+      "f": 1,
+      "e": "surprised",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      }
+     }
+    ]
+   },
+   "start": 4.25,
+   "end": 5.49
+  },
+  {
+   "id": "s004",
+   "line": "Леха. Впервые за три месяца.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "insert:tower",
+   "params": {
+    "tpl": "insert",
+    "set": "tower",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "ЛЁХА"
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ВПЕРВЫЕ ЗА 3 МЕСЯЦА"
+     }
+    ]
+   },
+   "start": 5.49,
+   "end": 8.17
+  },
+  {
+   "id": "s005",
+   "line": "Тём, мне нужны деньги.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, мне нужны деньги",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 400,
+      "h": 100
+     }
+    ]
+   },
+   "start": 8.17,
+   "end": 10.41
+  },
+  {
+   "id": "s006",
+   "line": "Любому другому ты перевел бы миллион",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "face:tower",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "surprised",
+    "set": "tower"
+   },
+   "start": 10.41,
+   "end": 12.49
+  },
+  {
+   "id": "s007",
+   "line": "не глядя, но у тебя холодеет внутри.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "face:tower",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "worried",
+    "set": "tower"
+   },
+   "start": 12.49,
+   "end": 15.13
+  },
+  {
+   "id": "s008",
+   "line": "Потому что Леха никогда в жизни не просил у тебя денег.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "phone",
+      "f": 1,
+      "e": "worried",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      }
+     }
+    ],
+    "cam": "push"
+   },
+   "start": 15.13,
+   "end": 18.31
+  },
+  {
+   "id": "s009",
+   "line": "А следующей его фразой будет – это всё из -за тебя.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "angry",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Это всё из-за тебя",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 18.31,
+   "end": 21.71
+  },
+  {
+   "id": "s010",
+   "line": "Но вернёмся на полгода назад.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ПОЛГОДА НАЗАД",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    }
+   },
+   "bars": "scope",
+   "start": 21.71,
+   "end": 23.91
+  },
+  {
+   "id": "s011",
+   "line": "Давай по порядку. Правила такие.",
+   "in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "at": 0,
+     "name": "stinger",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "title:void",
+   "params": {
+    "tpl": "title",
+    "lines": [
+     "ЧТО ЕСЛИ У ТЕБЯ",
+     "БЕСКОНЕЧНЫЕ ДЕНЬГИ?"
+    ]
+   },
+   "bars": "scope",
+   "start": 23.91,
+   "end": 26.35
+  },
+  {
+   "id": "s012",
+   "line": "Однажды у тебя появляются бесконечные деньги.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "ПРАВИЛО 1",
+    "set": "void",
+    "sub": "У ТЕБЯ БЕСКОНЕЧНЫЕ ДЕНЬГИ"
+   },
+   "bars": "scope",
+   "start": 26.35,
+   "end": 29.05
+  },
+  {
+   "id": "s013",
+   "line": "Сколько бы ты не потратил в кошельке и на карте, всегда остается столько, сколько нужно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "ПРАВИЛО 2",
+    "set": "void",
+    "sub": "СКОЛЬКО НИ ПОТРАТИШЬ — ОСТАЁТСЯ СТОЛЬКО, СКОЛЬКО НУЖНО"
+   },
+   "bars": "scope",
+   "start": 29.05,
+   "end": 34.31
+  },
+  {
+   "id": "s014",
+   "line": "Деньги самые настоящие. Откуда они берутся – непонятно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "ПРАВИЛО 3",
+    "set": "void",
+    "sub": "ДЕНЬГИ НАСТОЯЩИЕ"
+   },
+   "bars": "scope",
+   "start": 34.31,
+   "end": 38.49
+  },
+  {
+   "id": "s015",
+   "line": "Всё началось с шурмы.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral"
+     },
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "stand",
+      "f": -1,
+      "e": "happy"
+     },
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ]
+   },
+   "start": 38.49,
+   "end": 40.37
+  },
+  {
+   "id": "s016",
+   "line": "Панедельник до зарплата ещё неделя.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ПОНЕДЕЛЬНИК",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "sub": "ДО ЗАРПЛАТЫ ЕЩЁ НЕДЕЛЯ"
+   },
+   "bars": "scope",
+   "start": 40.37,
+   "end": 42.81
+  },
+  {
+   "id": "s017",
+   "line": "На карте 300 рублей.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "insert:street",
+   "params": {
+    "tpl": "insert",
+    "set": "street",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "НА КАРТЕ: 300 ₽"
+      }
+     }
+    ],
+    "so": {
+     "mood": "dusk"
+    }
+   },
+   "start": 42.81,
+   "end": 44.35
+  },
+  {
+   "id": "s018",
+   "line": "В кошельке одна мятая тысяча.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "insert:street",
+   "params": {
+    "tpl": "insert",
+    "set": "street",
+    "items": [
+     {
+      "n": "bill",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 3,
+      "o": {
+       "torn": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "dusk"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ПОСЛЕДНЯЯ ТЫСЯЧА"
+     }
+    ]
+   },
+   "start": 44.35,
+   "end": 46.55
+  },
+  {
+   "id": "s019",
+   "line": "Вы с Лёхой стоите у Ларька, и ты как настоящий друг говоришь, я угощаю.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.48,
+      "p": "explain",
+      "f": 1,
+      "e": "happy",
+      "talk": true
+     },
+     {
+      "c": "L",
+      "x": 0.36,
+      "p": "stand",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Я угощаю!",
+      "x": 0.48,
+      "y": 0.24,
+      "w": 300,
+      "h": 100
+     }
+    ]
+   },
+   "start": 46.55,
+   "end": 51.53
+  },
+  {
+   "id": "s020",
+   "line": "Протягиваешь продавцу свою последнюю тысячу.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.62,
+      "p": "reach",
+      "f": 1,
+      "e": "smile",
+      "hold": {
+       "n": "bill",
+       "s": 0.5
+      }
+     },
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "SELLER",
+      "x": 0.78,
+      "p": "reach",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ]
+   },
+   "start": 51.53,
+   "end": 54.23
+  },
+  {
+   "id": "s021",
+   "line": "Забираешь сдачу, убираешь кошелёк.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.55,
+      "p": "holdFront",
+      "f": 1,
+      "e": "smile",
+      "hold": {
+       "n": "shawarma",
+       "s": 0.6
+      }
+     },
+     {
+      "c": "L",
+      "x": 0.42,
+      "p": "holdFront",
+      "f": 1,
+      "e": "joy",
+      "hold": {
+       "n": "shawarma",
+       "s": 0.6
+      }
+     },
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ]
+   },
+   "start": 54.23,
+   "end": 56.29
+  },
+  {
+   "id": "s022",
+   "line": "А дома, когда ты по привычке пересчитываешь остатки, в кошельке лежит тысяча.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "holdFront",
+      "f": 1,
+      "e": "neutral",
+      "hold": {
+       "n": "wallet",
+       "s": 0.6
+      }
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 56.29,
+   "end": 61.33
+  },
+  {
+   "id": "s023",
+   "line": "Та же самая мятая с надорванным уголком.",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "bill",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 3.2,
+      "o": {
+       "torn": true
+      }
+     }
+    ],
+    "so": {
+     "sky": "night"
+    },
+    "rings": [
+     0.5,
+     0.55
+    ]
+   },
+   "start": 61.33,
+   "end": 64.23
+  },
+  {
+   "id": "s024",
+   "line": "Издачи рядом.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "bill",
+      "x": 0.4,
+      "y": 0.6,
+      "s": 2.4,
+      "o": {
+       "torn": true
+      }
+     },
+     {
+      "n": "money",
+      "x": 0.64,
+      "y": 0.64,
+      "s": 1.4
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 64.23,
+   "end": 66.13
+  },
+  {
+   "id": "s025",
+   "line": "Ты долго смотришь на неё.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "confused",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 66.13,
+   "end": 68.21
+  },
+  {
+   "id": "s026",
+   "line": "Потом решаешь, что просто устал и ложишься спать.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "scene:bedroom",
+   "params": {
+    "tpl": "scene",
+    "set": "bedroom",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.66,
+      "p": "lie",
+      "f": 1,
+      "e": "sleepy",
+      "rot": -1.55,
+      "dy": 0.04,
+      "chair": false
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 68.21,
+   "end": 72.29
+  },
+  {
+   "id": "s027",
+   "line": "Утром ты покупаешь кофе. Платишь той самой тысячей.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "scene:cafe",
+   "params": {
+    "tpl": "scene",
+    "set": "cafe",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.55,
+      "p": "reach",
+      "f": 1,
+      "e": "neutral",
+      "hold": {
+       "n": "bill",
+       "s": 0.4
+      }
+     }
+    ]
+   },
+   "start": 72.29,
+   "end": 76.37
+  },
+  {
+   "id": "s028",
+   "line": "Открываешь кошелёк, она снова там.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "insert:cafe",
+   "params": {
+    "tpl": "insert",
+    "set": "cafe",
+    "items": [
+     {
+      "n": "wallet",
+      "x": 0.5,
+      "y": 0.7,
+      "s": 3
+     },
+     {
+      "n": "bill",
+      "x": 0.5,
+      "y": 0.55,
+      "s": 2.4,
+      "o": {
+       "torn": true
+      }
+     }
+    ],
+    "rings": [
+     0.5,
+     0.5
+    ]
+   },
+   "start": 76.37,
+   "end": 78.77
+  },
+  {
+   "id": "s029",
+   "line": "Ты покупаешь второй кофе.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "scene:cafe",
+   "params": {
+    "tpl": "scene",
+    "set": "cafe",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "holdFront",
+      "f": 1,
+      "e": "surprised",
+      "hold": {
+       "n": "cup",
+       "s": 0.8
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "КОФЕ №2"
+     }
+    ]
+   },
+   "start": 78.77,
+   "end": 81.11
+  },
+  {
+   "id": "s030",
+   "line": "Третий.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "scene:cafe",
+   "params": {
+    "tpl": "scene",
+    "set": "cafe",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "holdFront",
+      "f": 1,
+      "e": "smirk",
+      "hold": {
+       "n": "cup",
+       "s": 0.8
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "КОФЕ №3"
+     }
+    ]
+   },
+   "start": 81.11,
+   "end": 81.97
+  },
+  {
+   "id": "s031",
+   "line": "Пятый.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "scene:cafe",
+   "params": {
+    "tpl": "scene",
+    "set": "cafe",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "holdFront",
+      "f": 1,
+      "e": "joy",
+      "hold": {
+       "n": "cup",
+       "s": 0.8
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "КОФЕ №5"
+     }
+    ]
+   },
+   "start": 81.97,
+   "end": 83.01
+  },
+  {
+   "id": "s032",
+   "line": "К обеду ты выпил столько кофе, что слышишь собственное сердце.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "face:cafe",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "shocked",
+    "set": "cafe"
+   },
+   "start": 83.01,
+   "end": 87.77
+  },
+  {
+   "id": "s033",
+   "line": "А тысяча всё так же лежит в кошельке.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "insert:cafe",
+   "params": {
+    "tpl": "insert",
+    "set": "cafe",
+    "items": [
+     {
+      "n": "wallet",
+      "x": 0.5,
+      "y": 0.7,
+      "s": 3
+     },
+     {
+      "n": "bill",
+      "x": 0.5,
+      "y": 0.55,
+      "s": 2.4,
+      "o": {
+       "torn": true
+      }
+     }
+    ]
+   },
+   "start": 87.77,
+   "end": 90.47
+  },
+  {
+   "id": "s034",
+   "line": "Ты подходишь к банкомату и дрожащими пальцами вводишь 50 тысяч.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.52,
+      "p": "reach",
+      "f": 1,
+      "e": "nervous"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "atm",
+      "x": 0.64,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "text": "50 000 ₽",
+       "cash": false
+      }
+     }
+    ]
+   },
+   "start": 90.47,
+   "end": 95.71
+  },
+  {
+   "id": "s035",
+   "line": "Банкоман думает, шуршит и выдает 50 тысяч.",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "counter",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.52,
+      "p": "stand",
+      "f": 1,
+      "e": "awe"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "atm",
+      "x": 0.64,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "text": "ВЫДАЧА…",
+       "cash": true
+      }
+     }
+    ]
+   },
+   "start": 95.71,
+   "end": 100.43
+  },
+  {
+   "id": "s036",
+   "line": "А на экране баланс 300 рублей. Как было?",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "insert:street",
+   "params": {
+    "tpl": "insert",
+    "set": "street",
+    "items": [
+     {
+      "n": "atm",
+      "x": 0.5,
+      "y": 1.15,
+      "s": 2.6,
+      "o": {
+       "text": "БАЛАНС: 300 ₽"
+      }
+     }
+    ],
+    "so": {
+     "mood": "day"
+    }
+   },
+   "start": 100.43,
+   "end": 104.61
+  },
+  {
+   "id": "s037",
+   "line": "Вечером ты завершь Лёху.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.62,
+      "p": "stand",
+      "f": -1,
+      "e": "neutral"
+     },
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "smirk"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 104.61,
+   "end": 106.77
+  },
+  {
+   "id": "s038",
+   "line": "Выкладываешь на стол стопку денег.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.62,
+      "p": "stand",
+      "f": -1,
+      "e": "surprised"
+     },
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "reach",
+      "f": 1,
+      "e": "smirk"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    },
+    "items": [
+     {
+      "n": "cash",
+      "x": 0.47,
+      "y": 0.7,
+      "s": 1.4,
+      "o": {
+       "n": 8
+      }
+     }
+    ]
+   },
+   "start": 106.77,
+   "end": 109.07
+  },
+  {
+   "id": "s039",
+   "line": "Лёха смотрит на неё, потом на тебя, потом снова на неё.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.62,
+      "p": "stand",
+      "f": -1,
+      "e": [
+       [
+        0,
+        "surprised"
+       ],
+       [
+        0.3,
+        "shocked"
+       ],
+       [
+        0.7,
+        "surprised"
+       ]
+      ],
+      "look": [
+       -0.5,
+       0.3
+      ]
+     },
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "smirk"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    },
+    "items": [
+     {
+      "n": "cash",
+      "x": 0.47,
+      "y": 0.7,
+      "s": 1.4,
+      "o": {
+       "n": 8
+      }
+     }
+    ]
+   },
+   "start": 109.07,
+   "end": 113.75
+  },
+  {
+   "id": "s040",
+   "line": "Тём, только не говори, что ты ограбил банк.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "scared",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Только не говори, что ты ограбил банк",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 120
+     }
+    ]
+   },
+   "start": 113.75,
+   "end": 116.73
+  },
+  {
+   "id": "s041",
+   "line": "Хуже Лёх. Кажется банк ограбил сам себя.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Кажется, банк ограбил сам себя",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 116.73,
+   "end": 120.83
+  },
+  {
+   "id": "s042",
+   "line": "Вы сидите до трёх ночи и проверяете.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "sit",
+      "f": 1,
+      "e": "thinking"
+     },
+     {
+      "c": "L",
+      "x": 0.58,
+      "p": "sit",
+      "f": -1,
+      "e": "thinking"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    },
+    "items": [
+     {
+      "n": "cash",
+      "x": 0.49,
+      "y": 0.62,
+      "s": 1,
+      "o": {
+       "n": 6
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ДО 3 НОЧИ"
+     }
+    ]
+   },
+   "start": 120.83,
+   "end": 123.57
+  },
+  {
+   "id": "s043",
+   "line": "Ты снимаешь деньги в трёх банкоматах.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "reach",
+      "f": 1,
+      "e": "determined"
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "atm",
+      "x": 0.64,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "text": "ВЫДАЧА…",
+       "cash": true
+      }
+     },
+     {
+      "n": "atm",
+      "x": 0.82,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "text": "ВЫДАЧА…"
+      }
+     }
+    ],
+    "cam": "right"
+   },
+   "start": 123.57,
+   "end": 125.91
+  },
+  {
+   "id": "s044",
+   "line": "Переводишь Лёхе на карту.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "ПЕРЕВОД ЛЁХЕ"
+      }
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 125.91,
+   "end": 127.57
+  },
+  {
+   "id": "s045",
+   "line": "Покупаешь ему онлайн новую гитару и",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "holdFront",
+      "f": -1,
+      "e": "joy",
+      "hold": {
+       "n": "guitar",
+       "s": 0.5
+      }
+     },
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 127.57,
+   "end": 130.23
+  },
+  {
+   "id": "s046",
+   "line": "каждый раз деньги просто не заканчиваются.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "wallet",
+      "x": 0.5,
+      "y": 0.7,
+      "s": 3
+     },
+     {
+      "n": "bill",
+      "x": 0.5,
+      "y": 0.55,
+      "s": 2.4,
+      "o": {
+       "torn": true
+      }
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 130.23,
+   "end": 133.81
+  },
+  {
+   "id": "s047",
+   "line": "Кстати, откуда вообще берутся деньги в нашем обычном мире? Многие думают, что их печатает государство на специальных станках. Но наличные – это лишь небольшая часть всех денег. Большая часть существует только в виде цифр на щитах.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "cashShare"
+   },
+   "start": 133.81,
+   "end": 147.95
+  },
+  {
+   "id": "s048",
+   "line": "И появляется она как ни странно, когда банки выдают кредиты. Банк просто записывает на твой счёт новую сумму, которой до этого не было. Об этом прямо писали даже центральные банки.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "loan"
+   },
+   "start": 147.95,
+   "end": 158.49
+  },
+  {
+   "id": "s049",
+   "line": "Так что ты не первый, у кого деньги берутся из воздуха.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "card:living",
+   "params": {
+    "tpl": "card",
+    "str": "ДЕНЬГИ ИЗ ВОЗДУХА",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    },
+    "sub": "ТЫ НЕ ПЕРВЫЙ"
+   },
+   "bars": "scope",
+   "start": 158.49,
+   "end": 161.55
+  },
+  {
+   "id": "s050",
+   "line": "Ты просто первый, кому не нужно их возвращать.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "card:living",
+   "params": {
+    "tpl": "card",
+    "str": "НО ТЫ ПЕРВЫЙ",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    },
+    "sub": "КОМУ НЕ НУЖНО ИХ ВОЗВРАЩАТЬ"
+   },
+   "bars": "scope",
+   "start": 161.55,
+   "end": 164.25
+  },
+  {
+   "id": "s051",
+   "line": "Правда, уже через три дня тебе звонят из банка. Голос строгий.",
+   "sfx": [
+    {
+     "at": 0,
+     "name": "phonering",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "phone",
+      "f": 1,
+      "e": "neutral",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      }
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЧЕРЕЗ 3 ДНЯ"
+     }
+    ]
+   },
+   "start": 164.25,
+   "end": 168.09
+  },
+  {
+   "id": "s052",
+   "line": "Здравствуйте, служба финансовой безопасности.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "BANKER",
+      "x": 0.5,
+      "p": "phone",
+      "f": -1,
+      "e": "neutral",
+      "prop": "phone",
+      "talk": true
+     }
+    ],
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Служба финансовой безопасности",
+      "x": 0.5,
+      "y": 0.2,
+      "w": 520,
+      "h": 100
+     }
+    ]
+   },
+   "start": 168.09,
+   "end": 170.83
+  },
+  {
+   "id": "s053",
+   "line": "По вашей карте зафиксированы подозрительные операции.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "BANKER",
+      "x": 0.5,
+      "p": "phone",
+      "f": -1,
+      "e": "determined",
+      "prop": "phone",
+      "talk": true
+     }
+    ],
+    "cam": "push"
+   },
+   "start": 170.83,
+   "end": 173.79
+  },
+  {
+   "id": "s054",
+   "line": "Вы сняли за сутки сумму в 200 раз превышающую ваш доход за год.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "BANKER",
+      "x": 0.5,
+      "p": "explain",
+      "f": -1,
+      "e": "angry",
+      "talk": true
+     }
+    ],
+    "ui": [
+     {
+      "k": "readout",
+      "label": "СНЯТО ЗА СУТКИ",
+      "value": "×200 ГОДОВОГО ДОХОДА",
+      "x": 0.5,
+      "y": 0.2,
+      "align": "center",
+      "at": 0.2,
+      "color": "#ff6f61"
+     }
+    ]
+   },
+   "start": 173.79,
+   "end": 178.43
+  },
+  {
+   "id": "s055",
+   "line": "Карта заблокирована до выяснения.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "insert:street",
+   "params": {
+    "tpl": "insert",
+    "set": "street",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "КАРТА ЗАБЛОКИРОВАНА"
+      }
+     }
+    ],
+    "so": {
+     "mood": "day"
+    }
+   },
+   "start": 178.43,
+   "end": 180.59
+  },
+  {
+   "id": "s056",
+   "line": "Ты стоишь посреди улицы с заблокированной картой",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "phone",
+      "f": 1,
+      "e": "worried",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      }
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.25,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.1,
+       0.4
+      ]
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.8,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.95,
+       0.65
+      ],
+      "seed": 3
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    }
+   },
+   "start": 180.59,
+   "end": 183.21
+  },
+  {
+   "id": "s057",
+   "line": "и осторожно заглядываешь в кошелёк тысячу на месте.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "insert:street",
+   "params": {
+    "tpl": "insert",
+    "set": "street",
+    "items": [
+     {
+      "n": "wallet",
+      "x": 0.5,
+      "y": 0.7,
+      "s": 3
+     },
+     {
+      "n": "bill",
+      "x": 0.5,
+      "y": 0.55,
+      "s": 2.4,
+      "o": {
+       "torn": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "day"
+    }
+   },
+   "start": 183.21,
+   "end": 186.55
+  },
+  {
+   "id": "s058",
+   "line": "Ты платишь ею за хлеб и она снова на месте.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "scene:store",
+   "params": {
+    "tpl": "scene",
+    "set": "store",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "holdFront",
+      "f": 1,
+      "e": "smirk",
+      "hold": {
+       "n": "bread",
+       "s": 0.6
+      }
+     }
+    ],
+    "items": []
+   },
+   "start": 186.55,
+   "end": 189.49
+  },
+  {
+   "id": "s059",
+   "line": "Так ты узнаёшь первое правило жизни с бесконечными деньгами.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "card:store",
+   "params": {
+    "tpl": "card",
+    "str": "ПЕРВОЕ ПРАВИЛО",
+    "set": "store",
+    "sub": "ЖИЗНИ С БЕСКОНЕЧНЫМИ ДЕНЬГАМИ"
+   },
+   "bars": "scope",
+   "start": 189.49,
+   "end": 193.35
+  },
+  {
+   "id": "s060",
+   "line": "Банки не любят чудес.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "card:store",
+   "params": {
+    "tpl": "card",
+    "str": "БАНКИ НЕ ЛЮБЯТ ЧУДЕС",
+    "set": "store"
+   },
+   "bars": "scope",
+   "start": 193.35,
+   "end": 195.73
+  },
+  {
+   "id": "s061",
+   "line": "Любой крупный перевод проверяют, любую странную сумму замечают.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "BANKER",
+      "x": 0.4,
+      "p": "think",
+      "f": 1,
+      "e": "thinking"
+     },
+     {
+      "c": "BANKER",
+      "x": 0.58,
+      "p": "holdFront",
+      "f": -1,
+      "e": "neutral",
+      "prop": "tablet",
+      "seed": 2
+     }
+    ]
+   },
+   "start": 195.73,
+   "end": 200.37
+  },
+  {
+   "id": "s062",
+   "line": "Поэтому дальше ты действуешь хитрее, наличными, понемногу, через разные банки.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "stand",
+      "f": 1,
+      "e": "smirk",
+      "walk": [
+       0.3,
+       0.6
+      ],
+      "hold": {
+       "n": "cash",
+       "s": 0.3
+      }
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "atm",
+      "x": 0.2,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "text": "ВЫДАЧА"
+      }
+     },
+     {
+      "n": "atm",
+      "x": 0.8,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "text": "ВЫДАЧА"
+      }
+     }
+    ],
+    "cam": "left",
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ПОНЕМНОГУ, ЧЕРЕЗ РАЗНЫЕ БАНКИ"
+     }
+    ]
+   },
+   "start": 200.37,
+   "end": 205.57
+  },
+  {
+   "id": "s063",
+   "line": "А банку объясняешь, что выиграл в лотерею.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "phone",
+      "f": 1,
+      "e": "smirk",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      },
+      "talk": true
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Я выиграл в лотерею",
+      "x": 0.5,
+      "y": 0.22,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 205.57,
+   "end": 208.71
+  },
+  {
+   "id": "s064",
+   "line": "Сотрудник банка долго молчит в трубке, а потом спрашивает, а в какую? Я тоже хочу.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "BANKER",
+      "x": 0.5,
+      "p": "phone",
+      "f": -1,
+      "e": "surprised",
+      "prop": "phone",
+      "talk": true
+     }
+    ],
+    "ui": [
+     {
+      "k": "quote",
+      "str": "А в какую? Я тоже хочу",
+      "x": 0.5,
+      "y": 0.2,
+      "w": 420,
+      "h": 100
+     }
+    ]
+   },
+   "start": 208.71,
+   "end": 214.67
+  },
+  {
+   "id": "s065",
+   "line": "Первое, что ты делаешь, едешь к родителям.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "DAD",
+      "x": 0.29,
+      "p": "sit",
+      "f": -1,
+      "e": "neutral"
+     },
+     {
+      "c": "MOM",
+      "x": 0.4,
+      "p": "stand",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -300
+    }
+   },
+   "start": 214.67,
+   "end": 217.27
+  },
+  {
+   "id": "s066",
+   "line": "Папа уже два года выплачивает кредит за машину и каждый месяц ворчит, что банк его разорит.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "neutral"
+     },
+     {
+      "c": "DAD",
+      "x": 0.29,
+      "p": "sit",
+      "f": -1,
+      "e": "angry",
+      "talk": true
+     },
+     {
+      "c": "MOM",
+      "x": 0.4,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -300
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "КРЕДИТ ЗА МАШИНУ: 2 ГОДА"
+     }
+    ]
+   },
+   "start": 217.27,
+   "end": 222.67
+  },
+  {
+   "id": "s067",
+   "line": "Ты молча закрываешь этот кредит со своего телефона.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "insert:kitchen",
+   "params": {
+    "tpl": "insert",
+    "set": "kitchen",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "КРЕДИТ ЗАКРЫТ ✓"
+      }
+     }
+    ]
+   },
+   "start": 222.67,
+   "end": 225.65
+  },
+  {
+   "id": "s068",
+   "line": "Папа смотрит в приложении банка, протирает очки, смотрит снова.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "DAD",
+      "x": 0.29,
+      "p": "phone",
+      "f": -1,
+      "e": "surprised",
+      "prop": "phone"
+     },
+     {
+      "c": "MOM",
+      "x": 0.4,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -300
+    }
+   },
+   "start": 225.65,
+   "end": 230.09
+  },
+  {
+   "id": "s069",
+   "line": "Тёма, это что?",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "DAD",
+    "e": "shocked",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тёма, это что?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 340,
+      "h": 100
+     }
+    ]
+   },
+   "start": 230.09,
+   "end": 231.97
+  },
+  {
+   "id": "s070",
+   "line": "Премия пап.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Премия, пап",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 300,
+      "h": 100
+     }
+    ]
+   },
+   "start": 231.97,
+   "end": 233.07
+  },
+  {
+   "id": "s071",
+   "line": "Мама плачет.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "cry",
+    "set": "kitchen",
+    "tears": true
+   },
+   "start": 233.07,
+   "end": 234.19
+  },
+  {
+   "id": "s072",
+   "line": "Папа долго молчит, а потом говорит.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "DAD",
+      "x": 0.29,
+      "p": "sit",
+      "f": -1,
+      "e": "thinking"
+     },
+     {
+      "c": "MOM",
+      "x": 0.4,
+      "p": "stand",
+      "f": -1,
+      "e": "cry"
+     }
+    ],
+    "cam": "push"
+   },
+   "start": 234.19,
+   "end": 236.55
+  },
+  {
+   "id": "s073",
+   "line": "Ну, раз премия, давай хоть ужином угостим.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "DAD",
+    "e": "smile",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ну, раз премия — давай хоть ужином угостим",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 120
+     }
+    ]
+   },
+   "start": 236.55,
+   "end": 239.89
+  },
+  {
+   "id": "s074",
+   "line": "Но вечером, когда мама уходит на кухню, папа отводит тебя в сторону.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "DAD",
+      "x": 0.55,
+      "p": "talk",
+      "f": -1,
+      "e": "worried",
+      "talk": true
+     },
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 239.89,
+   "end": 244.29
+  },
+  {
+   "id": "s075",
+   "line": "Тём, я 30 лет работаю и знаю, сколько платят за премию.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "DAD",
+    "e": "determined",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Я 30 лет работаю и знаю, сколько платят за премию",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 500,
+      "h": 120
+     }
+    ]
+   },
+   "start": 244.29,
+   "end": 248.55
+  },
+  {
+   "id": "s076",
+   "line": "Это не премия, ты молчишь.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "DAD",
+      "x": 0.55,
+      "p": "crossArms",
+      "f": -1,
+      "e": "determined"
+     },
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "sad",
+      "f": 1,
+      "e": "nervous"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 248.55,
+   "end": 250.77
+  },
+  {
+   "id": "s077",
+   "line": "Папа смотрит тебя в глаза. Ты ни во что не влез, только честно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "DAD",
+    "e": "worried",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ты ни во что не влез? Только честно",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 250.77,
+   "end": 255.57
+  },
+  {
+   "id": "s078",
+   "line": "Нет, пап, честно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "determined",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Нет, пап. Честно",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 320,
+      "h": 100
+     }
+    ]
+   },
+   "start": 255.57,
+   "end": 257.71
+  },
+  {
+   "id": "s079",
+   "line": "Он долго смотрит на тебя, потом кивает.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "DAD",
+      "x": 0.55,
+      "p": "stand",
+      "f": -1,
+      "e": "thinking"
+     },
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    },
+    "cam": "slow"
+   },
+   "start": 257.71,
+   "end": 260.97
+  },
+  {
+   "id": "s080",
+   "line": "Ладно, верю. Но если что, ты знаешь, где я.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "DAD",
+    "e": "smile",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ладно, верю. Но если что — ты знаешь, где я",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 120
+     }
+    ]
+   },
+   "start": 260.97,
+   "end": 266.21
+  },
+  {
+   "id": "s081",
+   "line": "И ты вдруг понимаешь, что папа волнуется не о деньгах, а о тебе.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "DAD",
+      "x": 0.52,
+      "p": "hug",
+      "f": -1,
+      "e": "smile"
+     },
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "hug",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    },
+    "fx": [
+     "dust",
+     "hearts"
+    ]
+   },
+   "start": 266.21,
+   "end": 271.69
+  },
+  {
+   "id": "s082",
+   "line": "Потом ты едешь к бабушке с дедушкой на дачу.",
+   "in": {
+    "type": "whip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "happy",
+      "walk": [
+       0.15,
+       0.4
+      ],
+      "wk": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    "so": {}
+   },
+   "start": 271.69,
+   "end": 274.43
+  },
+  {
+   "id": "s083",
+   "line": "Крыша там течёт уже пять лет и каждый осень дед лезет",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.3,
+      "p": "reach",
+      "f": 1,
+      "e": "determined",
+      "dy": -0.0
+     },
+     {
+      "c": "BABA",
+      "x": 0.5,
+      "p": "handsOnHead",
+      "f": -1,
+      "e": "scared",
+      "talk": true
+     }
+    ],
+    "so": {
+     "mood": "storm"
+    },
+    "fx": [
+     "rain"
+    ]
+   },
+   "start": 274.43,
+   "end": 277.69
+  },
+  {
+   "id": "s084",
+   "line": "её лотать, а бабушка стоит внизу и кричит, что он свалится.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "scared",
+    "set": "dacha",
+    "so": {
+     "mood": "storm"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Свалишься!",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 300,
+      "h": 100
+     }
+    ]
+   },
+   "start": 277.69,
+   "end": 281.97
+  },
+  {
+   "id": "s085",
+   "line": "Через неделю у них новая крыша, новая",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.42,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "BABA",
+      "x": 0.55,
+      "p": "stand",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЧЕРЕЗ НЕДЕЛЮ"
+     }
+    ]
+   },
+   "start": 281.97,
+   "end": 284.27
+  },
+  {
+   "id": "s086",
+   "line": "печь, новая лодка с мотором для деда.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.62,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     }
+    ],
+    "so": {
+     "newRoof": true,
+     "boat": true
+    }
+   },
+   "start": 284.27,
+   "end": 287.19
+  },
+  {
+   "id": "s087",
+   "line": "Дед три дня ходит вокруг лодки и гладит её как кота.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.6,
+      "p": "stand",
+      "f": 1,
+      "e": "happy",
+      "walk": [
+       0.45,
+       0.62
+      ],
+      "wk": [
+       0,
+       0.7
+      ]
+     }
+    ],
+    "so": {
+     "newRoof": true,
+     "boat": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "3 ДНЯ ГЛАДИТ ЛОДКУ"
+     }
+    ]
+   },
+   "start": 287.19,
+   "end": 291.19
+  },
+  {
+   "id": "s088",
+   "line": "А бабушка ничего не просит, только говорит «Тёмочка, ты бы лучше приезжал почаще.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "smile",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тёмочка, ты бы лучше приезжал почаще",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 291.19,
+   "end": 297.09
+  },
+  {
+   "id": "s089",
+   "line": "Это дороже крыши».",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "happy",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Это дороже крыши",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 340,
+      "h": 100
+     }
+    ]
+   },
+   "start": 297.09,
+   "end": 299.03
+  },
+  {
+   "id": "s090",
+   "line": "Ты киваешь и тут же забываешь.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "BABA",
+      "x": 0.52,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "cam": "slow"
+   },
+   "start": 299.03,
+   "end": 302.55
+  },
+  {
+   "id": "s091",
+   "line": "Лехи ты предлагаешь купить что угодно.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.58,
+      "p": "stand",
+      "f": -1,
+      "e": "surprised"
+     },
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "explain",
+      "f": 1,
+      "e": "happy",
+      "talk": true
+     }
+    ],
+    "so": {
+     "title": "ГАРАЖ",
+     "lift": false
+    }
+   },
+   "start": 302.55,
+   "end": 305.29
+  },
+  {
+   "id": "s092",
+   "line": "Спорт -кар, квартиру, яхту.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "insert:shop",
+   "params": {
+    "tpl": "insert",
+    "set": "shop",
+    "items": [
+     {
+      "n": "sportcar",
+      "x": 0.3,
+      "y": 0.72,
+      "s": 0.8
+     },
+     {
+      "n": "bigphone",
+      "x": 2,
+      "y": 2,
+      "s": 0.01
+     }
+    ],
+    "so": {
+     "lift": false
+    },
+    "ui": [
+     {
+      "k": "line",
+      "str": "СПОРТКАР? КВАРТИРА? ЯХТА?",
+      "y": 0.2,
+      "size": 70
+     }
+    ]
+   },
+   "start": 305.29,
+   "end": 308.01
+  },
+  {
+   "id": "s093",
+   "line": "Леха долго думает, а потом спрашивает, а можно гараж, свой, чтобы автосервы открыть.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.58,
+      "p": "think",
+      "f": -1,
+      "e": "thinking",
+      "talk": true
+     },
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "stand",
+      "f": 1,
+      "e": "surprised"
+     }
+    ],
+    "so": {
+     "title": "ГАРАЖ",
+     "lift": false
+    },
+    "ui": [
+     {
+      "k": "quote",
+      "str": "А можно гараж? Свой автосервис",
+      "x": 0.58,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 308.01,
+   "end": 314.67
+  },
+  {
+   "id": "s094",
+   "line": "Леха всю жизнь мечтала своей мастерской, но вечно не хватало денег даже на инструменты.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "shop",
+    "so": {
+     "lift": false
+    }
+   },
+   "start": 314.67,
+   "end": 320.51
+  },
+  {
+   "id": "s095",
+   "line": "Через месяц у него свой автосервис с подъёмником, вывеской и кофемашиной.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЧЕРЕЗ МЕСЯЦ"
+     }
+    ]
+   },
+   "start": 320.51,
+   "end": 326.69
+  },
+  {
+   "id": "s096",
+   "line": "Леха стоит посреди гража и не может сказать ни слова.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "awe"
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "relaxed",
+      "f": 1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ"
+    },
+    "cam": "slow"
+   },
+   "start": 326.69,
+   "end": 330.45
+  },
+  {
+   "id": "s097",
+   "line": "А потом говорит «Тём, я тебе всё верну».",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "determined",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, я тебе всё верну",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 330.45,
+   "end": 334.53
+  },
+  {
+   "id": "s098",
+   "line": "Лех, ты понимаешь, что мне это не нужно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.35,
+      "p": "shrug",
+      "f": 1,
+      "e": "smile",
+      "talk": true
+     },
+     {
+      "c": "L",
+      "x": 0.48,
+      "p": "stand",
+      "f": -1,
+      "e": "determined"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ"
+    }
+   },
+   "start": 334.53,
+   "end": 337.89
+  },
+  {
+   "id": "s099",
+   "line": "Понимаю, всё равно верну.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "determined",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Понимаю. Всё равно верну",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 337.89,
+   "end": 340.47
+  },
+  {
+   "id": "s100",
+   "line": "А дальше начинается то, о чём мечтает каждый.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ТО, О ЧЁМ МЕЧТАЕТ КАЖДЫЙ",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    },
+    "size": 90
+   },
+   "bars": "scope",
+   "start": 340.47,
+   "end": 343.73
+  },
+  {
+   "id": "s101",
+   "line": "Ты увольняешься с работы, красиво, с тортом для всего офиса.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.3,
+      "p": "wave",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.6,
+      "p": "relaxed",
+      "f": -1,
+      "e": "smile",
+      "seed": 3
+     }
+    ],
+    "items": [
+     {
+      "n": "cake",
+      "x": 0.75,
+      "y": 0.8,
+      "s": 1.2
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "УВОЛЬНЕНИЕ"
+     }
+    ]
+   },
+   "start": 343.73,
+   "end": 348.11
+  },
+  {
+   "id": "s102",
+   "line": "Покупаешь машину, о которой мечтал с детства. Жёлтую, низкую, рычащую.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     }
+    ],
+    "so": {
+     "mood": "golden",
+     "light": false
+    },
+    "items": [
+     {
+      "n": "sportcar",
+      "x": 0.6,
+      "y": 0.86,
+      "s": 1.3
+     }
+    ]
+   },
+   "start": 348.11,
+   "end": 353.23
+  },
+  {
+   "id": "s103",
+   "line": "Оказывается, она не помещается во двор и не проезжает по нашей дороге без того, чтобы не цеплять днищем каждую кочку.",
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "hit",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.25,
+      "p": "handsOnHead",
+      "f": 1,
+      "e": "worried"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "sportcar",
+      "x": 0.6,
+      "y": 0.86,
+      "s": 1.3
+     }
+    ],
+    "cam": "shake"
+   },
+   "start": 353.23,
+   "end": 360.59
+  },
+  {
+   "id": "s104",
+   "line": "В первую же неделю ты оставляешь её днище, належа чем полицейскому школы.",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "facepalm",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "items": [
+     {
+      "n": "sportcar",
+      "x": 0.6,
+      "y": 0.86,
+      "s": 1.3,
+      "rot": 0.08
+     }
+    ],
+    "cam": "shake"
+   },
+   "start": 360.59,
+   "end": 365.45
+  },
+  {
+   "id": "s105",
+   "line": "Леха потом три часа очинит её у себя в гараже и смеётся так, что падает с табуретки.",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.3,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "A",
+      "x": 0.82,
+      "p": "sad",
+      "f": -1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "lift": false
+    },
+    "items": [
+     {
+      "n": "sportcar",
+      "x": 0.55,
+      "y": 0.86,
+      "s": 1.1
+     }
+    ]
+   },
+   "start": 365.45,
+   "end": 371.31
+  },
+  {
+   "id": "s106",
+   "line": "Ты пробуешь всё.",
+   "amb": {
+    "name": "murmur",
+    "gain": -26
+   },
+   "set": "party",
+   "scene": "card:party",
+   "params": {
+    "tpl": "card",
+    "str": "ТЫ ПРОБУЕШЬ ВСЁ",
+    "set": "party"
+   },
+   "bars": "scope",
+   "start": 371.31,
+   "end": 372.57
+  },
+  {
+   "id": "s107",
+   "line": "Ресторан, где стейк покрыт настоящим золотом.",
+   "amb": {
+    "name": "murmur",
+    "gain": -26
+   },
+   "set": "party",
+   "scene": "scene:party",
+   "params": {
+    "tpl": "scene",
+    "set": "party",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "sit",
+      "f": 1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "tableX": 300
+    },
+    "items": [
+     {
+      "n": "steak",
+      "x": 0.6,
+      "y": 0.57,
+      "s": 1
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "СТЕЙК С ЗОЛОТОМ"
+     }
+    ]
+   },
+   "start": 372.57,
+   "end": 375.59
+  },
+  {
+   "id": "s108",
+   "line": "Он невкусный. Золото на вкус как фольга.",
+   "amb": {
+    "name": "murmur",
+    "gain": -26
+   },
+   "set": "party",
+   "scene": "face:party",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "confused",
+    "set": "party",
+    "ui": [
+     {
+      "k": "quote",
+      "str": "…как фольга",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 300,
+      "h": 100
+     }
+    ]
+   },
+   "start": 375.59,
+   "end": 378.95
+  },
+  {
+   "id": "s109",
+   "line": "Часы за 10 миллионов.",
+   "amb": {
+    "name": "murmur",
+    "gain": -26
+   },
+   "set": "party",
+   "scene": "insert:party",
+   "params": {
+    "tpl": "insert",
+    "set": "party",
+    "items": [
+     {
+      "n": "watch",
+      "x": 0.5,
+      "y": 0.65,
+      "s": 3
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЧАСЫ ЗА 10 000 000 ₽"
+     }
+    ]
+   },
+   "start": 378.95,
+   "end": 380.63
+  },
+  {
+   "id": "s110",
+   "line": "Они показывают то же время, что телефон.",
+   "amb": {
+    "name": "murmur",
+    "gain": -26
+   },
+   "set": "party",
+   "scene": "insert:party",
+   "params": {
+    "tpl": "insert",
+    "set": "party",
+    "items": [
+     {
+      "n": "watch",
+      "x": 0.36,
+      "y": 0.65,
+      "s": 2.4
+     },
+     {
+      "n": "bigphone",
+      "x": 0.65,
+      "y": 0.95,
+      "s": 1.4,
+      "o": {
+       "cat": false,
+       "clock": "21:14"
+      }
+     }
+    ]
+   },
+   "start": 380.63,
+   "end": 383.27
+  },
+  {
+   "id": "s111",
+   "line": "Номер в отеле с бассейном на крыше.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "sit",
+      "f": 1,
+      "e": "neutral",
+      "chair": false,
+      "dy": 0.05
+     }
+    ],
+    "so": {
+     "pool": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ОТЕЛЬ, БАССЕЙН НА КРЫШЕ"
+     }
+    ]
+   },
+   "start": 383.27,
+   "end": 385.57
+  },
+  {
+   "id": "s112",
+   "line": "Ты сидишь в этом бассейне один, смотришь на город и почему -то думаешь",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "sit",
+      "f": 1,
+      "e": "sad",
+      "chair": false,
+      "dy": 0.05
+     }
+    ],
+    "so": {
+     "pool": true
+    },
+    "cam": "slow"
+   },
+   "start": 385.57,
+   "end": 389.67
+  },
+  {
+   "id": "s113",
+   "line": "о том, что у Ларька у метро сейчас как раз жарит свежую шурму.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ]
+   },
+   "start": 389.67,
+   "end": 394.25
+  },
+  {
+   "id": "s114",
+   "line": "И это, кстати, хорошо изучено. Ещё в конце 70 -х годов американские психологи сравнили людей, которые выиграли крупные суммы в лотерею с обычными людьми. И оказалось, что через некоторое время победители были не намного счастливее остальных.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "hedonic",
+    "step": 1
+   },
+   "start": 394.25,
+   "end": 408.95
+  },
+  {
+   "id": "s115",
+   "line": "Более того, обычные маленькие радости, разговор с другом, вкусный завтрак, хорошая погода, приносили и меньше удовольствия, чем раньше.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "МАЛЕНЬКИЕ РАДОСТИ",
+    "set": "void",
+    "sub": "РАДУЮТ МЕНЬШЕ, ЧЕМ РАНЬШЕ"
+   },
+   "bars": "scope",
+   "start": 408.95,
+   "end": 417.41
+  },
+  {
+   "id": "s116",
+   "line": "Психологи называют это гидонической адаптацией. Человек очень быстро привыкает к хорошему. И то, что вчера казалось чудом, завтра становится просто нормой.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "hedonic",
+    "step": 0
+   },
+   "start": 417.41,
+   "end": 428.19
+  },
+  {
+   "id": "s117",
+   "line": "Но ты ещё не знаешь, что самая большая беда бесконечно в денег, вовсе не скука. А то, что происходит, когда эти деньги начинают попадать к другим людям.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "САМАЯ БОЛЬШАЯ БЕДА",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "sub": "ВОВСЕ НЕ СКУКА"
+   },
+   "bars": "scope",
+   "start": 428.19,
+   "end": 438.19
+  },
+  {
+   "id": "s118",
+   "line": "Через два месяца ты решаешь, что жить только для себя неправильно. И начинаешь помогать.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "think",
+      "f": 1,
+      "e": "thinking"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЧЕРЕЗ 2 МЕСЯЦА"
+     }
+    ]
+   },
+   "start": 438.19,
+   "end": 443.77
+  },
+  {
+   "id": "s119",
+   "line": "Сначала соседям. Ты оплачиваешь их долги за квартиру.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "stairs",
+   "scene": "scene:stairs",
+   "params": {
+    "tpl": "scene",
+    "set": "stairs",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "reach",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "OLD",
+      "x": 0.55,
+      "p": "stand",
+      "f": -1,
+      "e": "surprised"
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "СОСЕДИ"
+     }
+    ]
+   },
+   "start": 443.77,
+   "end": 447.05
+  },
+  {
+   "id": "s120",
+   "line": "Потом всему подъезду.",
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.6,
+      "p": "cheer",
+      "f": -1,
+      "e": "joy"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.75,
+      "p": "wave",
+      "f": -1,
+      "e": "happy",
+      "seed": 3
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ВЕСЬ ПОДЪЕЗД"
+     }
+    ]
+   },
+   "start": 447.05,
+   "end": 448.79
+  },
+  {
+   "id": "s121",
+   "line": "Потом всему району.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.3,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.62,
+      "p": "cheer",
+      "f": -1,
+      "e": "joy",
+      "seed": 2
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.75,
+      "p": "wave",
+      "f": -1,
+      "e": "happy",
+      "seed": 3
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ВЕСЬ РАЙОН"
+     }
+    ]
+   },
+   "start": 448.79,
+   "end": 450.51
+  },
+  {
+   "id": "s122",
+   "line": "Ты создаешь фонд и раздаешь деньги всем жителям города. Каждому по миллиону. Просто так.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "tv",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 2,
+      "o": {
+       "text": "ФОНД «КАЖДОМУ ПО МИЛЛИОНУ»",
+       "sub": "ГОРОД"
+      }
+     }
+    ]
+   },
+   "start": 450.51,
+   "end": 456.57
+  },
+  {
+   "id": "s123",
+   "line": "Люди плачут на улицах.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "PLAIN",
+      "x": 0.3,
+      "p": "sad",
+      "f": 1,
+      "e": "cry"
+     },
+     {
+      "c": "OLD",
+      "x": 0.45,
+      "p": "handsOnHead",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.62,
+      "p": "cheer",
+      "f": -1,
+      "e": "cry",
+      "seed": 3
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.78,
+      "p": "cheer",
+      "f": -1,
+      "e": "joy",
+      "seed": 5
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    }
+   },
+   "start": 456.57,
+   "end": 458.49
+  },
+  {
+   "id": "s124",
+   "line": "Тебя показывают по телевизору.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "tv",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 2,
+      "o": {
+       "text": "ЧЕЛОВЕК, КОТОРЫЙ РАЗДАЛ МИЛЛИАРДЫ",
+       "sub": "ПРЯМОЙ ЭФИР"
+      }
+     }
+    ]
+   },
+   "start": 458.49,
+   "end": 460.33
+  },
+  {
+   "id": "s125",
+   "line": "Пенсионеры приходят к твоему подъезду с пирогами.",
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "OLD",
+      "x": 0.45,
+      "p": "holdFront",
+      "f": 1,
+      "e": "happy",
+      "hold": {
+       "n": "pies",
+       "s": 0.35
+      }
+     },
+     {
+      "c": "OLD",
+      "x": 0.6,
+      "p": "holdFront",
+      "f": -1,
+      "e": "happy",
+      "hold": {
+       "n": "pies",
+       "s": 0.35
+      }
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "relaxed",
+      "f": 1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    }
+   },
+   "start": 460.33,
+   "end": 463.19
+  },
+  {
+   "id": "s126",
+   "line": "Ты чувствуешь себя самым добрым человеком на свете.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "joy",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "start": 463.19,
+   "end": 466.65
+  },
+  {
+   "id": "s127",
+   "line": "Только Лёха почему -то не радуется.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "L",
+      "x": 0.29,
+      "p": "sit",
+      "f": -1,
+      "e": "worried",
+      "hold": {
+       "n": "mug",
+       "s": 0.8
+      }
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -400
+    }
+   },
+   "start": 466.65,
+   "end": 469.07
+  },
+  {
+   "id": "s128",
+   "line": "Он сидит у тебя на кухне, крутит в руках кружку и говорит, «Тём, а ты уверен? Всем по миллиону».",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "worried",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, а ты уверен? Всем по миллиону?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 469.07,
+   "end": 475.49
+  },
+  {
+   "id": "s129",
+   "line": "Это же как -то слишком просто. Так не бывает, чтобы всё было просто.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "thinking",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Так не бывает, чтобы всё было просто",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 475.49,
+   "end": 480.55
+  },
+  {
+   "id": "s130",
+   "line": "Ты отмахиваешься. Лёха, ну что плохого может случиться от денег?",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "shrug",
+      "f": 1,
+      "e": "smirk",
+      "talk": true
+     },
+     {
+      "c": "L",
+      "x": 0.29,
+      "p": "sit",
+      "f": -1,
+      "e": "worried"
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -400
+    },
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ну что плохого может случиться от денег?",
+      "x": 0.3,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 480.55,
+   "end": 485.19
+  },
+  {
+   "id": "s131",
+   "line": "Лёха пожимает плечами. Не знаю.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "L",
+      "x": 0.29,
+      "p": "shrug",
+      "f": -1,
+      "e": "thinking"
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -400
+    }
+   },
+   "start": 485.19,
+   "end": 488.31
+  },
+  {
+   "id": "s132",
+   "line": "Дед мой говорил, если что -то достаётся даром, кто -то за это всё равно платит.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "thinking",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Если что-то достаётся даром, кто-то за это всё равно платит",
+      "x": 0.74,
+      "y": 0.2,
+      "w": 520,
+      "h": 130
+     }
+    ]
+   },
+   "start": 488.31,
+   "end": 493.77
+  },
+  {
+   "id": "s133",
+   "line": "Ты тогда только посмеялся.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "kitchen"
+   },
+   "start": 493.77,
+   "end": 496.03
+  },
+  {
+   "id": "s134",
+   "line": "Правда, вместе со славой приходит и всё остальное.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ВМЕСТЕ СО СЛАВОЙ",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "sub": "ПРИХОДИТ И ВСЁ ОСТАЛЬНОЕ"
+   },
+   "bars": "scope",
+   "start": 496.03,
+   "end": 499.33
+  },
+  {
+   "id": "s135",
+   "line": "Тебе пишут тысячи незнакомых людей, мывшие одноклассники, с которыми ты не разговаривал 10 лет, вдруг вспоминает, какими вы были друзьями.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "10 482 СООБЩЕНИЯ"
+      }
+     }
+    ],
+    "so": {
+     "sky": "night"
+    }
+   },
+   "start": 499.33,
+   "end": 507.79
+  },
+  {
+   "id": "s136",
+   "line": "В кафе с тобой перестают спорить.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "scene:cafe",
+   "params": {
+    "tpl": "scene",
+    "set": "cafe",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.43,
+      "p": "sit",
+      "f": 1,
+      "e": "smirk"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.57,
+      "p": "sit",
+      "f": -1,
+      "e": "happy"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.7,
+      "p": "stand",
+      "f": -1,
+      "e": "happy",
+      "seed": 3
+     }
+    ]
+   },
+   "start": 507.79,
+   "end": 509.71
+  },
+  {
+   "id": "s137",
+   "line": "Шутки даже самые плохие, теперь вызывают у всех за столом громкий смех.",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "applause",
+     "gain": -18
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "scene:cafe",
+   "params": {
+    "tpl": "scene",
+    "set": "cafe",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.43,
+      "p": "sit",
+      "f": 1,
+      "e": "smirk",
+      "talk": true
+     },
+     {
+      "c": "GUEST",
+      "x": 0.57,
+      "p": "sit",
+      "f": -1,
+      "e": "joy"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.7,
+      "p": "cheer",
+      "f": -1,
+      "e": "joy",
+      "seed": 3
+     }
+    ]
+   },
+   "start": 509.71,
+   "end": 514.87
+  },
+  {
+   "id": "s138",
+   "line": "Ты рассказываешь о негдот, который сам считаешь ужасным, и всех охочет, кроме Лёхи.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "scene:cafe",
+   "params": {
+    "tpl": "scene",
+    "set": "cafe",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.43,
+      "p": "sit",
+      "f": 1,
+      "e": "nervous",
+      "talk": true
+     },
+     {
+      "c": "GUEST",
+      "x": 0.57,
+      "p": "sit",
+      "f": -1,
+      "e": "joy"
+     },
+     {
+      "c": "L",
+      "x": 0.7,
+      "p": "crossArms",
+      "f": -1,
+      "e": "neutral"
+     }
+    ]
+   },
+   "start": 514.87,
+   "end": 520.73
+  },
+  {
+   "id": "s139",
+   "line": "Лёха морщится.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "face:cafe",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "angry",
+    "set": "cafe"
+   },
+   "start": 520.73,
+   "end": 521.99
+  },
+  {
+   "id": "s140",
+   "line": "Тём, это не смешно.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "face:cafe",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "neutral",
+    "set": "cafe",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, это не смешно",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 340,
+      "h": 100
+     }
+    ]
+   },
+   "start": 521.99,
+   "end": 523.79
+  },
+  {
+   "id": "s141",
+   "line": "И ты вдруг понимаешь, что он теперь единственный человек, который говорит тебе правду.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "cafe",
+   "scene": "face:cafe",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "thinking",
+    "set": "cafe"
+   },
+   "start": 523.79,
+   "end": 529.31
+  },
+  {
+   "id": "s142",
+   "line": "Однажды вечером, когда ты выходишь из ресторана, рядом тормозит чёрный фургон.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "carpass",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.3,
+       0.45
+      ],
+      "wk": [
+       0,
+       0.5
+      ]
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "van",
+      "x": 0.7,
+      "y": 0.86,
+      "s": 1,
+      "path": [
+       [
+        0,
+        1.3,
+        0.86,
+        0
+       ],
+       [
+        0.6,
+        0.7,
+        0.86,
+        0
+       ],
+       [
+        1,
+        0.7,
+        0.86,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 529.31,
+   "end": 534.15
+  },
+  {
+   "id": "s143",
+   "line": "Дверь отъезжает. Двое крепких мужчин заталкивают тебя внутрь.",
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "scared"
+     },
+     {
+      "c": "THUG",
+      "x": 0.6,
+      "p": "reach",
+      "f": -1,
+      "e": "angry"
+     },
+     {
+      "c": "THUG",
+      "x": 0.7,
+      "p": "reach",
+      "f": -1,
+      "e": "angry",
+      "seed": 3
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "van",
+      "x": 0.7,
+      "y": 0.86,
+      "s": 1,
+      "o": {
+       "open": true
+      }
+     }
+    ],
+    "cam": "shake"
+   },
+   "start": 534.15,
+   "end": 538.57
+  },
+  {
+   "id": "s144",
+   "line": "Машина срывается с места.",
+   "sfx": [
+    {
+     "at": 0,
+     "name": "carpass",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [],
+    "so": {
+     "mood": "night",
+     "light": false
+    },
+    "items": [
+     {
+      "n": "van",
+      "x": 0.5,
+      "y": 0.86,
+      "s": 1,
+      "path": [
+       [
+        0,
+        0.3,
+        0.86,
+        0
+       ],
+       [
+        1,
+        1.4,
+        0.86,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 538.57,
+   "end": 540.41
+  },
+  {
+   "id": "s145",
+   "line": "Один из них сует тебе телефон с открытым банковским приложением. Переводи всё, что можешь быстро.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "ПЕРЕВОД"
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Переводи всё, что можешь. Быстро",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 100
+     }
+    ]
+   },
+   "start": 540.41,
+   "end": 546.93
+  },
+  {
+   "id": "s146",
+   "line": "Ты смотришь на них, сердце колотится, и вдруг понимаешь абсурдность ситуации.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "face:void",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "scared",
+    "set": "void"
+   },
+   "start": 546.93,
+   "end": 552.11
+  },
+  {
+   "id": "s147",
+   "line": "Ребят, вы понимаете, что всё, что могу, это бесконечность.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "face:void",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "void",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ребят, всё, что могу, — это бесконечность",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 552.11,
+   "end": 556.65
+  },
+  {
+   "id": "s148",
+   "line": "Они не понимают.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "face:void",
+   "params": {
+    "tpl": "face",
+    "c": "THUG",
+    "e": "confused",
+    "set": "void"
+   },
+   "start": 556.65,
+   "end": 557.95
+  },
+  {
+   "id": "s149",
+   "line": "Ты переводишь им по 100 миллионов каждому, прямо в машине.",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "ding",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "+100 000 000 ₽"
+      }
+     }
+    ]
+   },
+   "start": 557.95,
+   "end": 561.67
+  },
+  {
+   "id": "s150",
+   "line": "Один из похитителей смотрит на экран и почему -то начинает плакать.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "face:void",
+   "params": {
+    "tpl": "face",
+    "c": "THUG",
+    "e": "cry",
+    "set": "void",
+    "tears": true
+   },
+   "start": 561.67,
+   "end": 565.55
+  },
+  {
+   "id": "s151",
+   "line": "Второй долго молчит, а потом говорит водителю «Останови, выпусти его».",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "face:void",
+   "params": {
+    "tpl": "face",
+    "c": "THUG",
+    "e": "sad",
+    "set": "void",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Останови. Выпусти его",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 565.55,
+   "end": 570.17
+  },
+  {
+   "id": "s152",
+   "line": "Тебя высаживают на пустое крайне, фургон уезжает, а ты стоишь в темноте и у тебя трясутся руки.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "sad",
+      "f": 1,
+      "e": "scared"
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "light": false,
+     "zebra": false
+    },
+    "items": [
+     {
+      "n": "van",
+      "x": 0.7,
+      "y": 0.86,
+      "s": 1,
+      "path": [
+       [
+        0,
+        0.75,
+        0.86,
+        0
+       ],
+       [
+        1,
+        1.5,
+        0.86,
+        0
+       ]
+      ]
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 570.17,
+   "end": 577.03
+  },
+  {
+   "id": "s153",
+   "line": "Не от страха перед ними, а от того, что ты понял.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "scared",
+    "set": "street",
+    "so": {
+     "mood": "night"
+    }
+   },
+   "start": 577.03,
+   "end": 580.17
+  },
+  {
+   "id": "s154",
+   "line": "Теперь за тобой будут охотиться всегда.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ТЕПЕРЬ ЗА ТОБОЙ",
+    "set": "street",
+    "so": {
+     "mood": "night"
+    },
+    "sub": "БУДУТ ОХОТИТЬСЯ ВСЕГДА"
+   },
+   "bars": "scope",
+   "start": 580.17,
+   "end": 583.71
+  },
+  {
+   "id": "s155",
+   "line": "После этого твоя жизнь меняется.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "card:penthouse",
+   "params": {
+    "tpl": "card",
+    "str": "ЖИЗНЬ МЕНЯЕТСЯ",
+    "set": "penthouse"
+   },
+   "bars": "scope",
+   "start": 583.71,
+   "end": 585.89
+  },
+  {
+   "id": "s156",
+   "line": "У тебя появляется охрана. 6 человек в черных костюмах.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral"
+     },
+     {
+      "c": "GUARD",
+      "x": 0.3,
+      "p": "crossArms",
+      "f": 1,
+      "e": "neutral"
+     },
+     {
+      "c": "GUARD",
+      "x": 0.4,
+      "p": "crossArms",
+      "f": 1,
+      "e": "neutral",
+      "seed": 2
+     },
+     {
+      "c": "GUARD",
+      "x": 0.6,
+      "p": "crossArms",
+      "f": -1,
+      "e": "neutral",
+      "seed": 3
+     },
+     {
+      "c": "GUARD",
+      "x": 0.7,
+      "p": "crossArms",
+      "f": -1,
+      "e": "neutral",
+      "seed": 4
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "light": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ОХРАНА: 6 ЧЕЛОВЕК"
+     }
+    ]
+   },
+   "start": 585.89,
+   "end": 589.55
+  },
+  {
+   "id": "s157",
+   "line": "Ты переезжаешь из своей старой квартиры в большой город, в стеклянную башню, куда никого не пускают без пропуска.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "scene:penthouse",
+   "params": {
+    "tpl": "scene",
+    "set": "penthouse",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral"
+     },
+     {
+      "c": "GUARD",
+      "x": 0.7,
+      "p": "crossArms",
+      "f": -1,
+      "e": "neutral"
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 589.55,
+   "end": 595.75
+  },
+  {
+   "id": "s158",
+   "line": "Потом покупаешь эту башню целиком.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "tv",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 2,
+      "o": {
+       "text": "ВЛАДЕЛЕЦ БАШНИ",
+       "sub": "ЭКОНОМИКА"
+      }
+     }
+    ]
+   },
+   "start": 595.75,
+   "end": 598.13
+  },
+  {
+   "id": "s159",
+   "line": "Ты больше не ходишь пешком.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "scene:penthouse",
+   "params": {
+    "tpl": "scene",
+    "set": "penthouse",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "cam": "left"
+   },
+   "start": 598.13,
+   "end": 599.73
+  },
+  {
+   "id": "s160",
+   "line": "Не стоишь у ларика шурмой, не видишь соседей.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "neutral"
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ]
+   },
+   "start": 599.73,
+   "end": 602.91
+  },
+  {
+   "id": "s161",
+   "line": "И постепенно перестаешь видеть Леху.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "insert:penthouse",
+   "params": {
+    "tpl": "insert",
+    "set": "penthouse",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "ЛЁХА — НЕТ ОТВЕТА"
+      }
+     }
+    ]
+   },
+   "start": 602.91,
+   "end": 605.79
+  },
+  {
+   "id": "s162",
+   "line": "Сначала вы созваниваетесь раз в неделю, потом раз в месяц, а потом он просто перестает брать трубку, а ты перезванивать.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "insert:penthouse",
+   "params": {
+    "tpl": "insert",
+    "set": "penthouse",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "ПРОПУЩЕННЫЙ: ЛЁХА"
+      }
+     }
+    ]
+   },
+   "start": 605.79,
+   "end": 613.91
+  },
+  {
+   "id": "s163",
+   "line": "На свой день рождения ты устраиваешь вечеринку на последнем этаже башни,",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "cheer",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.3,
+      "p": "toast",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.62,
+      "p": "toast",
+      "f": -1,
+      "e": "happy",
+      "seed": 2
+     },
+     {
+      "c": "GUEST",
+      "x": 0.76,
+      "p": "relaxed",
+      "f": -1,
+      "e": "smile",
+      "seed": 3
+     }
+    ],
+    "so": {
+     "party": true,
+     "fireworks": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "200 ГОСТЕЙ"
+     }
+    ]
+   },
+   "start": 613.91,
+   "end": 618.25
+  },
+  {
+   "id": "s164",
+   "line": "200 гостей, живая музыка, фервер к над городам, торт в человеческий рост.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "scene:penthouse",
+   "params": {
+    "tpl": "scene",
+    "set": "penthouse",
+    "actors": [
+     {
+      "c": "GUEST",
+      "x": 0.35,
+      "p": "relaxed",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.5,
+      "p": "toast",
+      "f": -1,
+      "e": "joy",
+      "seed": 2
+     }
+    ],
+    "so": {
+     "party": true,
+     "cake": true
+    }
+   },
+   "start": 618.25,
+   "end": 623.61
+  },
+  {
+   "id": "s165",
+   "line": "Ты ходишь среди гостей и понимаешь, что не знаешь почти никого.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "scene:penthouse",
+   "params": {
+    "tpl": "scene",
+    "set": "penthouse",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral",
+      "walk": [
+       0.3,
+       0.55
+      ]
+     },
+     {
+      "c": "GUEST",
+      "x": 0.25,
+      "p": "toast",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.7,
+      "p": "relaxed",
+      "f": -1,
+      "e": "smile",
+      "seed": 3
+     }
+    ],
+    "so": {
+     "party": true
+    }
+   },
+   "start": 623.61,
+   "end": 627.43
+  },
+  {
+   "id": "s166",
+   "line": "Люди улыбаются тебе, поднимают бокалы, говорят тосты о том, какой ты замечательный.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "scene:penthouse",
+   "params": {
+    "tpl": "scene",
+    "set": "penthouse",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.3,
+      "p": "toast",
+      "f": 1,
+      "e": "happy",
+      "talk": true
+     },
+     {
+      "c": "GUEST",
+      "x": 0.6,
+      "p": "toast",
+      "f": -1,
+      "e": "joy",
+      "seed": 2
+     }
+    ],
+    "so": {
+     "party": true
+    }
+   },
+   "start": 627.43,
+   "end": 634.32
+  },
+  {
+   "id": "s167",
+   "line": "А в полночь, когда все кричат с днем рождения, ты проверяешь телефон.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "cheer",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "phone",
+      "f": 1,
+      "e": "sad",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      }
+     },
+     {
+      "c": "GUEST",
+      "x": 0.25,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "GUEST",
+      "x": 0.7,
+      "p": "cheer",
+      "f": -1,
+      "e": "joy",
+      "seed": 2
+     }
+    ],
+    "so": {
+     "party": true,
+     "fireworks": true
+    }
+   },
+   "start": 634.32,
+   "end": 639.1
+  },
+  {
+   "id": "s168",
+   "line": "От Лехи ни одного сообщения.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "insert:tower",
+   "params": {
+    "tpl": "insert",
+    "set": "tower",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "ОТ ЛЁХИ: 0"
+      }
+     }
+    ]
+   },
+   "start": 639.1,
+   "end": 641.32
+  },
+  {
+   "id": "s169",
+   "line": "От бабушки, пропущенной звонок в шесть вечера, ты не перезвонил. Было некогда.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "insert:tower",
+   "params": {
+    "tpl": "insert",
+    "set": "tower",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "БАБУШКА: 18:00"
+      }
+     }
+    ]
+   },
+   "start": 641.32,
+   "end": 647.64
+  },
+  {
+   "id": "s170",
+   "line": "Иногда ты видишь в новостях, что в твоем родном городе что -то не так. Какие -то очереди в магазинах, какие -то возмущенные люди.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "tv",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 2,
+      "o": {
+       "text": "ОЧЕРЕДИ В МАГАЗИНАХ",
+       "sub": "ТВОЙ РОДНОЙ ГОРОД"
+      }
+     }
+    ]
+   },
+   "start": 647.64,
+   "end": 654.68
+  },
+  {
+   "id": "s171",
+   "line": "Но ты не вникаешь. Ты же помог. Ты дал каждому по миллиону.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "scene:penthouse",
+   "params": {
+    "tpl": "scene",
+    "set": "penthouse",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "relaxed",
+      "f": 1,
+      "e": "neutral"
+     }
+    ]
+   },
+   "start": 654.68,
+   "end": 658.7
+  },
+  {
+   "id": "s172",
+   "line": "Что может быть плохого в миллионе?",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "penthouse",
+   "scene": "face:penthouse",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "penthouse"
+   },
+   "start": 658.7,
+   "end": 661.64
+  },
+  {
+   "id": "s173",
+   "line": "И вот мы снова там откуда начали.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "card:tower",
+   "params": {
+    "tpl": "card",
+    "str": "И ВОТ МЫ СНОВА ТАМ",
+    "set": "tower",
+    "sub": "ОТКУДА НАЧАЛИ"
+   },
+   "bars": "scope",
+   "start": 661.64,
+   "end": 664.98
+  },
+  {
+   "id": "s174",
+   "line": "Ночь. Крыша твоего небоскреба. Внизу горят огни.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "neutral"
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 664.98,
+   "end": 669.02
+  },
+  {
+   "id": "s175",
+   "line": "Звонит телефон. Леха. Впервые за три месяца.",
+   "sfx": [
+    {
+     "at": 0,
+     "name": "phonering",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "phone",
+      "f": 1,
+      "e": "surprised",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      }
+     }
+    ]
+   },
+   "start": 669.02,
+   "end": 672.6
+  },
+  {
+   "id": "s176",
+   "line": "Голос усталый, чужой.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "shop"
+   },
+   "start": 672.6,
+   "end": 674.84
+  },
+  {
+   "id": "s177",
+   "line": "Тём, мне нужны деньги.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, мне нужны деньги",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 400,
+      "h": 100
+     }
+    ]
+   },
+   "start": 674.84,
+   "end": 677.44
+  },
+  {
+   "id": "s178",
+   "line": "Лех, конечно. Сколько? Хочешь миллиард?",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "face:tower",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smile",
+    "set": "tower",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Конечно. Сколько? Хочешь миллиард?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 677.44,
+   "end": 680.34
+  },
+  {
+   "id": "s179",
+   "line": "Он молчит. А потом говорит тихо.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "neutral",
+    "set": "shop"
+   },
+   "start": 680.34,
+   "end": 683.0
+  },
+  {
+   "id": "s180",
+   "line": "Да не в этом дело.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Да не в этом дело",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 340,
+      "h": 100
+     }
+    ]
+   },
+   "start": 683.0,
+   "end": 684.28
+  },
+  {
+   "id": "s181",
+   "line": "Это всё из -за тебя.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "angry",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Это всё из-за тебя",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 360,
+      "h": 100
+     }
+    ]
+   },
+   "start": 684.28,
+   "end": 686.34
+  },
+  {
+   "id": "s182",
+   "line": "И Леха рассказывает.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "phone",
+      "f": 1,
+      "e": "worried",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      }
+     }
+    ],
+    "cam": "push"
+   },
+   "start": 686.34,
+   "end": 687.98
+  },
+  {
+   "id": "s183",
+   "line": "После того, как ты раздал всему городу по миллиону, люди бросились покупать. Машины, телевизоры, квартиры, продукты.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "scene:store",
+   "params": {
+    "tpl": "scene",
+    "set": "store",
+    "actors": [
+     {
+      "c": "PLAIN",
+      "x": 0.3,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.1,
+       0.5
+      ],
+      "run": true
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.5,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.3,
+       0.75
+      ],
+      "run": true,
+      "seed": 2
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.7,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.5,
+       0.95
+      ],
+      "run": true,
+      "seed": 3
+     }
+    ],
+    "cam": "right"
+   },
+   "start": 687.98,
+   "end": 694.88
+  },
+  {
+   "id": "s184",
+   "line": "Денью всех появились. А вот товаров больше не стало. Хлебы пекут столько же. Машин привозят столько же. Квартир столько же.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "inflation"
+   },
+   "start": 694.88,
+   "end": 703.3
+  },
+  {
+   "id": "s185",
+   "line": "И цены полетели вверх. Шурма о метро теперь стоит 3 тысячи.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "3000 ₽"
+      }
+     }
+    ],
+    "priceColor": "#c83a3a",
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЦЕНЫ ВВЕРХ",
+      "color": "#ff6f61"
+     }
+    ]
+   },
+   "start": 703.3,
+   "end": 707.44
+  },
+  {
+   "id": "s186",
+   "line": "Оренда Лёхинова гаража выросла в 5 раз. За бчасти в 6.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "sad",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "lift": false
+    },
+    "ui": [
+     {
+      "k": "readout",
+      "label": "АРЕНДА",
+      "value": "×5",
+      "x": 0.72,
+      "y": 0.3,
+      "at": 0.1,
+      "color": "#ff6f61"
+     },
+     {
+      "k": "readout",
+      "label": "ЗАПЧАСТИ",
+      "value": "×6",
+      "x": 0.72,
+      "y": 0.42,
+      "at": 0.5,
+      "color": "#ff6f61"
+     }
+    ]
+   },
+   "start": 707.44,
+   "end": 711.92
+  },
+  {
+   "id": "s187",
+   "line": "А клиенты не могут заплатить за ремонт, потому что их миллионы давно растаяли.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "shrug",
+      "f": 1,
+      "e": "sad"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.6,
+      "p": "shrug",
+      "f": -1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    }
+   },
+   "start": 711.92,
+   "end": 716.72
+  },
+  {
+   "id": "s188",
+   "line": "Хуже всех тем, кому твой фонд не достался, говорит Леха. Приезжим. Тем, кто не успел зарегистрироваться. Тем, кто живёт на зарплату.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "PLAIN",
+      "x": 0.35,
+      "p": "sad",
+      "f": 1,
+      "e": "sad"
+     },
+     {
+      "c": "OLD",
+      "x": 0.5,
+      "p": "sad",
+      "f": -1,
+      "e": "sad"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.66,
+      "p": "sad",
+      "f": -1,
+      "e": "worried",
+      "seed": 3
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false
+    }
+   },
+   "start": 716.72,
+   "end": 725.64
+  },
+  {
+   "id": "s189",
+   "line": "И потом, совсем тихо. Твоя мама звонила мне на прошлой неделе.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "shop",
+    "talk": true
+   },
+   "start": 725.64,
+   "end": 730.26
+  },
+  {
+   "id": "s190",
+   "line": "Спрашивала, не одолжу ли я ей до зарплаты? Я ей неудобно просить у тебя.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Спрашивала, не одолжу ли я ей до зарплаты",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 730.26,
+   "end": 734.82
+  },
+  {
+   "id": "s191",
+   "line": "Ты же теперь там.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ты же теперь там",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 320,
+      "h": 100
+     }
+    ]
+   },
+   "start": 734.82,
+   "end": 737.12
+  },
+  {
+   "id": "s192",
+   "line": "Ты стоишь на крыше. Ветер треплет куртку.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "scene:tower",
+   "params": {
+    "tpl": "scene",
+    "set": "tower",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "scared"
+     }
+    ],
+    "cam": "slow",
+    "fx": [
+     "dust",
+     "snow"
+    ]
+   },
+   "start": 737.12,
+   "end": 740.42
+  },
+  {
+   "id": "s193",
+   "line": "И впервые за полгода тебе становится по -настоящему страшно.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "face:tower",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "scared",
+    "set": "tower"
+   },
+   "start": 740.42,
+   "end": 744.66
+  },
+  {
+   "id": "s194",
+   "line": "То, что случилось, называется инфляцией. И это не твоё изобретение.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "ИНФЛЯЦИЯ",
+    "set": "void",
+    "sub": "И ЭТО НЕ ТВОЁ ИЗОБРЕТЕНИЕ"
+   },
+   "bars": "scope",
+   "start": 744.66,
+   "end": 749.7
+  },
+  {
+   "id": "s195",
+   "line": "В 1324 году правитель африканской империи Мали, по имени Манса Муса, отправился в поломничество в Мекку. С собой он вёс столько золоты, что, проезжая через Каир, щедро раздавал его горожанам. Золото в городе так подешевело, что по рассказам летописцев его цена не могла восстановиться больше десяти лет.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "mansa"
+   },
+   "start": 749.7,
+   "end": 770.86
+  },
+  {
+   "id": "s196",
+   "line": "А в Германии в 20 -е годы прошлого века государство печатало деньги, чтобы расплатиться с долгами. Цены росли так быстро, что рабочим выдавали зарплату дважды в день, а люди везли деньги в магазин в тачках.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "germany"
+   },
+   "start": 770.86,
+   "end": 784.16
+  },
+  {
+   "id": "s197",
+   "line": "И ты вдруг понимаешь простую вещь.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "face:tower",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "thinking",
+    "set": "tower"
+   },
+   "start": 784.16,
+   "end": 786.24
+  },
+  {
+   "id": "s198",
+   "line": "Деньги – это небогатство. Это просто договорённость. Бумажка, на которую все согласились обменивать хлеб, работу и время.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "agreement"
+   },
+   "start": 786.24,
+   "end": 795.72
+  },
+  {
+   "id": "s199",
+   "line": "Если бумажек становится в тысячу раз больше, а хлеба нет, то бумажка просто начинает стоить в тысячу раз меньше.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "agreement",
+    "k": 2
+   },
+   "start": 795.72,
+   "end": 803.1
+  },
+  {
+   "id": "s200",
+   "line": "Ты не сделал людей богаче.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "card:tower",
+   "params": {
+    "tpl": "card",
+    "str": "ТЫ НЕ СДЕЛАЛ ЛЮДЕЙ БОГАЧЕ",
+    "set": "tower"
+   },
+   "bars": "scope",
+   "start": 803.1,
+   "end": 805.34
+  },
+  {
+   "id": "s201",
+   "line": "Ты сделал их деньги дешевле.",
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   },
+   "set": "tower",
+   "scene": "card:tower",
+   "params": {
+    "tpl": "card",
+    "str": "ТЫ СДЕЛАЛ ИХ ДЕНЬГИ ДЕШЕВЛЕ",
+    "set": "tower"
+   },
+   "bars": "scope",
+   "start": 805.34,
+   "end": 808.4
+  },
+  {
+   "id": "s202",
+   "line": "На следующий утро ты впервые за три месяца едешь в родной город, без охраны. На обычные электрички.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "set": "metro",
+   "scene": "scene:metro",
+   "params": {
+    "tpl": "scene",
+    "set": "metro",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "thinking"
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "БЕЗ ОХРАНЫ"
+     }
+    ]
+   },
+   "start": 808.4,
+   "end": 815.6
+  },
+  {
+   "id": "s203",
+   "line": "И не узнаешь его.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "confused",
+      "walk": [
+       0.3,
+       0.5
+      ]
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false
+    }
+   },
+   "start": 815.6,
+   "end": 817.54
+  },
+  {
+   "id": "s204",
+   "line": "Ценники в магазинах переписаны маркером, поверх старых.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "insert:store",
+   "params": {
+    "tpl": "insert",
+    "set": "store",
+    "items": [
+     {
+      "n": "pricetag",
+      "x": 0.35,
+      "y": 0.6,
+      "s": 2.4,
+      "o": {
+       "old": "89",
+       "v": "890 ₽"
+      }
+     },
+     {
+      "n": "pricetag",
+      "x": 0.65,
+      "y": 0.6,
+      "s": 2.4,
+      "o": {
+       "old": "120",
+       "v": "1500 ₽"
+      }
+     }
+    ]
+   },
+   "start": 817.54,
+   "end": 821.1
+  },
+  {
+   "id": "s205",
+   "line": "У банкоматов очереди.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "PLAIN",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "sad"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.55,
+      "p": "stand",
+      "f": 1,
+      "e": "sad",
+      "seed": 2
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.65,
+      "p": "stand",
+      "f": 1,
+      "e": "sad",
+      "seed": 3
+     },
+     {
+      "c": "OLD",
+      "x": 0.35,
+      "p": "stand",
+      "f": 1,
+      "e": "worried"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "atm",
+      "x": 0.64,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "text": "НЕТ\nНАЛИЧНЫХ",
+       "cash": false
+      }
+     }
+    ]
+   },
+   "start": 821.1,
+   "end": 823.14
+  },
+  {
+   "id": "s206",
+   "line": "Пенсионерка у Кассы считает мелочь и откладывает обратно пакет молока.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "scene:store",
+   "params": {
+    "tpl": "scene",
+    "set": "store",
+    "actors": [
+     {
+      "c": "OLD",
+      "x": 0.5,
+      "p": "holdFront",
+      "f": 1,
+      "e": "sad",
+      "hold": {
+       "n": "milk",
+       "s": 0.7
+      }
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.75,
+      "p": "stand",
+      "f": -1,
+      "e": "neutral"
+     },
+     {
+      "c": "A",
+      "x": 0.32,
+      "p": "stand",
+      "f": 1,
+      "e": "sad"
+     }
+    ]
+   },
+   "start": 823.14,
+   "end": 827.52
+  },
+  {
+   "id": "s207",
+   "line": "Ты стоишь рядом и не знаешь, что делать.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "face:store",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "worried",
+    "set": "store"
+   },
+   "start": 827.52,
+   "end": 829.98
+  },
+  {
+   "id": "s208",
+   "line": "Ты можешь заплатить за её молоко. Можешь заплатить за молоко всего города, но ты уже знаешь, чем это кончится.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "scene:store",
+   "params": {
+    "tpl": "scene",
+    "set": "store",
+    "actors": [
+     {
+      "c": "OLD",
+      "x": 0.5,
+      "p": "sad",
+      "f": 1,
+      "e": "sad"
+     },
+     {
+      "c": "A",
+      "x": 0.32,
+      "p": "reach",
+      "f": 1,
+      "e": "thinking"
+     }
+    ],
+    "items": [
+     {
+      "n": "milk",
+      "x": 0.6,
+      "y": 0.62,
+      "s": 1
+     }
+    ]
+   },
+   "start": 829.98,
+   "end": 836.92
+  },
+  {
+   "id": "s209",
+   "line": "Первым делом ты едешь к маме.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "stairs",
+   "scene": "scene:stairs",
+   "params": {
+    "tpl": "scene",
+    "set": "stairs",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.3,
+       0.6
+      ],
+      "wk": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    "so": {
+     "open": 0.4
+    }
+   },
+   "start": 836.92,
+   "end": 838.7
+  },
+  {
+   "id": "s210",
+   "line": "Она открывает дверь и почему -то мущается, будто это она перед тобой виновата.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "stairs",
+   "scene": "scene:stairs",
+   "params": {
+    "tpl": "scene",
+    "set": "stairs",
+    "actors": [
+     {
+      "c": "MOM",
+      "x": 0.75,
+      "p": "sad",
+      "f": -1,
+      "e": "nervous"
+     },
+     {
+      "c": "A",
+      "x": 0.6,
+      "p": "stand",
+      "f": 1,
+      "e": "surprised"
+     }
+    ],
+    "so": {
+     "open": 0.8
+    }
+   },
+   "start": 838.7,
+   "end": 843.5
+  },
+  {
+   "id": "s211",
+   "line": "На кухне пустой холодильник и пачка гречки.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "noKettle": true
+    },
+    "items": [
+     {
+      "n": "fridge",
+      "x": 0.62,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "open": true
+      }
+     }
+    ]
+   },
+   "start": 843.5,
+   "end": 846.66
+  },
+  {
+   "id": "s212",
+   "line": "Мам, почему ты мне не сказала?",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "sad",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Мам, почему ты мне не сказала?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 420,
+      "h": 100
+     }
+    ]
+   },
+   "start": 846.66,
+   "end": 849.14
+  },
+  {
+   "id": "s213",
+   "line": "Мама поправляет халат.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "nervous",
+    "set": "kitchen"
+   },
+   "start": 849.14,
+   "end": 850.82
+  },
+  {
+   "id": "s214",
+   "line": "Да ну, тёмочка, ты же теперь такой занятой, по телевизору тебя показывают неудобно как -то.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "sad",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ты же теперь такой занятой… неудобно как-то",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 850.82,
+   "end": 857.02
+  },
+  {
+   "id": "s215",
+   "line": "Ты обнимаешь её крепко, как в детстве.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "hug",
+      "f": 1,
+      "e": "cry"
+     },
+     {
+      "c": "MOM",
+      "x": 0.53,
+      "p": "hug",
+      "f": -1,
+      "e": "cry"
+     }
+    ],
+    "fx": [
+     "dust",
+     "hearts"
+    ]
+   },
+   "start": 857.02,
+   "end": 860.06
+  },
+  {
+   "id": "s216",
+   "line": "И понимаешь, что самое страшное цена твоих денег — не цены в магазине, а то, что родная мама стеснялась тебе позвонить.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "card:kitchen",
+   "params": {
+    "tpl": "card",
+    "str": "САМАЯ СТРАШНАЯ ЦЕНА",
+    "set": "kitchen",
+    "sub": "МАМА СТЕСНЯЛАСЬ ТЕБЕ ПОЗВОНИТЬ"
+   },
+   "bars": "scope",
+   "start": 860.06,
+   "end": 867.8
+  },
+  {
+   "id": "s217",
+   "line": "Ты едешь б деду. Дед сидит на крыльце дачи, той самой с новой крышей и чинит старую удочку.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "neutral",
+      "chair": true,
+      "hold": {
+       "n": "rod",
+       "s": 0.4
+      }
+     },
+     {
+      "c": "A",
+      "x": 0.25,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.1,
+       0.32
+      ],
+      "wk": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    "so": {
+     "newRoof": true
+    }
+   },
+   "start": 867.8,
+   "end": 874.32
+  },
+  {
+   "id": "s218",
+   "line": "Новую лодку он оказывается давно продал.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "neutral",
+      "hold": {
+       "n": "rod",
+       "s": 0.4
+      }
+     },
+     {
+      "c": "A",
+      "x": 0.32,
+      "p": "stand",
+      "f": 1,
+      "e": "surprised"
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЛОДКУ ПРОДАЛ"
+     }
+    ]
+   },
+   "start": 874.32,
+   "end": 876.82
+  },
+  {
+   "id": "s219",
+   "line": "А что мне с ней делать, тём? Бензин теперь дороже лодки.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "smirk",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Бензин теперь дороже лодки",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 400,
+      "h": 100
+     }
+    ]
+   },
+   "start": 876.82,
+   "end": 881.46
+  },
+  {
+   "id": "s220",
+   "line": "Ты садишься рядом и рассказываешь ему всё.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "neutral"
+     },
+     {
+      "c": "A",
+      "x": 0.38,
+      "p": "sit",
+      "f": 1,
+      "e": "sad",
+      "talk": true
+     }
+    ],
+    "so": {
+     "newRoof": true
+    }
+   },
+   "start": 881.46,
+   "end": 884.22
+  },
+  {
+   "id": "s221",
+   "line": "Дед долго молчит. Потом откладывает удочку.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "thinking"
+     },
+     {
+      "c": "A",
+      "x": 0.38,
+      "p": "sit",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "cam": "slow"
+   },
+   "start": 884.22,
+   "end": 887.48
+  },
+  {
+   "id": "s222",
+   "line": "Ты, тёма, неправильно понял, что у тебя есть, говорит он.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "determined",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ты неправильно понял, что у тебя есть",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 887.48,
+   "end": 891.52
+  },
+  {
+   "id": "s223",
+   "line": "Деньги — это небогадство.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "thinking",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Деньги — это не богатство",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 400,
+      "h": 100
+     }
+    ]
+   },
+   "start": 891.52,
+   "end": 893.4
+  },
+  {
+   "id": "s224",
+   "line": "Богадство — это то, что люди умеют делать руками и головой.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "card:dacha",
+   "params": {
+    "tpl": "card",
+    "str": "БОГАТСТВО",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "sub": "ТО, ЧТО ЛЮДИ УМЕЮТ ДЕЛАТЬ РУКАМИ И ГОЛОВОЙ"
+   },
+   "bars": "scope",
+   "start": 893.4,
+   "end": 897.56
+  },
+  {
+   "id": "s225",
+   "line": "Хлеб, дома, машины, лекарства.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "insert:dacha",
+   "params": {
+    "tpl": "insert",
+    "set": "dacha",
+    "items": [
+     {
+      "n": "bread",
+      "x": 0.3,
+      "y": 0.7,
+      "s": 1.6
+     },
+     {
+      "n": "milk",
+      "x": 0.5,
+      "y": 0.72,
+      "s": 1.6
+     },
+     {
+      "n": "car",
+      "x": 0.72,
+      "y": 0.75,
+      "s": 0.6
+     }
+    ],
+    "so": {
+     "newRoof": true
+    }
+   },
+   "start": 897.56,
+   "end": 900.26
+  },
+  {
+   "id": "s226",
+   "line": "А деньги — это так. Записка, которая говорит кому, что положено.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "smirk",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "А деньги — записка, кому что положено",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 900.26,
+   "end": 904.44
+  },
+  {
+   "id": "s227",
+   "line": "Хочешь помочь, не записки раздавай. Сделай так, чтобы было больше хлеба.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "determined",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Хочешь помочь — сделай, чтобы было больше хлеба",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 120
+     }
+    ]
+   },
+   "start": 904.44,
+   "end": 909.86
+  },
+  {
+   "id": "s228",
+   "line": "Ты смотришь на деда.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "smile"
+     },
+     {
+      "c": "A",
+      "x": 0.38,
+      "p": "sit",
+      "f": 1,
+      "e": "awe"
+     }
+    ],
+    "so": {
+     "newRoof": true
+    }
+   },
+   "start": 909.86,
+   "end": 911.48
+  },
+  {
+   "id": "s229",
+   "line": "Сорок лет он проработал инженером на заводе.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "card:dacha",
+   "params": {
+    "tpl": "card",
+    "str": "40 ЛЕТ ИНЖЕНЕРОМ",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "sub": "НА ЗАВОДЕ"
+   },
+   "bars": "scope",
+   "start": 911.48,
+   "end": 914.08
+  },
+  {
+   "id": "s230",
+   "line": "И кажется, понимает в экономике больше, чем все телевизионные эксперты, которые сейчас ругают тебя в гостях.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "tv",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 2,
+      "o": {
+       "text": "ЭКСПЕРТЫ РУГАЮТ МИЛЛИАРДЕРА",
+       "sub": "ТОК-ШОУ"
+      }
+     }
+    ]
+   },
+   "start": 914.08,
+   "end": 920.76
+  },
+  {
+   "id": "s231",
+   "line": "И ты начинаешь всё заново, на этот раз по -другому.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "card:bakery",
+   "params": {
+    "tpl": "card",
+    "str": "ВСЁ ЗАНОВО",
+    "set": "bakery",
+    "sub": "НА ЭТОТ РАЗ ПО-ДРУГОМУ"
+   },
+   "bars": "scope",
+   "start": 920.76,
+   "end": 925.42
+  },
+  {
+   "id": "s232",
+   "line": "Ты закрываешь фонд, больше никаких миллионов на руки.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "tv",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 2,
+      "o": {
+       "text": "ФОНД ЗАКРЫТ",
+       "sub": "ГОРОД"
+      }
+     }
+    ]
+   },
+   "start": 925.42,
+   "end": 928.98
+  },
+  {
+   "id": "s233",
+   "line": "Вместо этого ты строишь новую пекарню, большую, на весь город.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "scene:bakery",
+   "params": {
+    "tpl": "scene",
+    "set": "bakery",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "cheer",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "BAKER",
+      "x": 0.5,
+      "p": "holdFront",
+      "f": -1,
+      "e": "smile",
+      "hold": {
+       "n": "bread",
+       "s": 0.5
+      }
+     }
+    ],
+    "so": {
+     "title": "ГОРОДСКАЯ ПЕКАРНЯ"
+    }
+   },
+   "start": 928.98,
+   "end": 934.12
+  },
+  {
+   "id": "s234",
+   "line": "Тепличный комбинат, где круглый год растут огурцы и помидоры.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "scene:store",
+   "params": {
+    "tpl": "scene",
+    "set": "store",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "holdFront",
+      "f": 1,
+      "e": "smile",
+      "hold": {
+       "n": "cucumber",
+       "s": 0.8
+      }
+     },
+     {
+      "c": "WORKER",
+      "x": 0.58,
+      "p": "holdFront",
+      "f": -1,
+      "e": "happy",
+      "hold": {
+       "n": "cucumber",
+       "s": 0.8
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ТЕПЛИЧНЫЙ КОМБИНАТ"
+     }
+    ]
+   },
+   "start": 934.12,
+   "end": 937.94
+  },
+  {
+   "id": "s235",
+   "line": "Цех, где делают запчасти для машин.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "WORKER",
+      "x": 0.4,
+      "p": "holdFront",
+      "f": 1,
+      "e": "determined",
+      "hold": {
+       "n": "wrench",
+       "s": 0.7
+      }
+     },
+     {
+      "c": "WORKER",
+      "x": 0.55,
+      "p": "explain",
+      "f": -1,
+      "e": "happy",
+      "seed": 3
+     },
+     {
+      "c": "A",
+      "x": 0.25,
+      "p": "relaxed",
+      "f": 1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "title": "ЦЕХ ЗАПЧАСТЕЙ",
+     "lift": false
+    }
+   },
+   "start": 937.94,
+   "end": 940.54
+  },
+  {
+   "id": "s236",
+   "line": "Ты покупаешь оборудование для городской больницы.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "ward",
+   "scene": "scene:ward",
+   "params": {
+    "tpl": "scene",
+    "set": "ward",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.35,
+      "p": "stand",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ОБОРУДОВАНИЕ ДЛЯ БОЛЬНИЦЫ"
+     }
+    ]
+   },
+   "start": 940.54,
+   "end": 943.44
+  },
+  {
+   "id": "s237",
+   "line": "Нанимаешь людей. Платишь им обычные, честные зарплаты.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "scene:bakery",
+   "params": {
+    "tpl": "scene",
+    "set": "bakery",
+    "actors": [
+     {
+      "c": "WORKER",
+      "x": 0.35,
+      "p": "holdFront",
+      "f": 1,
+      "e": "happy",
+      "hold": {
+       "n": "bread",
+       "s": 0.5
+      }
+     },
+     {
+      "c": "BAKER",
+      "x": 0.5,
+      "p": "explain",
+      "f": -1,
+      "e": "smile"
+     },
+     {
+      "c": "A",
+      "x": 0.65,
+      "p": "relaxed",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "title": "ГОРОДСКАЯ ПЕКАРНЯ"
+    }
+   },
+   "start": 943.44,
+   "end": 947.7
+  },
+  {
+   "id": "s238",
+   "line": "Экономисты, кстати, объяснили бы это так. Цены растут, когда денег становится больше, чем товаров.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "balance"
+   },
+   "start": 947.7,
+   "end": 953.66
+  },
+  {
+   "id": "s239",
+   "line": "А чтобы цены успокоились, нужно либо уменьшить количество денег, либо увеличить количество товаров.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "balance",
+    "fix": true
+   },
+   "start": 953.66,
+   "end": 959.94
+  },
+  {
+   "id": "s240",
+   "line": "Забрать деньги ты не можешь. Значит, остается одно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "card:bakery",
+   "params": {
+    "tpl": "card",
+    "str": "ЗАБРАТЬ ДЕНЬГИ НЕЛЬЗЯ",
+    "set": "bakery",
+    "sub": "ЗНАЧИТ, НУЖНО БОЛЬШЕ ТОВАРОВ"
+   },
+   "bars": "scope",
+   "start": 959.94,
+   "end": 963.36
+  },
+  {
+   "id": "s241",
+   "line": "Сделать так, чтобы хлеба, огурцов и запчастей стало столько, чтобы на них хватало всем.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "inflation",
+    "fix": true
+   },
+   "start": 963.36,
+   "end": 969.22
+  },
+  {
+   "id": "s242",
+   "line": "Это занимает почти год. Это скучно. Это не показывает по телевизору. Никто не приходит к тебе с пирогами.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "card:bakery",
+   "params": {
+    "tpl": "card",
+    "str": "ПОЧТИ ГОД",
+    "set": "bakery",
+    "sub": "СКУЧНО. НЕ ПО ТЕЛЕВИЗОРУ. БЕЗ ПИРОГОВ"
+   },
+   "bars": "scope",
+   "start": 969.22,
+   "end": 976.42
+  },
+  {
+   "id": "s243",
+   "line": "Но постепенно цены в городе перестают расти. Потом начинают медленно опускаться.",
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   },
+   "set": "store",
+   "scene": "insert:store",
+   "params": {
+    "tpl": "insert",
+    "set": "store",
+    "items": [
+     {
+      "n": "pricetag",
+      "x": 0.35,
+      "y": 0.6,
+      "s": 2.4,
+      "o": {
+       "old": "1500",
+       "v": "120 ₽"
+      }
+     },
+     {
+      "n": "pricetag",
+      "x": 0.65,
+      "y": 0.6,
+      "s": 2.4,
+      "o": {
+       "old": "890",
+       "v": "89 ₽"
+      }
+     }
+    ]
+   },
+   "start": 976.42,
+   "end": 981.6
+  },
+  {
+   "id": "s244",
+   "line": "Шурмао метро снова стоит 300 рублей.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     },
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ]
+   },
+   "start": 981.6,
+   "end": 984.22
+  },
+  {
+   "id": "s245",
+   "line": "В день, когда ты это видишь, ты покупаешь сразу 4.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "surprised"
+     },
+     {
+      "c": "A",
+      "x": 0.55,
+      "p": "holdFront",
+      "f": 1,
+      "e": "joy",
+      "hold": [
+       {
+        "n": "shawarma",
+        "s": 0.5
+       },
+       {
+        "n": "shawarma",
+        "s": 0.5,
+        "dx": 24
+       }
+      ]
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "×4"
+     }
+    ]
+   },
+   "start": 984.22,
+   "end": 987.58
+  },
+  {
+   "id": "s246",
+   "line": "Продавец смотрит на тебя с подозрением. Его можно понять.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "SELLER",
+    "e": "confused",
+    "set": "street",
+    "so": {
+     "mood": "day"
+    }
+   },
+   "start": 987.58,
+   "end": 991.14
+  },
+  {
+   "id": "s247",
+   "line": "Последний раз, когда ты так радовался, в городе случилась инфляция.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "SELLER",
+      "x": 0.8,
+      "p": "crossArms",
+      "f": -1,
+      "e": "smirk"
+     },
+     {
+      "c": "A",
+      "x": 0.55,
+      "p": "holdFront",
+      "f": 1,
+      "e": "happy",
+      "hold": {
+       "n": "shawarma",
+       "s": 0.5
+      }
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false,
+     "zebra": false
+    },
+    "back": [
+     {
+      "n": "kiosk",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "price": "300 ₽"
+      }
+     }
+    ]
+   },
+   "start": 991.14,
+   "end": 995.6
+  },
+  {
+   "id": "s248",
+   "line": "Бабушка, кстати, становится главным консультантом по пекарне.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "scene:bakery",
+   "params": {
+    "tpl": "scene",
+    "set": "bakery",
+    "actors": [
+     {
+      "c": "BABA",
+      "x": 0.45,
+      "p": "explain",
+      "f": 1,
+      "e": "determined",
+      "talk": true
+     },
+     {
+      "c": "BAKER",
+      "x": 0.6,
+      "p": "stand",
+      "f": -1,
+      "e": "nervous"
+     }
+    ],
+    "so": {
+     "title": "ГОРОДСКАЯ ПЕКАРНЯ"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ГЛАВНЫЙ КОНСУЛЬТАНТ"
+     }
+    ]
+   },
+   "start": 995.6,
+   "end": 999.12
+  },
+  {
+   "id": "s249",
+   "line": "Она приезжает туда в первый же день, пробует хлеб, морщица и говорит главному пекарю.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "scene:bakery",
+   "params": {
+    "tpl": "scene",
+    "set": "bakery",
+    "actors": [
+     {
+      "c": "BABA",
+      "x": 0.45,
+      "p": "holdFront",
+      "f": 1,
+      "e": "angry",
+      "hold": {
+       "n": "bread",
+       "s": 0.5
+      }
+     },
+     {
+      "c": "BAKER",
+      "x": 0.6,
+      "p": "stand",
+      "f": -1,
+      "e": "nervous"
+     }
+    ],
+    "so": {
+     "title": "ГОРОДСКАЯ ПЕКАРНЯ"
+    }
+   },
+   "start": 999.12,
+   "end": 1004.68
+  },
+  {
+   "id": "s250",
+   "line": "Сынок, ну кто ж так тесто месяц.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "face:bakery",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "smirk",
+    "set": "bakery",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Сынок, ну кто ж так тесто месит",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1004.68,
+   "end": 1007.44
+  },
+  {
+   "id": "s251",
+   "line": "И остается на неделю.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "scene:bakery",
+   "params": {
+    "tpl": "scene",
+    "set": "bakery",
+    "actors": [
+     {
+      "c": "BABA",
+      "x": 0.45,
+      "p": "explain",
+      "f": 1,
+      "e": "happy",
+      "talk": true
+     },
+     {
+      "c": "BAKER",
+      "x": 0.6,
+      "p": "holdFront",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "title": "ГОРОДСКАЯ ПЕКАРНЯ"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "НА НЕДЕЛЮ"
+     }
+    ]
+   },
+   "start": 1007.44,
+   "end": 1009.88
+  },
+  {
+   "id": "s252",
+   "line": "Через месяц самые раскупаемые пирожки в городе. По бабушкеному рецепту. С капустой.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "insert:bakery",
+   "params": {
+    "tpl": "insert",
+    "set": "bakery",
+    "items": [
+     {
+      "n": "pies",
+      "x": 0.5,
+      "y": 0.75,
+      "s": 2.6,
+      "o": {
+       "n": 8
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ХИТ ГОРОДА: С КАПУСТОЙ"
+     }
+    ]
+   },
+   "start": 1009.88,
+   "end": 1015.9
+  },
+  {
+   "id": "s253",
+   "line": "Бабушка категорически отказывается брать за рецепт деньги. Мне Тёма денег не надо.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "face:bakery",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "determined",
+    "set": "bakery",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Мне, Тёма, денег не надо",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1015.9,
+   "end": 1021.38
+  },
+  {
+   "id": "s254",
+   "line": "Мне надо, чтобы люди ели нормально.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "bakery",
+   "scene": "face:bakery",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "smile",
+    "set": "bakery",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Мне надо, чтобы люди ели нормально",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1021.38,
+   "end": 1023.94
+  },
+  {
+   "id": "s255",
+   "line": "Но главное ты делаешь не на заводах.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "card:shop",
+   "params": {
+    "tpl": "card",
+    "str": "НО ГЛАВНОЕ",
+    "set": "shop",
+    "sub": "ТЫ ДЕЛАЕШЬ НЕ НА ЗАВОДАХ"
+   },
+   "bars": "scope",
+   "start": 1023.94,
+   "end": 1026.52
+  },
+  {
+   "id": "s256",
+   "line": "Однажды утром ты приходишь в Лёхин гараж без охраны в старой куртке.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "stand",
+      "f": 1,
+      "e": "nervous",
+      "walk": [
+       0.15,
+       0.32
+      ],
+      "wk": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "БЕЗ ОХРАНЫ, В СТАРОЙ КУРТКЕ"
+     }
+    ]
+   },
+   "start": 1026.52,
+   "end": 1030.84
+  },
+  {
+   "id": "s257",
+   "line": "Лёха лежит под машиной, только ноги торчат.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "lie",
+      "f": 1,
+      "e": "neutral",
+      "rot": -1.55,
+      "dy": 0.13
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "stand",
+      "f": 1,
+      "e": "nervous"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    }
+   },
+   "start": 1030.84,
+   "end": 1033.84
+  },
+  {
+   "id": "s258",
+   "line": "Лёх. Ноги замирают.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "lie",
+      "f": 1,
+      "e": "neutral",
+      "rot": -1.55,
+      "dy": 0.13
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "talk",
+      "f": 1,
+      "e": "nervous",
+      "talk": true
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    },
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Лёх…",
+      "x": 0.3,
+      "y": 0.3,
+      "w": 200,
+      "h": 90
+     }
+    ]
+   },
+   "start": 1033.84,
+   "end": 1036.06
+  },
+  {
+   "id": "s259",
+   "line": "Лёха выкатывается на тележке весь в масле и долго смотрит на тебя снизу вверх.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "sit",
+      "f": 1,
+      "e": "neutral",
+      "chair": false,
+      "dy": 0.06
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "stand",
+      "f": 1,
+      "e": "nervous"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    },
+    "items": [
+     {
+      "n": "stain",
+      "x": 0.46,
+      "y": 0.66,
+      "s": 1.2
+     }
+    ]
+   },
+   "start": 1036.06,
+   "end": 1041.68
+  },
+  {
+   "id": "s260",
+   "line": "Лёх, прости меня. Я думал, что помогаю.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "sad",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Лёх, прости меня. Я думал, что помогаю",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1041.68,
+   "end": 1045.14
+  },
+  {
+   "id": "s261",
+   "line": "А на самом деле я просто заваливал всех деньгами. И тебя тоже.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "cry",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "А на самом деле я просто заваливал всех деньгами",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 120
+     }
+    ]
+   },
+   "start": 1045.14,
+   "end": 1050.26
+  },
+  {
+   "id": "s262",
+   "line": "Вместо того, чтобы просто быть рядом.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "cry",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Вместо того чтобы просто быть рядом",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1050.26,
+   "end": 1053.0
+  },
+  {
+   "id": "s263",
+   "line": "Лёха вытирает руки тряпкой. Встает.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "holdFront",
+      "f": -1,
+      "e": "neutral"
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "stand",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    }
+   },
+   "start": 1053.0,
+   "end": 1056.06
+  },
+  {
+   "id": "s264",
+   "line": "Ключ на 12 подай.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "neutral",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ключ на 12 подай",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 320,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1056.06,
+   "end": 1057.9
+  },
+  {
+   "id": "s265",
+   "line": "Ты не понимаешь.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "confused",
+    "set": "shop"
+   },
+   "start": 1057.9,
+   "end": 1059.26
+  },
+  {
+   "id": "s266",
+   "line": "Ключ на 12, говорю. Вон на стене.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "smirk",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ключ на 12, говорю. Вон на стене",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1059.26,
+   "end": 1062.42
+  },
+  {
+   "id": "s267",
+   "line": "Раз пришёл, помогай.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "smile",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Раз пришёл — помогай",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 360,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1062.42,
+   "end": 1064.48
+  },
+  {
+   "id": "s268",
+   "line": "И ты подаёшь ему ключ. А потом ещё один.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.38,
+      "p": "reach",
+      "f": 1,
+      "e": "smile",
+      "hold": {
+       "n": "wrench",
+       "s": 0.6
+      }
+     },
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "reach",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    }
+   },
+   "start": 1064.48,
+   "end": 1068.1
+  },
+  {
+   "id": "s269",
+   "line": "А потом весь день лежишь рядом с ним под старой машиной соседа.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.35,
+      "p": "lie",
+      "f": 1,
+      "e": "happy",
+      "rot": -1.55,
+      "dy": 0.13
+     },
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "lie",
+      "f": 1,
+      "e": "happy",
+      "rot": -1.55,
+      "dy": 0.13
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    },
+    "cam": "slow"
+   },
+   "start": 1068.1,
+   "end": 1071.74
+  },
+  {
+   "id": "s270",
+   "line": "И у тебя масло на лице. И болит спина.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "joy",
+    "set": "shop",
+    "items": [
+     {
+      "n": "stain",
+      "x": 0.42,
+      "y": 0.55,
+      "s": 2
+     }
+    ]
+   },
+   "start": 1071.74,
+   "end": 1074.74
+  },
+  {
+   "id": "s271",
+   "line": "И это лучший день за весь этот год.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "card:shop",
+   "params": {
+    "tpl": "card",
+    "str": "ЛУЧШИЙ ДЕНЬ",
+    "set": "shop",
+    "sub": "ЗА ВЕСЬ ЭТОТ ГОД"
+   },
+   "bars": "scope",
+   "start": 1074.74,
+   "end": 1077.6
+  },
+  {
+   "id": "s272",
+   "line": "Ты, кстати, оказываешься ужасным механиком.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.38,
+      "p": "shrug",
+      "f": 1,
+      "e": "nervous"
+     },
+     {
+      "c": "L",
+      "x": 0.52,
+      "p": "facepalm",
+      "f": -1,
+      "e": "joy"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "lift": false
+    }
+   },
+   "start": 1077.6,
+   "end": 1080.32
+  },
+  {
+   "id": "s273",
+   "line": "Путаешь ключи, роняешь гайки в двигатель.",
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.38,
+      "p": "reach",
+      "f": 1,
+      "e": "shocked"
+     },
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "stand",
+      "f": -1,
+      "e": "joy"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "lift": false
+    },
+    "items": [
+     {
+      "n": "wrench",
+      "x": 0.42,
+      "y": 0.6,
+      "s": 0.6,
+      "path": [
+       [
+        0,
+        0.42,
+        0.55,
+        0
+       ],
+       [
+        1,
+        0.45,
+        0.8,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 1080.32,
+   "end": 1083.16
+  },
+  {
+   "id": "s274",
+   "line": "Один раз чуть не уезжаешь на подъёмники под потолок.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.25,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "liftUp": true
+    },
+    "ui": [
+     {
+      "k": "line",
+      "str": "ЧУТЬ НЕ УЕХАЛ ПОД ПОТОЛОК",
+      "y": 0.3,
+      "size": 60
+     }
+    ]
+   },
+   "start": 1083.16,
+   "end": 1086.48
+  },
+  {
+   "id": "s275",
+   "line": "Лёха смеётся до слёз.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "joy",
+    "set": "shop",
+    "tears": true
+   },
+   "start": 1086.48,
+   "end": 1088.74
+  },
+  {
+   "id": "s276",
+   "line": "Человек с бесконечными деньгами не может открутить колесо. Ха -ха.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "joy",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Человек с бесконечными деньгами не может открутить колесо",
+      "x": 0.74,
+      "y": 0.2,
+      "w": 520,
+      "h": 130
+     }
+    ]
+   },
+   "start": 1088.74,
+   "end": 1093.38
+  },
+  {
+   "id": "s277",
+   "line": "Зато я могу купить новые?",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Зато я могу купить новое?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1093.38,
+   "end": 1095.38
+  },
+  {
+   "id": "s278",
+   "line": "Нет, Тём. Ты будешь откручивать это.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "smirk",
+    "set": "shop",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Нет, Тём. Ты будешь откручивать это",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1095.38,
+   "end": 1098.84
+  },
+  {
+   "id": "s279",
+   "line": "Теперь ты живёшь по -другому.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "card:living",
+   "params": {
+    "tpl": "card",
+    "str": "ТЕПЕРЬ ТЫ ЖИВЁШЬ",
+    "set": "living",
+    "so": {
+     "sky": "day"
+    },
+    "sub": "ПО-ДРУГОМУ"
+   },
+   "bars": "scope",
+   "start": 1098.84,
+   "end": 1100.94
+  },
+  {
+   "id": "s280",
+   "line": "Ты продаёшь свою стеклянную башню.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "tv",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 2,
+      "o": {
+       "text": "БАШНЯ ПРОДАНА",
+       "sub": "ГОРОД"
+      }
+     }
+    ]
+   },
+   "start": 1100.94,
+   "end": 1103.06
+  },
+  {
+   "id": "s281",
+   "line": "Возвращаешься в старую квартиру, в которой скрепит пол и пахнет соседским борщом.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "relaxed",
+      "f": 1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    }
+   },
+   "start": 1103.06,
+   "end": 1108.54
+  },
+  {
+   "id": "s282",
+   "line": "Жёлтую машину отдаёшь в музей.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "wave",
+      "f": 1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "items": [
+     {
+      "n": "sportcar",
+      "x": 0.62,
+      "y": 0.86,
+      "s": 1.3
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "В МУЗЕЙ"
+     }
+    ]
+   },
+   "start": 1108.54,
+   "end": 1110.52
+  },
+  {
+   "id": "s283",
+   "line": "Охрана у тебя больше нет. Ты просто перестаёшь быть знаменитым.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "smile",
+      "walk": [
+       0.3,
+       0.6
+      ]
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.7,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.95,
+       0.75
+      ],
+      "prop": "phone"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "БЕЗ ОХРАНЫ"
+     }
+    ]
+   },
+   "start": 1110.52,
+   "end": 1114.24
+  },
+  {
+   "id": "s284",
+   "line": "Новости быстро находят себе новых героев, а люди забывают тебя гораздо быстрее, чем ты думал.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "insert:void",
+   "params": {
+    "tpl": "insert",
+    "set": "void",
+    "items": [
+     {
+      "n": "tv",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 2,
+      "o": {
+       "text": "НОВЫЙ ГЕРОЙ НЕДЕЛИ",
+       "sub": "НОВОСТИ"
+      }
+     }
+    ]
+   },
+   "start": 1114.24,
+   "end": 1120.18
+  },
+  {
+   "id": "s285",
+   "line": "Деньги у тебя по -прежнему бесконечные. Но ты тратишь их очень осторожно. Почти незаметно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "card:living",
+   "params": {
+    "tpl": "card",
+    "str": "ДЕНЬГИ ВСЁ ЕЩЁ БЕСКОНЕЧНЫЕ",
+    "set": "living",
+    "so": {
+     "sky": "day"
+    },
+    "sub": "НО ТЫ ТРАТИШЬ ИХ ОСТОРОЖНО"
+   },
+   "bars": "scope",
+   "start": 1120.18,
+   "end": 1126.24
+  },
+  {
+   "id": "s286",
+   "line": "Анонимно оплачиваешь дорогие операции детям в",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "ward",
+   "scene": "scene:ward",
+   "params": {
+    "tpl": "scene",
+    "set": "ward",
+    "actors": [
+     {
+      "c": "PLAIN",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "АНОНИМНО: ОПЕРАЦИИ"
+     }
+    ]
+   },
+   "start": 1126.24,
+   "end": 1128.68
+  },
+  {
+   "id": "s287",
+   "line": "больнице, покупаешь для сельских школ компьютеры,",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "PLAIN",
+      "x": 0.4,
+      "p": "cheer",
+      "f": 1,
+      "e": "joy"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.56,
+      "p": "cheer",
+      "f": -1,
+      "e": "joy",
+      "seed": 3
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "КОМПЬЮТЕРЫ ДЛЯ ШКОЛ"
+     }
+    ]
+   },
+   "start": 1128.68,
+   "end": 1132.24
+  },
+  {
+   "id": "s288",
+   "line": "строишь в соседнем посёлке новую поликлинику.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "clinic",
+   "scene": "scene:clinic",
+   "params": {
+    "tpl": "scene",
+    "set": "clinic",
+    "actors": [
+     {
+      "c": "PLAIN",
+      "x": 0.4,
+      "p": "relaxed",
+      "f": 1,
+      "e": "happy"
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "НОВАЯ ПОЛИКЛИНИКА"
+     }
+    ]
+   },
+   "start": 1132.24,
+   "end": 1135.32
+  },
+  {
+   "id": "s289",
+   "line": "И каждый раз думаешь, создаёт ли это что -то новое или просто перекладывает бумажки из карманов карман.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "thinking",
+    "set": "living",
+    "so": {
+     "sky": "day"
+    }
+   },
+   "start": 1135.32,
+   "end": 1142.32
+  },
+  {
+   "id": "s290",
+   "line": "А по выходным ты ездишь к бабушке с дедушкой. Не потому что нужно, а потому что хочется.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "relaxed",
+      "f": 1,
+      "e": "happy"
+     },
+     {
+      "c": "DED",
+      "x": 0.55,
+      "p": "stand",
+      "f": -1,
+      "e": "happy"
+     },
+     {
+      "c": "BABA",
+      "x": 0.66,
+      "p": "stand",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ПО ВЫХОДНЫМ"
+     }
+    ]
+   },
+   "start": 1142.32,
+   "end": 1148.84
+  },
+  {
+   "id": "s291",
+   "line": "Помнишь, что сказала бабушка в самом начале? Приезжай почаще. Это дороже крыши.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "smile",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Приезжай почаще. Это дороже крыши",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1148.84,
+   "end": 1154.4
+  },
+  {
+   "id": "s292",
+   "line": "Ты тогда не понял, а теперь понял.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smile",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    }
+   },
+   "start": 1154.4,
+   "end": 1157.22
+  },
+  {
+   "id": "s293",
+   "line": "За бесконечные деньги можно купить новую крышу.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "card:dacha",
+   "params": {
+    "tpl": "card",
+    "str": "НОВУЮ КРЫШУ",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "sub": "КУПИТЬ МОЖНО"
+   },
+   "bars": "scope",
+   "start": 1157.22,
+   "end": 1160.44
+  },
+  {
+   "id": "s294",
+   "line": "Но нельзя купить ни одного лишнего вечера с бабушкой. Их у тебя ровно столько, сколько ты сам решишь провести рядом.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "card:dacha",
+   "params": {
+    "tpl": "card",
+    "str": "ЛИШНИЙ ВЕЧЕР С БАБУШКОЙ",
+    "set": "dacha",
+    "so": {
+     "newRoof": true
+    },
+    "sub": "НЕЛЬЗЯ"
+   },
+   "bars": "scope",
+   "start": 1160.44,
+   "end": 1168.44
+  },
+  {
+   "id": "s295",
+   "line": "А маме ты теперь звонишь каждый вечер. Просто так, без повода.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "phone",
+      "f": 1,
+      "e": "smile",
+      "hold": {
+       "n": "phone2",
+       "s": 1
+      }
+     }
+    ],
+    "so": {
+     "sky": "golden"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "КАЖДЫЙ ВЕЧЕР"
+     }
+    ]
+   },
+   "start": 1168.44,
+   "end": 1172.7
+  },
+  {
+   "id": "s296",
+   "line": "Она рассказывает тебе про соседку, про цены на огурцы, которые наконец -то снова нормальные, про то, что папа опять уснул перед телевизором. А ты слушаешь.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "MOM",
+      "x": 0.29,
+      "p": "sit",
+      "f": -1,
+      "e": "happy",
+      "talk": true
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -400
+    }
+   },
+   "start": 1172.7,
+   "end": 1182.38
+  },
+  {
+   "id": "s297",
+   "line": "Однажды она говорит, знаешь, Тём, ты как будто вернулся. Не из того города, а вообще.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "smile",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Знаешь, Тём, ты как будто вернулся",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1182.38,
+   "end": 1188.94
+  },
+  {
+   "id": "s298",
+   "line": "И ты понимаешь, что она права. Все эти полгода ты был где -то очень далеко. Хотя денег у тебя было больше, чем у кого -либо на свете.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smile",
+    "set": "living",
+    "so": {
+     "sky": "golden"
+    }
+   },
+   "start": 1188.94,
+   "end": 1197.34
+  },
+  {
+   "id": "s299",
+   "line": "Однажды на рыбалке дед спрашивает.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.42,
+      "p": "sit",
+      "f": 1,
+      "e": "neutral",
+      "hold": {
+       "n": "rod",
+       "s": 0.4
+      }
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "sit",
+      "f": 1,
+      "e": "smile",
+      "hold": {
+       "n": "rod",
+       "s": 0.4
+      }
+     }
+    ],
+    "so": {
+     "lake": true,
+     "mood": "golden"
+    },
+    "items": [
+     {
+      "n": "float",
+      "x": 0.72,
+      "y": 0.79,
+      "s": 1.5
+     }
+    ]
+   },
+   "start": 1197.34,
+   "end": 1199.62
+  },
+  {
+   "id": "s300",
+   "line": "Тём, а если завтра твои деньги вдруг закончатся? Что будешь делать?",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "thinking",
+    "set": "dacha",
+    "so": {
+     "lake": true
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "А если завтра деньги закончатся?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1199.62,
+   "end": 1204.24
+  },
+  {
+   "id": "s301",
+   "line": "Ты долго смотришь на поплавок. Он покачивается на воде.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "insert:dacha",
+   "params": {
+    "tpl": "insert",
+    "set": "dacha",
+    "items": [
+     {
+      "n": "float",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 4
+     }
+    ],
+    "so": {
+     "lake": true
+    }
+   },
+   "start": 1204.24,
+   "end": 1207.6
+  },
+  {
+   "id": "s302",
+   "line": "И солнце садится за лес.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.42,
+      "p": "sit",
+      "f": 1,
+      "e": "neutral",
+      "hold": {
+       "n": "rod",
+       "s": 0.4
+      }
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "sit",
+      "f": 1,
+      "e": "smile",
+      "hold": {
+       "n": "rod",
+       "s": 0.4
+      }
+     }
+    ],
+    "so": {
+     "lake": true,
+     "mood": "dusk"
+    },
+    "items": [
+     {
+      "n": "float",
+      "x": 0.72,
+      "y": 0.79,
+      "s": 1.5
+     }
+    ],
+    "cam": "pull",
+    "fx": [
+     "dust",
+     "streak"
+    ]
+   },
+   "start": 1207.6,
+   "end": 1209.82
+  },
+  {
+   "id": "s303",
+   "line": "Пойду к Лёхе в автосервис. Он обещал научить меня откручивать колеса.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smile",
+    "set": "dacha",
+    "so": {
+     "lake": true,
+     "mood": "dusk"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Пойду к Лёхе в автосервис. Колёса откручивать",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1209.82,
+   "end": 1214.42
+  },
+  {
+   "id": "s304",
+   "line": "Дед смеется.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "joy",
+    "set": "dacha",
+    "so": {
+     "lake": true,
+     "mood": "dusk"
+    }
+   },
+   "start": 1214.42,
+   "end": 1215.58
+  },
+  {
+   "id": "s305",
+   "line": "Но тогда ты самый богатый человек из всех, кого я знаю.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "smile",
+    "set": "dacha",
+    "so": {
+     "lake": true,
+     "mood": "dusk"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тогда ты самый богатый человек из всех, кого я знаю",
+      "x": 0.74,
+      "y": 0.2,
+      "w": 520,
+      "h": 120
+     }
+    ]
+   },
+   "start": 1215.58,
+   "end": 1220.12
+  },
+  {
+   "id": "s306",
+   "line": "Знаешь, что самое странное в бесконечных деньгах?",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "thinking",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "start": 1220.12,
+   "end": 1223.06
+  },
+  {
+   "id": "s307",
+   "line": "Ты думал, что они решат все проблемы? А они решили только одну. Проблему денег.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ДЕНЬГИ РЕШИЛИ ОДНУ ПРОБЛЕМУ",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    },
+    "size": 80
+   },
+   "bars": "scope",
+   "start": 1223.06,
+   "end": 1227.82
+  },
+  {
+   "id": "s308",
+   "line": "Все остальные остались на месте.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ВСЕ ОСТАЛЬНЫЕ",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    },
+    "sub": "ОСТАЛИСЬ НА МЕСТЕ"
+   },
+   "bars": "scope",
+   "start": 1227.82,
+   "end": 1230.0
+  },
+  {
+   "id": "s309",
+   "line": "Дружба, которую нельзя купить.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ДРУЖБУ НЕЛЬЗЯ КУПИТЬ",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "bars": "scope",
+   "start": 1230.0,
+   "end": 1232.02
+  },
+  {
+   "id": "s310",
+   "line": "Время, которое нельзя вернуть.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ВРЕМЯ НЕЛЬЗЯ ВЕРНУТЬ",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "bars": "scope",
+   "start": 1232.02,
+   "end": 1233.9
+  },
+  {
+   "id": "s311",
+   "line": "Люди, которым от тебя нужен, не перевод на карту, а чтобы ты просто приехал.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "НЕ ПЕРЕВОД НА КАРТУ",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    },
+    "sub": "А ЧТОБЫ ТЫ ПРОСТО ПРИЕХАЛ"
+   },
+   "bars": "scope",
+   "start": 1233.9,
+   "end": 1238.58
+  },
+  {
+   "id": "s312",
+   "line": "А Лёха, кстати, сдержал свои обещания. Через два года он вернул тебе всё до копейки.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     },
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "lift": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЧЕРЕЗ 2 ГОДА"
+     }
+    ]
+   },
+   "start": 1238.58,
+   "end": 1243.76
+  },
+  {
+   "id": "s313",
+   "line": "Ты пытался отказаться. Говорил, что тебе это не нужно, что у тебя бесконечные деньги.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "stand",
+      "f": -1,
+      "e": "smirk"
+     },
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "shrug",
+      "f": 1,
+      "e": "nervous",
+      "talk": true
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "lift": false
+    }
+   },
+   "start": 1243.76,
+   "end": 1248.82
+  },
+  {
+   "id": "s314",
+   "line": "Лёха только хмыкнул.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "smirk",
+    "set": "shop",
+    "so": {
+     "lift": false
+    }
+   },
+   "start": 1248.82,
+   "end": 1250.5
+  },
+  {
+   "id": "s315",
+   "line": "Тём, а мне нужно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "face:shop",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "smile",
+    "set": "shop",
+    "so": {
+     "lift": false
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, а мне — нужно",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 340,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1250.5,
+   "end": 1252.12
+  },
+  {
+   "id": "s316",
+   "line": "И положил на стол конверт.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   },
+   "set": "shop",
+   "scene": "scene:shop",
+   "params": {
+    "tpl": "scene",
+    "set": "shop",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.52,
+      "p": "reach",
+      "f": -1,
+      "e": "smile"
+     },
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "e": "awe"
+     }
+    ],
+    "so": {
+     "title": "АВТОСЕРВИС ЛЁХИ",
+     "lift": false
+    },
+    "items": [
+     {
+      "n": "envelope",
+      "x": 0.465,
+      "y": 0.58,
+      "s": 0.8
+     }
+    ]
+   },
+   "start": 1252.12,
+   "end": 1254.32
+  },
+  {
+   "id": "s317",
+   "line": "Ты так и не открыл его. Он до сих пор лежит у тебя в ящике стола.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "envelope",
+      "x": 0.5,
+      "y": 0.72,
+      "s": 2.6
+     }
+    ],
+    "so": {
+     "sky": "golden"
+    }
+   },
+   "start": 1254.32,
+   "end": 1259.18
+  },
+  {
+   "id": "s318",
+   "line": "Единственные деньги на свете, которые для тебя что -то значит.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "card:living",
+   "params": {
+    "tpl": "card",
+    "str": "ЕДИНСТВЕННЫЕ ДЕНЬГИ",
+    "set": "living",
+    "so": {
+     "sky": "golden"
+    },
+    "sub": "КОТОРЫЕ ДЛЯ ТЕБЯ ЧТО-ТО ЗНАЧАТ"
+   },
+   "bars": "scope",
+   "start": 1259.18,
+   "end": 1263.56
+  },
+  {
+   "id": "s319",
+   "line": "А теперь вопрос тебе.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smile",
+    "set": "street",
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "start": 1263.56,
+   "end": 1265.3
+  },
+  {
+   "id": "s320",
+   "line": "Если бы у тебя были бесконечные деньги, на что бы ты потратил их в первый же день?",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "НА ЧТО ПОТРАТИЛ БЫ",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "sub": "В ПЕРВЫЙ ЖЕ ДЕНЬ?"
+   },
+   "bars": "scope",
+   "start": 1265.3,
+   "end": 1270.1
+  },
+  {
+   "id": "s321",
+   "line": "И что бы ты ни за что не стал покупать?",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ЧТО НИ ЗА ЧТО",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "sub": "НЕ СТАЛ БЫ ПОКУПАТЬ?"
+   },
+   "bars": "scope",
+   "start": 1270.1,
+   "end": 1272.8
+  },
+  {
+   "id": "s322",
+   "line": "Напиши в комментариях. Если тебе понравился этот выпуск, подпишись на канал и нажми на колокольчик. Это, кстати, бесплатно. Даже если деньги у тебя самые обычные. А мы скоро встретимся в новом выпуске «Что если».",
+   "in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "end:void",
+   "params": {
+    "tpl": "end",
+    "q": "На что потратил бы ты?"
+   },
+   "bars": "none",
+   "start": 1272.8,
+   "end": 1289.26
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 23.91,
+   "mood": "mystery",
+   "intensity": 0.45
+  },
+  {
+   "start": 23.91,
+   "end": 38.49,
+   "mood": "wonder",
+   "intensity": 0.35
+  },
+  {
+   "start": 38.49,
+   "end": 56.29,
+   "mood": "playful",
+   "intensity": 0.3
+  },
+  {
+   "start": 56.29,
+   "end": 72.29,
+   "mood": "mystery",
+   "intensity": 0.3
+  },
+  {
+   "start": 72.29,
+   "end": 133.81,
+   "mood": "playful",
+   "intensity": 0.4
+  },
+  {
+   "start": 133.81,
+   "end": 164.25,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 164.25,
+   "end": 189.49,
+   "mood": "tension",
+   "intensity": 0.35
+  },
+  {
+   "start": 189.49,
+   "end": 214.67,
+   "mood": "playful",
+   "intensity": 0.3
+  },
+  {
+   "start": 214.67,
+   "end": 239.89,
+   "mood": "hopeful",
+   "intensity": 0.3
+  },
+  {
+   "start": 239.89,
+   "end": 271.69,
+   "mood": "sad",
+   "intensity": 0.25
+  },
+  {
+   "start": 271.69,
+   "end": 302.55,
+   "mood": "hopeful",
+   "intensity": 0.35
+  },
+  {
+   "start": 302.55,
+   "end": 340.47,
+   "mood": "hopeful",
+   "intensity": 0.35
+  },
+  {
+   "start": 340.47,
+   "end": 371.31,
+   "mood": "playful",
+   "intensity": 0.45
+  },
+  {
+   "start": 371.31,
+   "end": 394.25,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 394.25,
+   "end": 428.19,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 428.19,
+   "end": 438.19,
+   "mood": "mystery",
+   "intensity": 0.3
+  },
+  {
+   "start": 438.19,
+   "end": 466.65,
+   "mood": "triumph",
+   "intensity": 0.4
+  },
+  {
+   "start": 466.65,
+   "end": 496.03,
+   "mood": "mystery",
+   "intensity": 0.3
+  },
+  {
+   "start": 496.03,
+   "end": 529.31,
+   "mood": "playful",
+   "intensity": 0.3
+  },
+  {
+   "start": 529.31,
+   "end": 570.17,
+   "mood": "action",
+   "intensity": 0.55
+  },
+  {
+   "start": 570.17,
+   "end": 583.71,
+   "mood": "dark",
+   "intensity": 0.4
+  },
+  {
+   "start": 583.71,
+   "end": 613.91,
+   "mood": "dark",
+   "intensity": 0.35
+  },
+  {
+   "start": 613.91,
+   "end": 647.64,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 647.64,
+   "end": 661.64,
+   "mood": "mystery",
+   "intensity": 0.35
+  },
+  {
+   "start": 661.64,
+   "end": 686.34,
+   "mood": "tension",
+   "intensity": 0.4
+  },
+  {
+   "start": 686.34,
+   "end": 744.66,
+   "mood": "dark",
+   "intensity": 0.45
+  },
+  {
+   "start": 744.66,
+   "end": 784.16,
+   "mood": "wonder",
+   "intensity": 0.3
+  },
+  {
+   "start": 784.16,
+   "end": 808.4,
+   "mood": "dark",
+   "intensity": 0.35
+  },
+  {
+   "start": 808.4,
+   "end": 836.92,
+   "mood": "sad",
+   "intensity": 0.35
+  },
+  {
+   "start": 836.92,
+   "end": 867.8,
+   "mood": "sad",
+   "intensity": 0.3
+  },
+  {
+   "start": 867.8,
+   "end": 920.76,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 920.76,
+   "end": 947.7,
+   "mood": "hopeful",
+   "intensity": 0.4
+  },
+  {
+   "start": 947.7,
+   "end": 969.22,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 969.22,
+   "end": 995.6,
+   "mood": "hopeful",
+   "intensity": 0.4
+  },
+  {
+   "start": 995.6,
+   "end": 1023.94,
+   "mood": "playful",
+   "intensity": 0.35
+  },
+  {
+   "start": 1023.94,
+   "end": 1053.0,
+   "mood": "sad",
+   "intensity": 0.3
+  },
+  {
+   "start": 1053.0,
+   "end": 1077.6,
+   "mood": "hopeful",
+   "intensity": 0.35
+  },
+  {
+   "start": 1077.6,
+   "end": 1098.84,
+   "mood": "playful",
+   "intensity": 0.4
+  },
+  {
+   "start": 1098.84,
+   "end": 1142.32,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 1142.32,
+   "end": 1197.34,
+   "mood": "hopeful",
+   "intensity": 0.3
+  },
+  {
+   "start": 1197.34,
+   "end": 1220.12,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 1220.12,
+   "end": 1238.58,
+   "mood": "hopeful",
+   "intensity": 0.35
+  },
+  {
+   "start": 1238.58,
+   "end": 1263.56,
+   "mood": "triumph",
+   "intensity": 0.35
+  },
+  {
+   "start": 1263.56,
+   "end": 1272.8,
+   "mood": "hopeful",
+   "intensity": 0.35
+  },
+  {
+   "start": 1272.8,
+   "end": 1289.26,
+   "mood": "triumph",
+   "intensity": 0.4
+  }
+ ],
+ "sfx": []
+}

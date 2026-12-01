@@ -23,3 +23,8 @@
 - [Часть 1 (0:00–7:18)](chto-esli-beskonechnye-dengi-chast-1.mp4)
 - [Часть 2 (7:18–14:20)](chto-esli-beskonechnye-dengi-chast-2.mp4)
 - [Часть 3 (14:20–21:29)](chto-esli-beskonechnye-dengi-chast-3.mp4)
+
+## Что если превращаться во что угодно
+720p, 16:9, 21:28, одним файлом (95 МБ).
+
+- [chto-esli-prevrashchatsya-720p.mp4](chto-esli-prevrashchatsya-720p.mp4)

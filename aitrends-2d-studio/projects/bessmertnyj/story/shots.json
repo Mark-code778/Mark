@@ -8654,8 +8654,8 @@
    "sfx": [
     {
      "at": 0.6,
-     "name": "splat",
-     "gain": -12
+     "name": "hit",
+     "gain": -14
     }
    ],
    "params": {

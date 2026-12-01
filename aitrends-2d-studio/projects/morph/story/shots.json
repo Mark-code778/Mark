@@ -1,0 +1,9250 @@
+{
+ "title": "Что если превращаться во что угодно",
+ "duration": 1287.72,
+ "shots": [
+  {
+   "id": "s001",
+   "line": "Корниз девятого этажа, ветер треплит с серой",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "cam": "slow",
+    "fx": [
+     "dust",
+     "rain"
+    ]
+   },
+   "start": 0.0,
+   "end": 2.97
+  },
+  {
+   "id": "s002",
+   "line": "перья, внизу подъезда Лёха раздаёт прохожим листовки, на",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "holdFront",
+      "f": 1,
+      "e": "sad",
+      "hold": {
+       "n": "leaflet",
+       "s": 0.35
+      }
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.6,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.8,
+       0.55
+      ]
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 2.97,
+   "end": 7.43
+  },
+  {
+   "id": "s003",
+   "line": "них крупными буквами пропал человек и фотография, рядом",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "insert:yard",
+   "params": {
+    "tpl": "insert",
+    "set": "yard",
+    "items": [
+     {
+      "n": "leaflet",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 3
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 7.43,
+   "end": 11.33
+  },
+  {
+   "id": "s004",
+   "line": "с ним плачет женщина в слишком лёгком пальто.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "MOM",
+      "x": 0.55,
+      "p": "sad",
+      "f": -1,
+      "e": "cry"
+     },
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "holdFront",
+      "f": 1,
+      "e": "sad",
+      "hold": {
+       "n": "leaflet",
+       "s": 0.35
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 11.33,
+   "end": 14.99
+  },
+  {
+   "id": "s005",
+   "line": "Ты смотришь на эту фотографию долго и не можешь вспомнить, кто",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "cam": {
+     "k": "push",
+     "z": [
+      1.0,
+      1.05
+     ]
+    }
+   },
+   "start": 14.99,
+   "end": 19.13
+  },
+  {
+   "id": "s006",
+   "line": "это, а ещё ты не можешь вспомнить, как зовут тебя самого.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "КТО Я?",
+    "set": "ledge",
+    "so": {
+     "mood": "storm"
+    }
+   },
+   "bars": "scope",
+   "start": 19.13,
+   "end": 23.65
+  },
+  {
+   "id": "s007",
+   "line": "Но вернёмся на месяц назад, давай по порядку.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "card:bedroom",
+   "params": {
+    "tpl": "card",
+    "str": "МЕСЯЦ НАЗАД",
+    "set": "bedroom"
+   },
+   "bars": "scope",
+   "start": 23.65,
+   "end": 26.39
+  },
+  {
+   "id": "s008",
+   "line": "Правила такие.",
+   "in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "at": 0,
+     "name": "stinger",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "title:void",
+   "params": {
+    "tpl": "title",
+    "lines": [
+     "ЧТО ЕСЛИ ПРЕВРАЩАТЬСЯ",
+     "ВО ЧТО УГОДНО?"
+    ]
+   },
+   "bars": "scope",
+   "start": 26.39,
+   "end": 27.91
+  },
+  {
+   "id": "s009",
+   "line": "Ты можешь превратиться в любое животное или в любой предмет.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "ПРАВИЛО 1",
+    "set": "void",
+    "sub": "ЛЮБОЕ ЖИВОТНОЕ ИЛИ ЛЮБОЙ ПРЕДМЕТ"
+   },
+   "bars": "scope",
+   "start": 27.91,
+   "end": 31.43
+  },
+  {
+   "id": "s010",
+   "line": "Мысли остаются твоими.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "ПРАВИЛО 2",
+    "set": "void",
+    "sub": "МЫСЛИ ОСТАЮТСЯ ТВОИМИ"
+   },
+   "bars": "scope",
+   "start": 31.43,
+   "end": 33.03
+  },
+  {
+   "id": "s011",
+   "line": "Вернуться в человека можно в любой момент, достаточно захотеть.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "ПРАВИЛО 3",
+    "set": "void",
+    "sub": "ВЕРНУТЬСЯ — ДОСТАТОЧНО ЗАХОТЕТЬ"
+   },
+   "bars": "scope",
+   "start": 33.03,
+   "end": 36.59
+  },
+  {
+   "id": "s012",
+   "line": "Но чем дольше ты в чужом облике, тем сильнее он забирает тебя себе.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "НО…",
+    "set": "void",
+    "sub": "ЧЕМ ДОЛЬШЕ В ЧУЖОМ ОБЛИКЕ, ТЕМ СИЛЬНЕЕ ОН ЗАБИРАЕТ ТЕБЯ"
+   },
+   "bars": "scope",
+   "start": 36.59,
+   "end": 41.37
+  },
+  {
+   "id": "s013",
+   "line": "Всё началось в субботу утром. Ты лежишь в кровати, за окном сера, вставать не хочется совсем.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "scene:bedroom",
+   "params": {
+    "tpl": "scene",
+    "set": "bedroom",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.66,
+      "p": "lie",
+      "f": 1,
+      "e": "sleepy",
+      "rot": -1.55,
+      "dy": 0.04,
+      "chair": false
+     }
+    ],
+    "so": {
+     "night": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "СУББОТА"
+     }
+    ]
+   },
+   "start": 41.37,
+   "end": 47.25
+  },
+  {
+   "id": "s014",
+   "line": "На подоконнике у соседей напротив греется рыжий кот.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "so": {
+     "mood": "day"
+    },
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "sleep": true
+      }
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 47.25,
+   "end": 50.45
+  },
+  {
+   "id": "s015",
+   "line": "И ты думаешь самую ленивую мысль на свете.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "face:bedroom",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "sleepy",
+    "set": "bedroom",
+    "so": {
+     "night": false
+    }
+   },
+   "start": 50.45,
+   "end": 53.13
+  },
+  {
+   "id": "s016",
+   "line": "Вот бы быть котом, лежать весь день и ничего не делать.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "face:bedroom",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "bedroom",
+    "so": {
+     "night": false
+    },
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Вот бы быть котом…",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 360,
+      "h": 100
+     }
+    ]
+   },
+   "start": 53.13,
+   "end": 57.67
+  },
+  {
+   "id": "s017",
+   "line": "И мир вдруг становится огромным, одеяло как палатка. Подушка как гора.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "scene:bedroom",
+   "params": {
+    "tpl": "scene",
+    "set": "bedroom",
+    "actors": [],
+    "so": {
+     "night": false
+    },
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.66,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "look": 1
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.66,
+      "y": 0.7,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 57.67,
+   "end": 63.37
+  },
+  {
+   "id": "s018",
+   "line": "Ты пытаешься встать и понимаешь, что стоишь на четырёх лапах. Рыжих, пушистых.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "scene:bedroom",
+   "params": {
+    "tpl": "scene",
+    "set": "bedroom",
+    "actors": [],
+    "so": {
+     "night": false
+    },
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.6,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "look": -1
+      }
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 63.37,
+   "end": 68.77
+  },
+  {
+   "id": "s019",
+   "line": "Ты бежишь к зеркалу в прихожей и на полпути врезаешься в тапок.",
+   "sfx": [
+    {
+     "at": 0.75,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "hallway",
+   "scene": "scene:hallway",
+   "params": {
+    "tpl": "scene",
+    "set": "hallway",
+    "actors": [],
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.6,
+      "y": 0.8,
+      "s": 1.5,
+      "path": [
+       [
+        0,
+        0.3,
+        0.8,
+        0
+       ],
+       [
+        0.7,
+        0.55,
+        0.8,
+        0
+       ],
+       [
+        0.8,
+        0.53,
+        0.8,
+        -0.2
+       ],
+       [
+        1,
+        0.53,
+        0.8,
+        0
+       ]
+      ]
+     }
+    ],
+    "cam": "left"
+   },
+   "start": 68.77,
+   "end": 72.91
+  },
+  {
+   "id": "s020",
+   "line": "И зеркало на тебя смотрит кот. Рыжий с белым пятном на груди и абсолютно ошалевшими глазами.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "hallway",
+   "scene": "insert:hallway",
+   "params": {
+    "tpl": "insert",
+    "set": "hallway",
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.5,
+      "y": 0.92,
+      "s": 3.2
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЗЕРКАЛО"
+     }
+    ]
+   },
+   "start": 72.91,
+   "end": 79.59
+  },
+  {
+   "id": "s021",
+   "line": "Ты пытаешься закричать, что за ерунда. Получается, мяу. Очень возмущенная мяу.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "hallway",
+   "scene": "insert:hallway",
+   "params": {
+    "tpl": "insert",
+    "set": "hallway",
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.5,
+      "y": 0.92,
+      "s": 3.2
+     }
+    ],
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Мяу!",
+      "x": 0.72,
+      "y": 0.26,
+      "w": 240,
+      "h": 100
+     }
+    ]
+   },
+   "start": 79.59,
+   "end": 86.55
+  },
+  {
+   "id": "s022",
+   "line": "Потом звонит телефон. Мама.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "phonering",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [],
+    "items": [
+     {
+      "n": "phone2",
+      "x": 0.5,
+      "y": 0.62,
+      "s": 3
+     },
+     {
+      "n": "acat",
+      "x": 0.3,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     }
+    ]
+   },
+   "start": 86.55,
+   "end": 89.11
+  },
+  {
+   "id": "s023",
+   "line": "Ты прыгаешь на тумбочку, пытаешься нажать на экран лапой. Попадаешь.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [],
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.45,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     },
+     {
+      "n": "phone2",
+      "x": 0.52,
+      "y": 0.66,
+      "s": 2
+     }
+    ]
+   },
+   "start": 89.11,
+   "end": 93.07
+  },
+  {
+   "id": "s024",
+   "line": "Мама говорит, Тёма, алло. Тёма, ты чего молчишь?",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "smile",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тёма, алло? Ты чего молчишь?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 420,
+      "h": 100
+     }
+    ]
+   },
+   "start": 93.07,
+   "end": 97.43
+  },
+  {
+   "id": "s025",
+   "line": "А ты также возмущенно мюкаешь в трубку.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.45,
+      "y": 0.92,
+      "s": 3
+     },
+     {
+      "n": "phone2",
+      "x": 0.68,
+      "y": 0.66,
+      "s": 2.6
+     }
+    ],
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Мяу!",
+      "x": 0.72,
+      "y": 0.26,
+      "w": 240,
+      "h": 100
+     }
+    ]
+   },
+   "start": 97.43,
+   "end": 100.23
+  },
+  {
+   "id": "s026",
+   "line": "Мама долго молчит, потом говорит.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "thinking",
+    "set": "kitchen"
+   },
+   "start": 100.23,
+   "end": 102.61
+  },
+  {
+   "id": "s027",
+   "line": "Так, ты опять завел кота, и не сказал мне?",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "smirk",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ты опять завёл кота и не сказал мне?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 102.61,
+   "end": 105.57
+  },
+  {
+   "id": "s028",
+   "line": "Зато ты сразу замечаешь, как по -другому видит кошачий глаз. В тёмном коридоре тебе светло почти как днём. И это правда.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "hallway",
+   "scene": "scene:hallway",
+   "params": {
+    "tpl": "scene",
+    "set": "hallway",
+    "actors": [],
+    "so": {
+     "mood": "night"
+    },
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.4,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "glow": true
+      }
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 105.57,
+   "end": 113.27
+  },
+  {
+   "id": "s029",
+   "line": "Кошкам для того, чтобы видеть, нужно примерно в шесть раз меньше света, чем людям.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "catEye"
+   },
+   "start": 113.27,
+   "end": 118.07
+  },
+  {
+   "id": "s030",
+   "line": "За сетчаткой у них есть особый слой, который работает как зеркало. Он отражает свет обратно и даёт глазу второй шанс его поймать.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "catEye",
+    "step": 1
+   },
+   "start": 118.07,
+   "end": 126.11
+  },
+  {
+   "id": "s031",
+   "line": "Именно поэтому кошачьи глаза так светятся в темноте, если на них посвятить фонариком.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "hallway",
+   "scene": "insert:hallway",
+   "params": {
+    "tpl": "insert",
+    "set": "hallway",
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.5,
+      "y": 0.92,
+      "s": 3,
+      "o": {
+       "glow": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "night"
+    }
+   },
+   "start": 126.11,
+   "end": 132.07
+  },
+  {
+   "id": "s032",
+   "line": "А вот цвета коты различают хуже нас. Красные для тебя теперь почти не отличим от серого.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "colors"
+   },
+   "start": 132.07,
+   "end": 137.27
+  },
+  {
+   "id": "s033",
+   "line": "Через полчаса паники ты наконец успокаиваешься. И очень сильно хочешь снова стать человеком. Просто хочешь, всем сердцем.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "hallway",
+   "scene": "scene:hallway",
+   "params": {
+    "tpl": "scene",
+    "set": "hallway",
+    "actors": [],
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 137.27,
+   "end": 146.55
+  },
+  {
+   "id": "s034",
+   "line": "И вот ты уже сидишь на полу в прихожей, в пижами. С рыжим кошачьим волосом на рукаве.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "hallway",
+   "scene": "scene:hallway",
+   "params": {
+    "tpl": "scene",
+    "set": "hallway",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "sit",
+      "f": 1,
+      "e": "surprised",
+      "chair": false,
+      "dy": 0.06
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.5,
+      "y": 0.65,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 146.55,
+   "end": 152.35
+  },
+  {
+   "id": "s035",
+   "line": "Ты долго смотришь на свои руки. Ощупываешь лицо, пальцы, нос. Всё на месте.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "hallway",
+   "scene": "face:hallway",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "awe",
+    "set": "hallway"
+   },
+   "start": 152.35,
+   "end": 159.53
+  },
+  {
+   "id": "s036",
+   "line": "Вечером ты завершь Лёху.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.35,
+      "p": "stand",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "L",
+      "x": 0.6,
+      "p": "stand",
+      "f": -1,
+      "walk": [
+       0.8,
+       0.6
+      ],
+      "wk": [
+       0,
+       0.8
+      ],
+      "hold": {
+       "n": "shawarma",
+       "s": 0.5
+      }
+     }
+    ]
+   },
+   "start": 159.53,
+   "end": 161.57
+  },
+  {
+   "id": "s037",
+   "line": "Лёха приходит с шурмой и садится на табуретку.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.35,
+      "p": "stand",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "sit",
+      "f": -1,
+      "e": "happy",
+      "chair": false,
+      "hold": {
+       "n": "shawarma",
+       "s": 0.5
+      }
+     }
+    ],
+    "items": [
+     {
+      "n": "stool",
+      "x": 0.555,
+      "y": 0.8,
+      "s": 1,
+      "o": {}
+     }
+    ]
+   },
+   "start": 161.57,
+   "end": 165.23
+  },
+  {
+   "id": "s038",
+   "line": "Но что у тебя опять случилось?",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "neutral",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ну что у тебя опять случилось?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 420,
+      "h": 100
+     }
+    ]
+   },
+   "start": 165.23,
+   "end": 167.65
+  },
+  {
+   "id": "s039",
+   "line": "Лёх, смотри.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Лёх, смотри",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 260,
+      "h": 100
+     }
+    ]
+   },
+   "start": 167.65,
+   "end": 169.39
+  },
+  {
+   "id": "s040",
+   "line": "И ты превращаешься в табуретку. В ту, на которой он сидит. Нет, на самом деле ты превращаешься в табуретку рядом. Но Лёхе хватает и этого.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "sit",
+      "f": -1,
+      "e": "neutral",
+      "chair": false,
+      "hold": {
+       "n": "shawarma",
+       "s": 0.5
+      }
+     }
+    ],
+    "items": [
+     {
+      "n": "stool",
+      "x": 0.555,
+      "y": 0.8,
+      "s": 1,
+      "o": {}
+     },
+     {
+      "n": "stool",
+      "x": 0.35,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.35,
+      "y": 0.7,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 169.39,
+   "end": 178.31
+  },
+  {
+   "id": "s041",
+   "line": "Он роняет шурму, потом поднимает её. Шурма святое.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "sit",
+      "f": -1,
+      "e": "shocked",
+      "chair": false
+     }
+    ],
+    "items": [
+     {
+      "n": "stool",
+      "x": 0.555,
+      "y": 0.8,
+      "s": 1,
+      "o": {}
+     },
+     {
+      "n": "stool",
+      "x": 0.35,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "me": true
+      }
+     },
+     {
+      "n": "shawarma",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1,
+      "path": [
+       [
+        0,
+        0.52,
+        0.55,
+        0
+       ],
+       [
+        0.4,
+        0.5,
+        0.8,
+        1.5
+       ],
+       [
+        1,
+        0.5,
+        0.8,
+        1.5
+       ]
+      ]
+     }
+    ],
+    "cam": "shake"
+   },
+   "start": 178.31,
+   "end": 182.13
+  },
+  {
+   "id": "s042",
+   "line": "А потом медленно садится на тебя сверху.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.35,
+      "p": [
+       [
+        0,
+        "stand"
+       ],
+       [
+        0.5,
+        "sit"
+       ]
+      ],
+      "f": 1,
+      "e": "nervous",
+      "chair": false
+     }
+    ],
+    "items": [
+     {
+      "n": "stool",
+      "x": 0.35,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "me": true,
+       "shake": true
+      }
+     }
+    ]
+   },
+   "start": 182.13,
+   "end": 184.99
+  },
+  {
+   "id": "s043",
+   "line": "Тём, это ты? Ты, конечно, ничего не можешь ответить. Ты табуретка.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "scared",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, это ты?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 280,
+      "h": 100
+     }
+    ]
+   },
+   "start": 184.99,
+   "end": 190.27
+  },
+  {
+   "id": "s044",
+   "line": "Но ножка у тебя почему -то начинает дрожать.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "insert:kitchen",
+   "params": {
+    "tpl": "insert",
+    "set": "kitchen",
+    "items": [
+     {
+      "n": "stool",
+      "x": 0.5,
+      "y": 0.92,
+      "s": 2.6,
+      "o": {
+       "me": true,
+       "shake": true
+      }
+     }
+    ]
+   },
+   "start": 190.27,
+   "end": 192.53
+  },
+  {
+   "id": "s045",
+   "line": "Весь вечер вы проводите в экспериментах.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "card:kitchen",
+   "params": {
+    "tpl": "card",
+    "str": "ЭКСПЕРИМЕНТЫ",
+    "set": "kitchen"
+   },
+   "bars": "scope",
+   "start": 192.53,
+   "end": 195.41
+  },
+  {
+   "id": "s046",
+   "line": "Ты превращаешься в Лёхину -гитару. И Лёха играет на тебе песню. Это оказывается ужасно щекотно.",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "sit",
+      "f": 1,
+      "e": "happy",
+      "chair": false,
+      "hold": {
+       "n": "guitar",
+       "s": 0.6
+      }
+     }
+    ],
+    "items": [
+     {
+      "n": "stool",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1,
+      "o": {}
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ТЫ — ГИТАРА"
+     }
+    ],
+    "fx": [
+     "dust"
+    ]
+   },
+   "start": 195.41,
+   "end": 202.17
+  },
+  {
+   "id": "s047",
+   "line": "Ты превращаешься в холодильник. И Лёха открывает дверцу. И долго смотрит внутрь.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "reach",
+      "f": 1,
+      "e": "confused"
+     }
+    ],
+    "items": [
+     {
+      "n": "fridge",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1,
+      "o": {
+       "open": true
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ТЫ — ХОЛОДИЛЬНИК"
+     },
+     {
+      "k": "poof",
+      "x": 0.55,
+      "y": 0.6,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 202.17,
+   "end": 207.85
+  },
+  {
+   "id": "s048",
+   "line": "Тём, у тебя в холодильнике пусто. Даже когда ты сам холодильник.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "smirk",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, у тебя в холодильнике пусто. Даже когда ты сам холодильник",
+      "x": 0.74,
+      "y": 0.2,
+      "w": 520,
+      "h": 130
+     }
+    ]
+   },
+   "start": 207.85,
+   "end": 212.79
+  },
+  {
+   "id": "s049",
+   "line": "Ты превращаешься в огромного бурового медведя. Посреди своей однокомнатной квартиры.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.25,
+      "p": "handsOnHead",
+      "f": 1,
+      "e": "shocked"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    },
+    "items": [
+     {
+      "n": "bear",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.2
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.6,
+      "y": 0.55,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 212.79,
+   "end": 217.91
+  },
+  {
+   "id": "s050",
+   "line": "Снизу стучат соседи.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 0.5,
+     "name": "hit",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.25,
+      "p": "facepalm",
+      "f": 1,
+      "e": "nervous"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    },
+    "items": [
+     {
+      "n": "bear",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.2
+     }
+    ],
+    "cam": "shake"
+   },
+   "start": 217.91,
+   "end": 219.93
+  },
+  {
+   "id": "s051",
+   "line": "Под конец вечера вы выходите на балкон. Лёха доедает шаурму.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "scene:balcony",
+   "params": {
+    "tpl": "scene",
+    "set": "balcony",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "relaxed",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "L",
+      "x": 0.42,
+      "p": "holdFront",
+      "f": -1,
+      "e": "happy",
+      "hold": {
+       "n": "shawarma",
+       "s": 0.5
+      }
+     }
+    ],
+    "so": {
+     "open": 0.6
+    }
+   },
+   "start": 219.93,
+   "end": 224.13
+  },
+  {
+   "id": "s052",
+   "line": "И как всегда отрывает кусочек лаваша. И бросает голубям на карниз. Он делает так всю жизнь. Сколько ты его знаешь?",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "scene:balcony",
+   "params": {
+    "tpl": "scene",
+    "set": "balcony",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "relaxed",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "L",
+      "x": 0.42,
+      "p": "reach",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "open": 0.6
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.62,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.7,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {
+       "walk": true
+      }
+     }
+    ]
+   },
+   "start": 224.13,
+   "end": 231.83
+  },
+  {
+   "id": "s053",
+   "line": "Ещё в первом классе он делился с голубями у школы своей булкой.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "reach",
+      "f": 1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.6,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "walk": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.68,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.2,
+      "o": {}
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "1 КЛАСС"
+     }
+    ]
+   },
+   "start": 231.83,
+   "end": 236.37
+  },
+  {
+   "id": "s054",
+   "line": "Лёх, ну зачем?",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "face:balcony",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "balcony",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Лёх, ну зачем?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 300,
+      "h": 100
+     }
+    ]
+   },
+   "start": 236.37,
+   "end": 238.31
+  },
+  {
+   "id": "s055",
+   "line": "Им же тоже кушать надо. Пожимает он плечами.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "face:balcony",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "smile",
+    "set": "balcony",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Им же тоже кушать надо",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 238.31,
+   "end": 241.65
+  },
+  {
+   "id": "s056",
+   "line": "Голуби, кажется, знают его в лицо.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "scene:balcony",
+   "params": {
+    "tpl": "scene",
+    "set": "balcony",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.42,
+      "p": "reach",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "open": 0.6
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.55,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {
+       "walk": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.62,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.7,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {
+       "walk": true
+      }
+     }
+    ]
+   },
+   "start": 241.65,
+   "end": 244.81
+  },
+  {
+   "id": "s057",
+   "line": "Самое удивительное начинается, когда ты превращаешься в собаку. Большую, рыжую, лохматую.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.3,
+      "p": "stand",
+      "f": 1,
+      "e": "surprised"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.3,
+      "o": {
+       "wag": true
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.55,
+      "y": 0.65,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 244.81,
+   "end": 252.17
+  },
+  {
+   "id": "s058",
+   "line": "Ты выходишь с Лёхой на улицу и мир взрывается запахами.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.3,
+      "p": "stand",
+      "f": -1,
+      "walk": [
+       0.2,
+       0.45
+      ]
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.3,
+      "path": [
+       [
+        0,
+        0.35,
+        0.8,
+        0
+       ],
+       [
+        1,
+        0.6,
+        0.8,
+        0
+       ]
+      ],
+      "o": {
+       "run": true,
+       "tongue": true
+      }
+     }
+    ],
+    "cam": "left"
+   },
+   "start": 252.17,
+   "end": 256.31
+  },
+  {
+   "id": "s059",
+   "line": "Ты чувствуешь, что соседка с третьего этажа сегодня пекла пирог с яблоками.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "insert:yard",
+   "params": {
+    "tpl": "insert",
+    "set": "yard",
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.4,
+      "y": 0.92,
+      "s": 2.4,
+      "o": {
+       "tongue": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "ui": [
+     {
+      "k": "callout",
+      "at2": [
+       0.55,
+       0.45
+      ],
+      "to": [
+       0.72,
+       0.22
+      ],
+      "str": "ПИРОГ С ЯБЛОКАМИ",
+      "at": 0.1
+     }
+    ]
+   },
+   "start": 256.31,
+   "end": 260.71
+  },
+  {
+   "id": "s060",
+   "line": "Что у подъезда час назад проходила кошка.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "insert:yard",
+   "params": {
+    "tpl": "insert",
+    "set": "yard",
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.4,
+      "y": 0.92,
+      "s": 2.4,
+      "o": {
+       "tongue": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "ui": [
+     {
+      "k": "callout",
+      "at2": [
+       0.55,
+       0.45
+      ],
+      "to": [
+       0.72,
+       0.22
+      ],
+      "str": "КОШКА, ЧАС НАЗАД",
+      "at": 0.1
+     }
+    ]
+   },
+   "start": 260.71,
+   "end": 263.49
+  },
+  {
+   "id": "s061",
+   "line": "Что в ларке у метро за три улица отсюда жарят курицу для шурмы.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "insert:yard",
+   "params": {
+    "tpl": "insert",
+    "set": "yard",
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.4,
+      "y": 0.92,
+      "s": 2.4,
+      "o": {
+       "tongue": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "ui": [
+     {
+      "k": "callout",
+      "at2": [
+       0.55,
+       0.45
+      ],
+      "to": [
+       0.72,
+       0.22
+      ],
+      "str": "ШАУРМА, ЗА 3 УЛИЦЫ",
+      "at": 0.1
+     }
+    ]
+   },
+   "start": 263.49,
+   "end": 268.83
+  },
+  {
+   "id": "s062",
+   "line": "У человека в носу примерно 6 миллионов обонятельных рецепторов. А у собаки по разным оценкам до 300 миллионов.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "nose"
+   },
+   "start": 268.83,
+   "end": 276.55
+  },
+  {
+   "id": "s063",
+   "line": "И отдел мозга, который разбирается в запахах, у собаки по отношению к размеру мозга во много раз больше нашего.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "dogBrain"
+   },
+   "start": 276.55,
+   "end": 283.73
+  },
+  {
+   "id": "s064",
+   "line": "Поэтому служивные собаки могут найти человека по следу оставленному несколько дней назад.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "skinTrail"
+   },
+   "start": 283.73,
+   "end": 289.35
+  },
+  {
+   "id": "s065",
+   "line": "Правда, есть и минусы.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "card:yard",
+   "params": {
+    "tpl": "card",
+    "str": "ЕСТЬ И МИНУСЫ",
+    "set": "yard",
+    "so": {
+     "mood": "day",
+     "car": false
+    }
+   },
+   "bars": "scope",
+   "start": 289.35,
+   "end": 290.95
+  },
+  {
+   "id": "s066",
+   "line": "Ты начинаешь неудержимо вилять хвостом, когда Лёха говорит слово гулять.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.35,
+      "p": "talk",
+      "f": 1,
+      "e": "smirk",
+      "talk": true
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.3,
+      "o": {
+       "wag": true,
+       "jump": true
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Гулять?",
+      "x": 0.35,
+      "y": 0.22,
+      "w": 240,
+      "h": 100
+     }
+    ]
+   },
+   "start": 290.95,
+   "end": 295.53
+  },
+  {
+   "id": "s067",
+   "line": "А потом видишь на дереве белку и тебя уже ни что не может остановить.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [],
+    "so": {
+     "mood": "day",
+     "bench": false
+    },
+    "items": [
+     {
+      "n": "squirrel",
+      "x": 0.7,
+      "y": 0.45,
+      "s": 1.2
+     },
+     {
+      "n": "adog",
+      "x": 0.4,
+      "y": 0.8,
+      "s": 1.3,
+      "o": {
+       "run": true
+      }
+     }
+    ],
+    "cam": "right"
+   },
+   "start": 295.53,
+   "end": 299.89
+  },
+  {
+   "id": "s068",
+   "line": "Лёха бежит за тобой три квартала с криком.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.3,
+      "p": "stand",
+      "f": -1,
+      "walk": [
+       0.0,
+       0.5
+      ],
+      "run": true
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "bench": false
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.7,
+      "y": 0.8,
+      "s": 1.3,
+      "path": [
+       [
+        0,
+        0.55,
+        0.8,
+        0
+       ],
+       [
+        1,
+        1.0,
+        0.8,
+        0
+       ]
+      ],
+      "o": {
+       "run": true
+      }
+     }
+    ],
+    "cam": "left"
+   },
+   "start": 299.89,
+   "end": 302.53
+  },
+  {
+   "id": "s069",
+   "line": "Тёма, фу!",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "face:park",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "angry",
+    "set": "park",
+    "so": {
+     "mood": "day"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тёма, фу!",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 260,
+      "h": 100
+     }
+    ]
+   },
+   "start": 302.53,
+   "end": 303.79
+  },
+  {
+   "id": "s070",
+   "line": "Прохожие смотрят на него с большим сочувствием.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "stand",
+      "f": -1,
+      "walk": [
+       0.3,
+       0.7
+      ],
+      "run": true
+     },
+     {
+      "c": "OLD",
+      "x": 0.2,
+      "p": "stand",
+      "f": 1,
+      "e": "sad"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.85,
+      "p": "stand",
+      "f": -1,
+      "e": "confused"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "bench": false
+    }
+   },
+   "start": 303.79,
+   "end": 306.97
+  },
+  {
+   "id": "s071",
+   "line": "А потом ты впервые превращаешься в орла.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "determined",
+      "dy": -0.0
+     }
+    ],
+    "items": [],
+    "so": {
+     "mood": "golden"
+    },
+    "cam": "slow"
+   },
+   "start": 306.97,
+   "end": 310.09
+  },
+  {
+   "id": "s072",
+   "line": "Ты стоишь на крыше своего дома, разбегаешься,",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.3,
+       0.6
+      ],
+      "run": true
+     }
+    ],
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "start": 310.09,
+   "end": 313.07
+  },
+  {
+   "id": "s073",
+   "line": "расправляешь огромные крылья и ветер подхватывает тебя.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "scene:sky",
+   "params": {
+    "tpl": "scene",
+    "set": "sky",
+    "actors": [],
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 1.3
+     }
+    ],
+    "cam": "slow",
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.5,
+      "y": 0.45,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 313.07,
+   "end": 317.01
+  },
+  {
+   "id": "s074",
+   "line": "Город проваливается вниз. Дороги становятся ниточками, машины — бусинами.",
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "scene:sky",
+   "params": {
+    "tpl": "scene",
+    "set": "sky",
+    "actors": [],
+    "so": {
+     "city": true
+    },
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.5,
+      "y": 0.4,
+      "s": 1.3,
+      "bob": 0.02
+     }
+    ],
+    "cam": "right"
+   },
+   "start": 317.01,
+   "end": 322.33
+  },
+  {
+   "id": "s075",
+   "line": "Ты -то летишь над рекой, над лесом, над полями.",
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "scene:sky",
+   "params": {
+    "tpl": "scene",
+    "set": "sky",
+    "actors": [],
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.5,
+      "y": 0.4,
+      "s": 1.3
+     }
+    ],
+    "cam": "left"
+   },
+   "start": 322.33,
+   "end": 325.75
+  },
+  {
+   "id": "s076",
+   "line": "И через полчаса видишь знакомую дачу, бабушку, которая развешивает бельё, деда с удочкой на мостках.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "BABA",
+      "x": 0.4,
+      "p": "reach",
+      "f": 1,
+      "e": "neutral"
+     },
+     {
+      "c": "DED",
+      "x": 0.65,
+      "p": "sit",
+      "f": 1,
+      "e": "neutral",
+      "hold": {
+       "n": "rod",
+       "s": 0.4
+      }
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.5,
+      "y": 0.2,
+      "s": 0.5,
+      "path": [
+       [
+        0,
+        0.1,
+        0.2,
+        0
+       ],
+       [
+        1,
+        0.9,
+        0.18,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 325.75,
+   "end": 331.95
+  },
+  {
+   "id": "s077",
+   "line": "Ты кружишь над ними, и дед поднимает голову.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.55,
+      "p": "pointUp",
+      "f": 1,
+      "e": "awe",
+      "talk": true
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.6,
+      "y": 0.16,
+      "s": 0.5,
+      "path": [
+       [
+        0,
+        0.3,
+        0.18,
+        0
+       ],
+       [
+        1,
+        0.8,
+        0.15,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 331.95,
+   "end": 335.69
+  },
+  {
+   "id": "s078",
+   "line": "Глянь, мать орёл, здравенный какой!",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "awe",
+    "set": "dacha",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Глянь, мать, орёл! Здоровенный какой!",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 335.69,
+   "end": 338.75
+  },
+  {
+   "id": "s079",
+   "line": "А бабушка машет тебе полотенцем, будто чувствует.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "BABA",
+      "x": 0.45,
+      "p": "wave",
+      "f": 1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.6,
+      "y": 0.16,
+      "s": 0.5,
+      "path": [
+       [
+        0,
+        0.3,
+        0.18,
+        0
+       ],
+       [
+        1,
+        0.8,
+        0.15,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 338.75,
+   "end": 342.77
+  },
+  {
+   "id": "s080",
+   "line": "Глаза у орла — это отдельное чудо. Острота зрения у крупных хищных птиц, по оценкам учёных, в несколько раз выше человеческой. С высоты в несколько сотен метров они замечают кролика в траве. Секрет в том, что в самой чувствительной части сетчатки у орла гораздо больше света чувствительных клеток, чем у нас.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "eagleEye"
+   },
+   "start": 342.77,
+   "end": 361.87
+  },
+  {
+   "id": "s081",
+   "line": "А ещё у таких птиц не одно, а два места самого чёткого зрения в каждом глазу. Одно для того, чтобы смотреть вперёд — другое — в бок.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "eagleEye",
+    "step": 1
+   },
+   "start": 361.87,
+   "end": 371.15
+  },
+  {
+   "id": "s082",
+   "line": "Ты с высоты видишь, как Лёха в городе ест шаурму, и даже какую.",
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "insert:sky",
+   "params": {
+    "tpl": "insert",
+    "set": "sky",
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.3,
+      "y": 0.45,
+      "s": 1.5
+     },
+     {
+      "n": "shawarma",
+      "x": 0.75,
+      "y": 0.6,
+      "s": 1.4
+     }
+    ],
+    "ui": [
+     {
+      "k": "callout",
+      "at2": [
+       0.75,
+       0.45
+      ],
+      "to": [
+       0.62,
+       0.22
+      ],
+      "str": "С КУРИЦЕЙ!",
+      "at": 0.3
+     }
+    ]
+   },
+   "start": 371.15,
+   "end": 375.45
+  },
+  {
+   "id": "s083",
+   "line": "Но однажды полёт чуть не заканчивается плохо.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "card:park",
+   "params": {
+    "tpl": "card",
+    "str": "НО ОДНАЖДЫ",
+    "set": "park",
+    "so": {
+     "mood": "day"
+    },
+    "sub": "ПОЛЁТ ЧУТЬ НЕ ЗАКАНЧИВАЕТСЯ ПЛОХО"
+   },
+   "bars": "scope",
+   "start": 375.45,
+   "end": 378.35
+  },
+  {
+   "id": "s084",
+   "line": "Ты превращаешься в маленького воробья. Интересно же, каково это?",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [],
+    "so": {
+     "mood": "day",
+     "branch": true,
+     "bench": false
+    },
+    "items": [
+     {
+      "n": "sparrow",
+      "x": 0.5,
+      "y": 0.39,
+      "s": 2
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.5,
+      "y": 0.35,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 378.35,
+   "end": 382.75
+  },
+  {
+   "id": "s085",
+   "line": "Сидишь на ветке в парке, чирикаешь, и вдруг",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [],
+    "so": {
+     "mood": "day",
+     "branch": true,
+     "bench": false
+    },
+    "items": [
+     {
+      "n": "sparrow",
+      "x": 0.5,
+      "y": 0.39,
+      "s": 2
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 382.75,
+   "end": 385.77
+  },
+  {
+   "id": "s086",
+   "line": "краем глаза замечаешь тень, быструю, падающую сверху — ястреб.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whoosh",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [],
+    "so": {
+     "mood": "day",
+     "branch": true,
+     "bench": false
+    },
+    "items": [
+     {
+      "n": "sparrow",
+      "x": 0.5,
+      "y": 0.39,
+      "s": 2
+     },
+     {
+      "n": "hawk",
+      "x": 0.7,
+      "y": 0.1,
+      "s": 1.2,
+      "path": [
+       [
+        0,
+        0.9,
+        -0.1,
+        0.4
+       ],
+       [
+        1,
+        0.62,
+        0.2,
+        0.4
+       ]
+      ]
+     }
+    ],
+    "cam": "shake"
+   },
+   "start": 385.77,
+   "end": 390.95
+  },
+  {
+   "id": "s087",
+   "line": "Ты не думаешь, тело воробья думает за тебя.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "face:park",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "scared",
+    "set": "park",
+    "so": {
+     "mood": "day"
+    }
+   },
+   "start": 390.95,
+   "end": 393.87
+  },
+  {
+   "id": "s088",
+   "line": "Оно срывается с ветки и летит быстро, отчаянно, зигзагами. А ястреб уже за спиной.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [],
+    "so": {
+     "mood": "day",
+     "bench": false
+    },
+    "items": [
+     {
+      "n": "sparrow",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 2,
+      "o": {
+       "fly": true
+      },
+      "path": [
+       [
+        0,
+        0.3,
+        0.4,
+        0
+       ],
+       [
+        0.25,
+        0.45,
+        0.25,
+        0
+       ],
+       [
+        0.5,
+        0.55,
+        0.45,
+        0
+       ],
+       [
+        0.75,
+        0.7,
+        0.3,
+        0
+       ],
+       [
+        1,
+        0.85,
+        0.42,
+        0
+       ]
+      ]
+     },
+     {
+      "n": "hawk",
+      "x": 0.3,
+      "y": 0.3,
+      "s": 1.2,
+      "path": [
+       [
+        0,
+        0.05,
+        0.2,
+        0.1
+       ],
+       [
+        1,
+        0.7,
+        0.32,
+        0.1
+       ]
+      ]
+     }
+    ],
+    "fx": [
+     "speed"
+    ],
+    "cam": "shake"
+   },
+   "start": 393.87,
+   "end": 400.11
+  },
+  {
+   "id": "s089",
+   "line": "Ты слышишь свист его крыльев, и в последнюю секунду ты вспоминаешь, что ты не воробий.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whoosh",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "insert:park",
+   "params": {
+    "tpl": "insert",
+    "set": "park",
+    "items": [
+     {
+      "n": "sparrow",
+      "x": 0.65,
+      "y": 0.6,
+      "s": 4,
+      "o": {
+       "fly": true
+      }
+     },
+     {
+      "n": "hawk",
+      "x": 0.2,
+      "y": 0.45,
+      "s": 2.2
+     }
+    ],
+    "so": {
+     "mood": "day"
+    },
+    "fx": [
+     "speed"
+    ]
+   },
+   "start": 400.11,
+   "end": 405.23
+  },
+  {
+   "id": "s090",
+   "line": "Ты превращаешься прямо в воздухе — в орла. Огромного с размахом крыльев больше двух метров.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [],
+    "so": {
+     "mood": "day",
+     "bench": false
+    },
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.55,
+      "y": 0.4,
+      "s": 1.3
+     },
+     {
+      "n": "hawk",
+      "x": 0.3,
+      "y": 0.3,
+      "s": 1,
+      "path": [
+       [
+        0,
+        0.35,
+        0.35,
+        0
+       ],
+       [
+        1,
+        -0.2,
+        0.1,
+        0
+       ]
+      ]
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.55,
+      "y": 0.4,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 405.23,
+   "end": 411.65
+  },
+  {
+   "id": "s091",
+   "line": "Ястреб, который только что собирался тебя схватить, резко отворачивает и улетает, будто увидел привидение.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [],
+    "so": {
+     "mood": "day",
+     "bench": false
+    },
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.55,
+      "y": 0.4,
+      "s": 1.3
+     },
+     {
+      "n": "hawk",
+      "x": 0.3,
+      "y": 0.3,
+      "s": 1,
+      "path": [
+       [
+        0,
+        0.35,
+        0.35,
+        0
+       ],
+       [
+        1,
+        -0.3,
+        0.05,
+        0
+       ]
+      ]
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 411.65,
+   "end": 418.23
+  },
+  {
+   "id": "s092",
+   "line": "Ты садишься на крышу и долго сидишь, приходя в себя.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "so": {
+     "mood": "golden"
+    },
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.5,
+      "y": 0.78,
+      "s": 0.8,
+      "o": {
+       "flap": 0.5
+      }
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 418.23,
+   "end": 421.93
+  },
+  {
+   "id": "s093",
+   "line": "И только тогда понимаешь странную вещь. Там на ветке ты на несколько секунд забыл, что ты человек — совсем.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "face:ledge",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "worried",
+    "set": "ledge",
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "start": 421.93,
+   "end": 429.51
+  },
+  {
+   "id": "s094",
+   "line": "И ты еще не знаешь, что опаснее любого ястреба, окажется совсем другое — время.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "ОПАСНЕЕ ЛЮБОГО ЯСТРЕБА",
+    "set": "ledge",
+    "so": {
+     "mood": "golden"
+    },
+    "sub": "ОКАЖЕТСЯ ВРЕМЯ"
+   },
+   "bars": "scope",
+   "start": 429.51,
+   "end": 435.75
+  },
+  {
+   "id": "s095",
+   "line": "А в следующие выходные ты решаешь стать рыбой.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "relaxed",
+      "f": 1,
+      "e": "smirk"
+     }
+    ],
+    "so": {
+     "lake": true,
+     "mood": "day"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "СЛЕДУЮЩИЕ ВЫХОДНЫЕ"
+     }
+    ]
+   },
+   "start": 435.75,
+   "end": 438.65
+  },
+  {
+   "id": "s096",
+   "line": "Ты прыгаешь с мостков на даче, пока",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "impact",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "jump",
+      "f": 1,
+      "e": "joy"
+     }
+    ],
+    "so": {
+     "lake": true,
+     "mood": "day"
+    }
+   },
+   "start": 438.65,
+   "end": 440.33
+  },
+  {
+   "id": "s097",
+   "line": "никто не видит, и превращаешься в щуку. Большую зеленую с хищной улыбкой.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "set": "river",
+   "scene": "scene:river",
+   "params": {
+    "tpl": "scene",
+    "set": "river",
+    "actors": [],
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.3
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.5,
+      "y": 0.55,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 440.33,
+   "end": 445.85
+  },
+  {
+   "id": "s098",
+   "line": "Под водой тихо, прохладно и мутно.",
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "set": "river",
+   "scene": "scene:river",
+   "params": {
+    "tpl": "scene",
+    "set": "river",
+    "actors": [],
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.3
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 445.85,
+   "end": 448.55
+  },
+  {
+   "id": "s099",
+   "line": "Мимо проплывает окуни и смотрит на тебя с ужасом.",
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "set": "river",
+   "scene": "scene:river",
+   "params": {
+    "tpl": "scene",
+    "set": "river",
+    "actors": [],
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.35,
+      "y": 0.6,
+      "s": 1.3
+     },
+     {
+      "n": "perch",
+      "x": 0.75,
+      "y": 0.5,
+      "s": 1.4,
+      "path": [
+       [
+        0,
+        0.9,
+        0.5,
+        0
+       ],
+       [
+        1,
+        0.62,
+        0.52,
+        0
+       ]
+      ]
+     }
+    ],
+    "cam": "right"
+   },
+   "start": 448.55,
+   "end": 452.33
+  },
+  {
+   "id": "s100",
+   "line": "Ты плывешь вдоль берега, наслаждаешься.",
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "set": "river",
+   "scene": "scene:river",
+   "params": {
+    "tpl": "scene",
+    "set": "river",
+    "actors": [],
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.3,
+      "path": [
+       [
+        0,
+        0.3,
+        0.6,
+        0
+       ],
+       [
+        1,
+        0.6,
+        0.6,
+        0
+       ]
+      ]
+     }
+    ],
+    "cam": "left"
+   },
+   "start": 452.33,
+   "end": 455.15
+  },
+  {
+   "id": "s101",
+   "line": "И вдруг видишь перед носом очень аппетитного червяка.",
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "set": "river",
+   "scene": "scene:river",
+   "params": {
+    "tpl": "scene",
+    "set": "river",
+    "actors": [],
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.4,
+      "y": 0.62,
+      "s": 1.3
+     },
+     {
+      "n": "worm",
+      "x": 0.72,
+      "y": 0.45,
+      "s": 1.2
+     }
+    ]
+   },
+   "start": 455.15,
+   "end": 458.73
+  },
+  {
+   "id": "s102",
+   "line": "Ты не успеваешь подумать — рыбье тело делает ам само.",
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "set": "river",
+   "scene": "scene:river",
+   "params": {
+    "tpl": "scene",
+    "set": "river",
+    "actors": [],
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.62,
+      "y": 0.62,
+      "s": 1.3,
+      "path": [
+       [
+        0,
+        0.4,
+        0.62,
+        0
+       ],
+       [
+        0.5,
+        0.62,
+        0.5,
+        0
+       ],
+       [
+        1,
+        0.62,
+        0.5,
+        0
+       ]
+      ]
+     },
+     {
+      "n": "worm",
+      "x": 0.72,
+      "y": 0.45,
+      "s": 1.2,
+      "show": [
+       0,
+       0.5
+      ]
+     }
+    ]
+   },
+   "start": 458.73,
+   "end": 462.75
+  },
+  {
+   "id": "s103",
+   "line": "Через минуту ты висишь в воздухе на крючке. Перед тобой огромное довольное лицо деда.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.35,
+      "p": "holdFront",
+      "f": 1,
+      "e": "joy",
+      "hold": {
+       "n": "rod",
+       "s": 0.4
+      }
+     }
+    ],
+    "so": {
+     "lake": true,
+     "mood": "day"
+    },
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.52,
+      "y": 0.5,
+      "s": 0.8,
+      "rot": -1.3,
+      "o": {
+       "hook": true
+      }
+     }
+    ]
+   },
+   "start": 462.75,
+   "end": 468.53
+  },
+  {
+   "id": "s104",
+   "line": "Ишь ты какая! Мать, гляди щука на 3 кило!",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "joy",
+    "set": "dacha",
+    "so": {
+     "lake": true,
+     "mood": "day"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ишь ты какая! Мать, гляди — щука на 3 кило!",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 468.53,
+   "end": 472.25
+  },
+  {
+   "id": "s105",
+   "line": "Ты смотришь на деда круглым рыбьем глазом.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "insert:dacha",
+   "params": {
+    "tpl": "insert",
+    "set": "dacha",
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.5,
+      "y": 0.75,
+      "s": 2.4
+     }
+    ],
+    "so": {
+     "lake": true,
+     "mood": "day"
+    }
+   },
+   "start": 472.25,
+   "end": 474.93
+  },
+  {
+   "id": "s106",
+   "line": "Дед смотрит на тебя долго. А потом вдруг хмурится.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "thinking",
+    "set": "dacha",
+    "so": {
+     "lake": true,
+     "mood": "day"
+    }
+   },
+   "start": 474.93,
+   "end": 478.93
+  },
+  {
+   "id": "s107",
+   "line": "Глаза какие -то умные. Не, такую жалко.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "sad",
+    "set": "dacha",
+    "so": {
+     "lake": true,
+     "mood": "day"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Глаза какие-то умные… Не, такую жалко",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 478.93,
+   "end": 482.67
+  },
+  {
+   "id": "s108",
+   "line": "И отпускает тебя обратно в реку.",
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "impact",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.35,
+      "p": "reach",
+      "f": 1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "lake": true,
+     "mood": "day"
+    },
+    "items": [
+     {
+      "n": "pike",
+      "x": 0.55,
+      "y": 0.85,
+      "s": 0.8,
+      "path": [
+       [
+        0,
+        0.48,
+        0.6,
+        1.2
+       ],
+       [
+        1,
+        0.58,
+        0.95,
+        1.6
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 482.67,
+   "end": 484.83
+  },
+  {
+   "id": "s109",
+   "line": "Ты потом весь вечер сидишь у деда на кухне, ешь бабушки на пирожки, а дед рассказывает, какую щуку сегодня поймал.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "nervous"
+     },
+     {
+      "c": "DED",
+      "x": 0.29,
+      "p": "explain",
+      "f": -1,
+      "e": "joy",
+      "talk": true
+     },
+     {
+      "c": "BABA",
+      "x": 0.4,
+      "p": "stand",
+      "f": -1,
+      "e": "smile"
+     }
+    ],
+    "items": [
+     {
+      "n": "pies",
+      "x": 0.21,
+      "y": 0.587,
+      "s": 0.6
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -350
+    }
+   },
+   "start": 484.83,
+   "end": 491.91
+  },
+  {
+   "id": "s110",
+   "line": "Вот такую. А глаза, как у человека, отпустил. Сам не знаю, почему.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "joy",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Вот такую! А глаза — как у человека",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 491.91,
+   "end": 496.97
+  },
+  {
+   "id": "s111",
+   "line": "Ты молчакиваешь и решаешь, что с рыбами пока хватит.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "nervous",
+    "set": "kitchen"
+   },
+   "start": 496.97,
+   "end": 500.79
+  },
+  {
+   "id": "s112",
+   "line": "Потом ты начинаешь замечать и другое.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "card:kitchen",
+   "params": {
+    "tpl": "card",
+    "str": "ПОТОМ ТЫ ЗАМЕЧАЕШЬ",
+    "set": "kitchen",
+    "sub": "И ДРУГОЕ"
+   },
+   "bars": "scope",
+   "start": 500.79,
+   "end": 503.35
+  },
+  {
+   "id": "s113",
+   "line": "После целого вечера в облике собаки ты ловишь себя на том, что обникиваешь бутерброд, прежде чем его съесть.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "holdFront",
+      "f": 1,
+      "e": "thinking",
+      "hold": {
+       "n": "sandwich",
+       "s": 0.6
+      }
+     }
+    ],
+    "cam": "push",
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ПОСЛЕ ВЕЧЕРА СОБАКОЙ"
+     }
+    ]
+   },
+   "start": 503.35,
+   "end": 509.73
+  },
+  {
+   "id": "s114",
+   "line": "После целого дня котом ты спишь 16 часов.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "scene:bedroom",
+   "params": {
+    "tpl": "scene",
+    "set": "bedroom",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.66,
+      "p": "lie",
+      "f": 1,
+      "e": "sleepy",
+      "rot": -1.55,
+      "dy": 0.04,
+      "chair": false
+     }
+    ],
+    "so": {
+     "night": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "16 ЧАСОВ СНА"
+     }
+    ]
+   },
+   "start": 509.73,
+   "end": 513.55
+  },
+  {
+   "id": "s115",
+   "line": "А утром сам не понимаешь, зачем медленно сталкиваешь мамину чашку со стола. Просто чтобы посмотреть, как она падает.",
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "impact",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "reach",
+      "f": 1,
+      "e": "neutral"
+     }
+    ],
+    "items": [
+     {
+      "n": "mug",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1,
+      "path": [
+       [
+        0,
+        0.52,
+        0.53,
+        0
+       ],
+       [
+        0.5,
+        0.56,
+        0.53,
+        0
+       ],
+       [
+        1,
+        0.58,
+        0.8,
+        2
+       ]
+      ]
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 513.55,
+   "end": 520.85
+  },
+  {
+   "id": "s116",
+   "line": "Мама потом долго ругается. А ты стоишь и не можешь объяснить, что это не ты, это кот.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.35,
+      "p": "shrug",
+      "f": 1,
+      "e": "nervous"
+     },
+     {
+      "c": "MOM",
+      "x": 0.55,
+      "p": "point",
+      "f": -1,
+      "e": "angry",
+      "talk": true
+     }
+    ]
+   },
+   "start": 520.85,
+   "end": 528.39
+  },
+  {
+   "id": "s117",
+   "line": "Чем дольше ты в чужом облике, тем сильнее он затягивает.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "card:kitchen",
+   "params": {
+    "tpl": "card",
+    "str": "ЧЕМ ДОЛЬШЕ В ЧУЖОМ ОБЛИКЕ",
+    "set": "kitchen",
+    "sub": "ТЕМ СИЛЬНЕЕ ОН ЗАТЯГИВАЕТ"
+   },
+   "bars": "scope",
+   "start": 528.39,
+   "end": 532.15
+  },
+  {
+   "id": "s118",
+   "line": "Первые минуты ты полностью ты, со всеми мыслями, воспоминаниями, планами.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "happy",
+    "set": "living"
+   },
+   "start": 532.15,
+   "end": 537.01
+  },
+  {
+   "id": "s119",
+   "line": "Но через несколько часов мысли становятся проще. Короче, уже не надо бы позвонить маме, а тепло есть спать.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "sleepy",
+    "set": "living",
+    "ui": [
+     {
+      "k": "quote",
+      "str": "…тепло… есть… спать…",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 380,
+      "h": 100
+     }
+    ]
+   },
+   "start": 537.01,
+   "end": 546.35
+  },
+  {
+   "id": "s120",
+   "line": "Будто чужое тело потихоньку переписывает тебя под себя.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "card:living",
+   "params": {
+    "tpl": "card",
+    "str": "ЧУЖОЕ ТЕЛО",
+    "set": "living",
+    "sub": "ПЕРЕПИСЫВАЕТ ТЕБЯ ПОД СЕБЯ"
+   },
+   "bars": "scope",
+   "start": 546.35,
+   "end": 549.99
+  },
+  {
+   "id": "s121",
+   "line": "И это немного похоже на правду. Ученые давно знают, что мозг очень сильно зависит от тела, в котором живет. Он постоянно получает сигналы от каждой мышцы. Каждого органа, каждого нерва. И под эти сигналы подстраивается. Наша Я это не просто мысли в голове. Это мысли плюс тело, плюс привычки, плюс ощущения.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "bodyMind"
+   },
+   "start": 549.99,
+   "end": 572.85
+  },
+  {
+   "id": "s122",
+   "line": "Поменяй тело и что -то в Я тоже начнет меняться. А потом наступает плохая неделя. Ничего ужасного.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "card:living",
+   "params": {
+    "tpl": "card",
+    "str": "ПЛОХАЯ НЕДЕЛЯ",
+    "set": "living",
+    "so": {
+     "sky": "night"
+    }
+   },
+   "bars": "scope",
+   "start": 572.85,
+   "end": 580.71
+  },
+  {
+   "id": "s123",
+   "line": "Просто все сразу.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "facepalm",
+      "f": 1,
+      "e": "sad"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.6,
+      "p": "point",
+      "f": -1,
+      "e": "angry",
+      "talk": true
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ПРОЕКТ ПРОВАЛЕН"
+     }
+    ]
+   },
+   "start": 580.71,
+   "end": 582.59
+  },
+  {
+   "id": "s124",
+   "line": "На работе ты завалил проект и пришлось переделывать его по ночам.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "point",
+      "f": 1,
+      "e": "angry",
+      "talk": true
+     },
+     {
+      "c": "L",
+      "x": 0.56,
+      "p": "crossArms",
+      "f": -1,
+      "e": "angry"
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ССОРА С ЛЁХОЙ"
+     }
+    ]
+   },
+   "start": 582.59,
+   "end": 586.49
+  },
+  {
+   "id": "s125",
+   "line": "С Лехой вы поругались из -за ерунды и три дня не разговаривайте.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "worried",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Когда ты наконец купишь нормальную куртку?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 586.49,
+   "end": 590.37
+  },
+  {
+   "id": "s126",
+   "line": "Мама каждый вечер звонит и спрашивает когда ты наконец купишь нормальную зимнюю куртку. И в пятницу вечером ты стоишь на балконе, смотришь на голубей на соседней крыше и думаешь как же хорошо им.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "scene:balcony",
+   "params": {
+    "tpl": "scene",
+    "set": "balcony",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "sad",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "open": 0.5
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.62,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.7,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {
+       "walk": true
+      }
+     }
+    ],
+    "cam": "slow"
+   },
+   "start": 590.37,
+   "end": 604.03
+  },
+  {
+   "id": "s127",
+   "line": "Не работы, не ссор, не земных курток. Хоть бы недельку пожить вот так.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "face:balcony",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "sad",
+    "set": "balcony",
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Хоть бы недельку пожить вот так",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 420,
+      "h": 100
+     }
+    ]
+   },
+   "start": 604.03,
+   "end": 608.89
+  },
+  {
+   "id": "s128",
+   "line": "Ты знаешь, что это опасно. Ты сам себе обещал не больше часа в чужом облике, но сегодня так хочется совсем ненадолго.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "face:balcony",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "thinking",
+    "set": "balcony",
+    "ui": [
+     {
+      "k": "badge",
+      "str": "НЕ БОЛЬШЕ ЧАСА"
+     }
+    ]
+   },
+   "start": 608.89,
+   "end": 618.13
+  },
+  {
+   "id": "s129",
+   "line": "До завтра. И ты превращаешься в голубя.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "scene:balcony",
+   "params": {
+    "tpl": "scene",
+    "set": "balcony",
+    "actors": [],
+    "so": {
+     "open": 0.5
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.4,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.62,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.7,
+      "y": 0.6,
+      "s": 1.2,
+      "o": {
+       "walk": true
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.4,
+      "y": 0.7,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 618.13,
+   "end": 622.33
+  },
+  {
+   "id": "s130",
+   "line": "Серого самого обычного, спереливающийся зеленой шеей",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.4,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.65,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "walk": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "start": 622.33,
+   "end": 626.21
+  },
+  {
+   "id": "s131",
+   "line": "и улетаешь на соседнюю крышу, к остальным. Первый вечер прекрасен. Ветер, закат над городом. Теплый бок соседа голубя рядом.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.45,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.52,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.62,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     }
+    ],
+    "so": {
+     "mood": "golden"
+    },
+    "fx": [
+     "dust",
+     "streak"
+    ],
+    "cam": "slow"
+   },
+   "start": 626.21,
+   "end": 635.99
+  },
+  {
+   "id": "s132",
+   "line": "Никто ничего от тебя не хочет. А утром вся стая летит на площадь у метро, где бабушки кормят голубей семечками. И ты летишь с ними.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "OLD",
+      "x": 0.4,
+      "p": "reach",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "OLD",
+      "x": 0.7,
+      "p": "reach",
+      "f": -1,
+      "e": "happy",
+      "seed": 3
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "items": [
+     {
+      "n": "seedsSpill",
+      "x": 0.55,
+      "y": 0.86,
+      "s": 1
+     },
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.86,
+      "s": 1.3,
+      "o": {
+       "me": true,
+       "walk": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.58,
+      "y": 0.86,
+      "s": 1.3,
+      "o": {
+       "walk": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.63,
+      "y": 0.86,
+      "s": 1.3,
+      "o": {}
+     }
+    ]
+   },
+   "start": 635.99,
+   "end": 645.13
+  },
+  {
+   "id": "s133",
+   "line": "И это лучший завтрак в твоей жизни. Ты думаешь, ещё денёк. Только денёк.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.45,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     }
+    ],
+    "so": {
+     "mood": "golden"
+    },
+    "ui": [
+     {
+      "k": "quote",
+      "str": "…ещё денёк",
+      "x": 0.45,
+      "y": 0.4,
+      "w": 260,
+      "h": 90
+     }
+    ]
+   },
+   "start": 645.13,
+   "end": 650.89
+  },
+  {
+   "id": "s134",
+   "line": "А потом обязательно назад.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.45,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.62,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     }
+    ],
+    "so": {
+     "mood": "storm"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ДЕНЬ 3"
+     }
+    ]
+   },
+   "start": 650.89,
+   "end": 653.21
+  },
+  {
+   "id": "s135",
+   "line": "На третий день ты уже не думаешь про назад.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.45,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.62,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "walk": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ДЕНЬ 4"
+     }
+    ],
+    "fx": [
+     "rain"
+    ]
+   },
+   "start": 653.21,
+   "end": 656.13
+  },
+  {
+   "id": "s136",
+   "line": "На четвёртый вообще почти не думаешь. Мысли становятся короткими как голубяный шаг. Тепло, крошки, кошка опасна.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "ТЕПЛО · КРОШКИ · КОШКА ОПАСНА",
+    "set": "ledge",
+    "so": {
+     "mood": "storm"
+    },
+    "size": 80
+   },
+   "bars": "scope",
+   "start": 656.13,
+   "end": 665.17
+  },
+  {
+   "id": "s137",
+   "line": "Стая хорошо. Где -то очень глубоко ещё шевелится что -то большое. Мама квартира. Какое -то имя.",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "…мама… квартира… имя…",
+    "set": "ledge",
+    "so": {
+     "mood": "storm"
+    },
+    "size": 70
+   },
+   "bars": "scope",
+   "start": 665.17,
+   "end": 673.61
+  },
+  {
+   "id": "s138",
+   "line": "Но с каждым днём всё тише. Голуби, кстати, гораздо умнее, чем кажутся. Почтовые голуби находят дорогу домой за сотни километров.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "pigeonFace"
+   },
+   "start": 673.61,
+   "end": 682.97
+  },
+  {
+   "id": "s139",
+   "line": "Учёные считают, что они ориентируются по солнцу, по запахам и даже по магнитному полю земли. А в одном исследовании голуби научились различать людей по лицу.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "pigeonFace",
+    "step": 1
+   },
+   "start": 682.97,
+   "end": 693.51
+  },
+  {
+   "id": "s140",
+   "line": "Они избегали человека, который их раньше прогонял, даже когда тот переодевался в другую одежду.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "OLD",
+      "x": 0.35,
+      "p": "reach",
+      "f": 1,
+      "e": "smile"
+     },
+     {
+      "c": "JANITOR",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "neutral"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.45,
+      "y": 0.86,
+      "s": 1.3,
+      "o": {
+       "me": true,
+       "walk": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.86,
+      "s": 1.3,
+      "o": {}
+     }
+    ]
+   },
+   "start": 693.51,
+   "end": 699.63
+  },
+  {
+   "id": "s141",
+   "line": "Твоя, стоя, например, прекрасно знает всех бабушек у метро и никогда не подлетает к дворнику с метлой.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "И ВОТ МЫ СНОВА ТАМ",
+    "set": "ledge",
+    "so": {
+     "mood": "storm"
+    },
+    "sub": "ОТКУДА НАЧАЛИ"
+   },
+   "bars": "scope",
+   "start": 699.63,
+   "end": 706.31
+  },
+  {
+   "id": "s142",
+   "line": "И вот мы снова там откуда начали. Корниз девятого этажа.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm"
+    },
+    "fx": [
+     "dust",
+     "rain"
+    ],
+    "cam": "slow"
+   },
+   "start": 706.31,
+   "end": 711.41
+  },
+  {
+   "id": "s143",
+   "line": "Ветер треплет перья. Прошла неделя. Или больше.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ПРОШЛА НЕДЕЛЯ"
+     }
+    ],
+    "fx": [
+     "rain"
+    ]
+   },
+   "start": 711.41,
+   "end": 715.59
+  },
+  {
+   "id": "s144",
+   "line": "Ты уже не считаешь дни. Внизу у подъезда стоит парень в синей куртке и раздаёт прохожим листовки.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "holdFront",
+      "f": 1,
+      "e": "sad",
+      "hold": {
+       "n": "leaflet",
+       "s": 0.35
+      }
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.6,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.8,
+       0.55
+      ]
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 715.59,
+   "end": 722.09
+  },
+  {
+   "id": "s145",
+   "line": "На них крупными буквами. Пропал человек.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "insert:yard",
+   "params": {
+    "tpl": "insert",
+    "set": "yard",
+    "items": [
+     {
+      "n": "leaflet",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 3
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 722.09,
+   "end": 724.95
+  },
+  {
+   "id": "s146",
+   "line": "И фотография. Ты смотришь на фотографию. Лицо как будто знакомое. Но откуда ты не помнишь?",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm"
+    },
+    "cam": {
+     "k": "push",
+     "z": [
+      1.0,
+      1.05
+     ]
+    }
+   },
+   "start": 724.95,
+   "end": 732.41
+  },
+  {
+   "id": "s147",
+   "line": "Ты не помнишь даже как зовут тебя самого. Парень в синей куртке выглядит очень уставшим. Под глазами тёмные круги.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "face:yard",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "yard",
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 732.41,
+   "end": 739.93
+  },
+  {
+   "id": "s148",
+   "line": "Он неделю почти не спит.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "stand",
+      "f": -1,
+      "walk": [
+       0.3,
+       0.6
+      ]
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "car": false
+    },
+    "cam": "left"
+   },
+   "start": 739.93,
+   "end": 741.53
+  },
+  {
+   "id": "s149",
+   "line": "Обходит подвалы, крыши, больницы, звонит в полицию. Рядом с ним стоит женщина в лёвком пальто. Слишком лёгком для ноября.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "MOM",
+      "x": 0.55,
+      "p": "sad",
+      "f": -1,
+      "e": "cry"
+     },
+     {
+      "c": "DAD",
+      "x": 0.66,
+      "p": "stand",
+      "f": -1,
+      "e": "sad"
+     },
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "holdFront",
+      "f": 1,
+      "e": "sad",
+      "hold": {
+       "n": "leaflet",
+       "s": 0.35
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 741.53,
+   "end": 750.11
+  },
+  {
+   "id": "s150",
+   "line": "Она плачет.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "MOM",
+      "x": 0.55,
+      "p": "sad",
+      "f": -1,
+      "e": "cry"
+     },
+     {
+      "c": "DAD",
+      "x": 0.6,
+      "p": "hug",
+      "f": -1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "cam": "push"
+   },
+   "start": 750.11,
+   "end": 751.19
+  },
+  {
+   "id": "s151",
+   "line": "А мужчина рядом с ней держит её за плечи и смотрит куда -то вверх. Прямо на твой корниз.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "face:yard",
+   "params": {
+    "tpl": "face",
+    "c": "DAD",
+    "e": "sad",
+    "set": "yard",
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "look": [
+     0,
+     -1
+    ]
+   },
+   "start": 751.19,
+   "end": 757.37
+  },
+  {
+   "id": "s152",
+   "line": "Будто чувствует.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "sad",
+      "chair": true
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 757.37,
+   "end": 759.17
+  },
+  {
+   "id": "s153",
+   "line": "Потом парень в синей куртке садится на лавку у подъезда.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "sad",
+      "hold": {
+       "n": "shawarma",
+       "s": 0.5
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 759.17,
+   "end": 762.57
+  },
+  {
+   "id": "s154",
+   "line": "Достает из пакета шурму. И по старой привычке отрывает кусочек лаваша и бросает глубям. Он всегда так делал.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.4,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "walk": true
+      }
+     },
+     {
+      "n": "shawarma",
+      "x": 0.43,
+      "y": 0.8,
+      "s": 0.4
+     }
+    ]
+   },
+   "start": 762.57,
+   "end": 769.81
+  },
+  {
+   "id": "s155",
+   "line": "Всю жизнь. Даже когда вы были детьми, он делился своей булкой с глубями у школы.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "reach",
+      "f": 1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.6,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "walk": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.68,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "1 КЛАСС"
+     }
+    ]
+   },
+   "start": 769.81,
+   "end": 775.35
+  },
+  {
+   "id": "s156",
+   "line": "Им же тоже кушать надо, говорил он. И вдруг до тебя долетает запах.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [],
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm"
+    },
+    "cam": {
+     "k": "push",
+     "z": [
+      1.0,
+      1.05
+     ]
+    },
+    "fx": [
+     "dust"
+    ]
+   },
+   "start": 775.35,
+   "end": 780.77
+  },
+  {
+   "id": "s157",
+   "line": "Тёплый, чесночный, жареная курица, лаваш, соус.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "insert:ledge",
+   "params": {
+    "tpl": "insert",
+    "set": "ledge",
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 4,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm"
+    },
+    "fx": [
+     "dust"
+    ]
+   },
+   "start": 780.77,
+   "end": 785.73
+  },
+  {
+   "id": "s158",
+   "line": "И что -то огромное, давно забытое вдруг поворачивается у тебя внутри. Ларёк у метро. Табуретка. Гитара.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "card:yard",
+   "params": {
+    "tpl": "card",
+    "str": "ЛАРЁК · ТАБУРЕТКА · ГИТАРА · СМЕХ",
+    "set": "yard",
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "size": 70
+   },
+   "bars": "scope",
+   "start": 785.73,
+   "end": 794.57
+  },
+  {
+   "id": "s159",
+   "line": "Смех.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "happy",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тём, шаурма — это святое",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 400,
+      "h": 100
+     }
+    ]
+   },
+   "start": 794.57,
+   "end": 796.01
+  },
+  {
+   "id": "s160",
+   "line": "Тём шаурма – это святое. Тём. Тёма.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "ТЁМА",
+    "set": "ledge",
+    "so": {
+     "mood": "storm"
+    },
+    "sub": "ТЕБЯ ЗОВУТ ТЁМА"
+   },
+   "bars": "scope",
+   "start": 796.01,
+   "end": 799.63
+  },
+  {
+   "id": "s161",
+   "line": "Тебя зовут Тёма. Запахи действительно умеет будить воспоминания лучше, чем что -либо другое. Учёные объясняют это тем, что сигналы от носа идут почти напрямую в те отделы мозга, которые отвечают за эмоции и память.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "smellMem"
+   },
+   "start": 799.63,
+   "end": 815.09
+  },
+  {
+   "id": "s162",
+   "line": "Зрение и слух проходят сначала через несколько перевалочных пунктов, а запах гораздо короче.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "insert:kitchen",
+   "params": {
+    "tpl": "insert",
+    "set": "kitchen",
+    "items": [
+     {
+      "n": "pies",
+      "x": 0.5,
+      "y": 0.75,
+      "s": 2.6,
+      "o": {
+       "n": 8
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЗАПАХ ДЕТСТВА"
+     }
+    ]
+   },
+   "start": 815.09,
+   "end": 821.37
+  },
+  {
+   "id": "s163",
+   "line": "Поэтому иногда достаточно почувствует запах бабушкиных пирожков, чтобы вдруг оказаться в детстве. Писатель Марсель Пруст так описал этот эффект в своём романе.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "card:void",
+   "params": {
+    "tpl": "card",
+    "str": "МАРСЕЛЬ ПРУСТ",
+    "set": "void",
+    "sub": "ПЕЧЕНЬЕ, РАЗМОЧЕННОЕ В ЧАЕ"
+   },
+   "bars": "scope",
+   "start": 821.37,
+   "end": 832.77
+  },
+  {
+   "id": "s164",
+   "line": "Его герой откусывает печенье, размоченное в чая, и в него обрушивается всё его детство.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "sit",
+      "f": -1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.4,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "me": true,
+       "fly": true
+      },
+      "path": [
+       [
+        0,
+        0.5,
+        -0.1,
+        0
+       ],
+       [
+        1,
+        0.4,
+        0.8,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 832.77,
+   "end": 839.79
+  },
+  {
+   "id": "s165",
+   "line": "Ты срываешься с карниза, летишь вниз к лавке, садишься прямо у ног парня в синий куртке. Он смотрит на тебя и устало говорит.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "face:yard",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "yard",
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ну что, серый, хоть ты Тёму не видел?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 839.79,
+   "end": 848.51
+  },
+  {
+   "id": "s166",
+   "line": "Ну что, серый, хоть ты Тёма не видел? Ты собираешь все остатки себя.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "insert:yard",
+   "params": {
+    "tpl": "insert",
+    "set": "yard",
+    "items": [
+     {
+      "n": "pigeon",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 4,
+      "o": {
+       "me": true
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "fx": [
+     "dust"
+    ]
+   },
+   "start": 848.51,
+   "end": 853.93
+  },
+  {
+   "id": "s167",
+   "line": "Каждое воспоминание, которое ещё осталось, маму, Лёху, дачу, деда с удочкой, и хочешь изо всех сил быть человеком. Лёха кричит, мама кричит, папа просто садится на асфальт.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "stand",
+      "f": 1,
+      "e": "confused"
+     },
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "handsOnHead",
+      "f": -1,
+      "e": "shocked"
+     },
+     {
+      "c": "MOM",
+      "x": 0.68,
+      "p": "handsOnHead",
+      "f": -1,
+      "e": "shocked"
+     },
+     {
+      "c": "DAD",
+      "x": 0.8,
+      "p": "sit",
+      "f": -1,
+      "e": "cry",
+      "chair": false,
+      "dy": 0.06
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.42,
+      "y": 0.6,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 853.93,
+   "end": 869.19
+  },
+  {
+   "id": "s168",
+   "line": "Перед ними посреди двора стоит Артём, худой, растрёпанный, в той самой одежде, в которой исчез неделю назад.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "stand",
+      "f": 1,
+      "e": "confused"
+     },
+     {
+      "c": "L",
+      "x": 0.55,
+      "p": "stand",
+      "f": -1,
+      "e": "shocked"
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "cam": "slow"
+   },
+   "start": 869.19,
+   "end": 876.61
+  },
+  {
+   "id": "s169",
+   "line": "И зачем -то быстро кивает головой вперёд назад, как голубь.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "face:yard",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "yard",
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Лёх… дай откусить",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 320,
+      "h": 100
+     }
+    ]
+   },
+   "start": 876.61,
+   "end": 880.95
+  },
+  {
+   "id": "s170",
+   "line": "Лёх, хрипло говоришь ты, дай откусить. Мама бросается к тебе, обнимает и не отпускает минут десять.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "hug",
+      "f": 1,
+      "e": "cry"
+     },
+     {
+      "c": "MOM",
+      "x": 0.53,
+      "p": "hug",
+      "f": -1,
+      "e": "cry"
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "fx": [
+     "dust",
+     "hearts"
+    ]
+   },
+   "start": 880.95,
+   "end": 889.01
+  },
+  {
+   "id": "s171",
+   "line": "Она плачет и одновременно ругается.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "hug",
+      "f": 1,
+      "e": "cry"
+     },
+     {
+      "c": "MOM",
+      "x": 0.53,
+      "p": "hug",
+      "f": -1,
+      "e": "cry"
+     },
+     {
+      "c": "DAD",
+      "x": 0.62,
+      "p": "hug",
+      "f": -1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 889.01,
+   "end": 891.39
+  },
+  {
+   "id": "s172",
+   "line": "Папа молча стоит рядом и держит во собоих. А Лёха так и сидит на лавке шурмой в руке и не может сказать ни слова.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.3,
+      "p": "sit",
+      "f": 1,
+      "e": "shocked",
+      "hold": {
+       "n": "shawarma",
+       "s": 0.5
+      }
+     },
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "stand",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 891.39,
+   "end": 899.29
+  },
+  {
+   "id": "s173",
+   "line": "Потом молчу протягивает тебе её целиком.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.3,
+      "p": "sit",
+      "f": 1,
+      "e": "cry"
+     },
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "holdFront",
+      "f": -1,
+      "e": "joy",
+      "hold": {
+       "n": "shawarma",
+       "s": 0.5
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "fx": [
+     "dust",
+     "streak"
+    ]
+   },
+   "start": 899.29,
+   "end": 902.21
+  },
+  {
+   "id": "s174",
+   "line": "Это лучшая шурма в твоей жизни.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "face:yard",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "yard",
+    "so": {
+     "mood": "storm",
+     "car": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "СЕМЕЧКИ БЫЛИ НИЧЕГО"
+     }
+    ]
+   },
+   "start": 902.21,
+   "end": 904.61
+  },
+  {
+   "id": "s175",
+   "line": "Хотя, если честно, семечки у метро тоже были ничего.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "card:living",
+   "params": {
+    "tpl": "card",
+    "str": "ПЕРВЫЕ ДНИ ДОМА",
+    "set": "living"
+   },
+   "bars": "scope",
+   "start": 904.61,
+   "end": 908.93
+  },
+  {
+   "id": "s176",
+   "line": "Первые дни дома даются тяжело.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "impact",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "crouch",
+      "f": 1,
+      "e": "scared"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    },
+    "cam": "shake"
+   },
+   "start": 908.93,
+   "end": 910.99
+  },
+  {
+   "id": "s177",
+   "line": "Ты вздрагиваешь от каждого резкого звука.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "scene:ledge",
+   "params": {
+    "tpl": "scene",
+    "set": "ledge",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "crouch",
+      "f": 1,
+      "e": "scared"
+     }
+    ],
+    "so": {
+     "mood": "day"
+    },
+    "items": [
+     {
+      "n": "cat",
+      "x": 0.65,
+      "y": 0.8,
+      "s": 1.5
+     }
+    ]
+   },
+   "start": 910.99,
+   "end": 913.57
+  },
+  {
+   "id": "s178",
+   "line": "Видишь соседскую кошку и непроизвольно пригибаешься.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "bedroom",
+   "scene": "scene:bedroom",
+   "params": {
+    "tpl": "scene",
+    "set": "bedroom",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "thinking"
+     }
+    ],
+    "so": {
+     "night": false
+    },
+    "cam": "slow"
+   },
+   "start": 913.57,
+   "end": 917.33
+  },
+  {
+   "id": "s179",
+   "line": "Утром просыпаешься на рассвете и почему ты идёшь к окну проверить, где солнце.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "neutral"
+     },
+     {
+      "c": "DAD",
+      "x": 0.29,
+      "p": "sit",
+      "f": -1,
+      "e": "confused"
+     },
+     {
+      "c": "MOM",
+      "x": 0.4,
+      "p": "stand",
+      "f": -1,
+      "e": "confused"
+     }
+    ],
+    "cam": {
+     "k": "slow",
+     "x": -350
+    }
+   },
+   "start": 917.33,
+   "end": 922.91
+  },
+  {
+   "id": "s180",
+   "line": "Однажды за ужином ты ловишь себя на том, что клюёшь хлеб прямо с тарелки.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "DAD",
+    "e": "thinking",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Сын, давай ты больше не будешь голубем",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 460,
+      "h": 110
+     }
+    ]
+   },
+   "start": 922.91,
+   "end": 928.07
+  },
+  {
+   "id": "s181",
+   "line": "Папа долго смотрит на тебя и говорит, сын, давай ты больше не будешь голубем.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smile",
+    "set": "kitchen",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Давай, пап",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 240,
+      "h": 100
+     }
+    ]
+   },
+   "start": 928.07,
+   "end": 933.91
+  },
+  {
+   "id": "s182",
+   "line": "Давай,",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "explain",
+      "f": 1,
+      "e": "nervous",
+      "talk": true
+     },
+     {
+      "c": "MOM",
+      "x": 0.5,
+      "p": "stand",
+      "f": -1,
+      "e": "neutral"
+     },
+     {
+      "c": "DAD",
+      "x": 0.6,
+      "p": "stand",
+      "f": -1,
+      "e": "neutral"
+     },
+     {
+      "c": "BABA",
+      "x": 0.7,
+      "p": "stand",
+      "f": -1,
+      "e": "neutral"
+     },
+     {
+      "c": "DED",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "neutral"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    }
+   },
+   "start": 933.91,
+   "end": 935.39
+  },
+  {
+   "id": "s183",
+   "line": "Рассказать правду пришлось всем маме,",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "MOM",
+      "x": 0.5,
+      "p": "handsOnHead",
+      "f": -1,
+      "e": "shocked"
+     },
+     {
+      "c": "DAD",
+      "x": 0.6,
+      "p": "stand",
+      "f": -1,
+      "e": "shocked"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    },
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.3,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.3,
+      "y": 0.7,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 935.39,
+   "end": 937.99
+  },
+  {
+   "id": "s184",
+   "line": "папе, бабушке и с дедушкой.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "hit",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "MOM",
+      "x": 0.45,
+      "p": "lie",
+      "f": -1,
+      "e": "sleepy",
+      "rot": 1.5,
+      "dy": 0.0
+     },
+     {
+      "c": "DAD",
+      "x": 0.6,
+      "p": "handsOnHead",
+      "f": -1,
+      "e": "shocked"
+     },
+     {
+      "c": "A",
+      "x": 0.3,
+      "p": "stand",
+      "f": 1,
+      "e": "nervous"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    }
+   },
+   "start": 937.99,
+   "end": 940.11
+  },
+  {
+   "id": "s185",
+   "line": "Ты превращаешься при них в кота, потом обратно и мама падает в обморок. Но потом, когда приходит в себя, говорит только одно. Тёма, обещай мне. Никогда больше.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "MOM",
+    "e": "determined",
+    "set": "living",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тёма, обещай мне. Никогда больше. Ни на один день",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 940.11,
+   "end": 951.41
+  },
+  {
+   "id": "s186",
+   "line": "Ни на один день. Ты обещаешь.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "determined",
+    "set": "living",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Обещаю",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 240,
+      "h": 100
+     }
+    ]
+   },
+   "start": 951.41,
+   "end": 954.23
+  },
+  {
+   "id": "s187",
+   "line": "И в этот раз по -настоящему. Бабушка, кстати, восприняла новость спокойнее всех.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "BABA",
+      "x": 0.5,
+      "p": "crossArms",
+      "f": -1,
+      "e": "smirk"
+     }
+    ],
+    "so": {
+     "sky": "day"
+    },
+    "items": [
+     {
+      "n": "acat",
+      "x": 0.35,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     }
+    ]
+   },
+   "start": 954.23,
+   "end": 959.87
+  },
+  {
+   "id": "s188",
+   "line": "Посмотрела, как ты превращаешься в кота и обратно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "scene:living",
+   "params": {
+    "tpl": "scene",
+    "set": "living",
+    "actors": [
+     {
+      "c": "BABA",
+      "x": 0.5,
+      "p": "reach",
+      "f": -1,
+      "e": "smile"
+     },
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "sit",
+      "f": 1,
+      "e": "surprised",
+      "chair": false,
+      "dy": 0.06
+     }
+    ],
+    "so": {
+     "sky": "day"
+    }
+   },
+   "start": 959.87,
+   "end": 963.05
+  },
+  {
+   "id": "s189",
+   "line": "Задумчиво погладила тебя по голове и сказала, ну и что? У меня в деревне, в детстве соседка говорила, что умеет скоромер разговаривать.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "smirk",
+    "set": "living",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Соседка в деревне говорила, что с коровами разговаривает",
+      "x": 0.74,
+      "y": 0.2,
+      "w": 520,
+      "h": 120
+     }
+    ]
+   },
+   "start": 963.05,
+   "end": 972.09
+  },
+  {
+   "id": "s190",
+   "line": "Тоже никто не верил. А потом добавил уже строже.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "determined",
+    "set": "living",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Только ты, Тёма, помни, кто ты есть",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 440,
+      "h": 110
+     }
+    ]
+   },
+   "start": 972.09,
+   "end": 975.27
+  },
+  {
+   "id": "s191",
+   "line": "Только ты, Тёма, помни, кто ты есть. Человек должен помнить, чей он.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "face:living",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "smile",
+    "set": "living",
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Человек должен помнить, чей он",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 420,
+      "h": 100
+     }
+    ]
+   },
+   "start": 975.27,
+   "end": 980.41
+  },
+  {
+   "id": "s192",
+   "line": "Тогда никуда не денется. С тех пор у тебя на телефоне стоит будильник.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "⏰ ЧЕРЕЗ 1 ЧАС"
+      }
+     }
+    ]
+   },
+   "start": 980.41,
+   "end": 984.95
+  },
+  {
+   "id": "s193",
+   "line": "Каждый раз, когда ты превращаешься, он звонит через час. Громко. С песней, которую Лёха записал специально для этого. Тёма, ты человек, возвращайся под гитару.",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "sit",
+      "f": 1,
+      "e": "joy",
+      "chair": false,
+      "hold": {
+       "n": "guitar",
+       "s": 0.6
+      },
+      "talk": true
+     }
+    ],
+    "items": [
+     {
+      "n": "stool",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1,
+      "o": {}
+     }
+    ],
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Тёма, ты человек, возвращайся!",
+      "x": 0.5,
+      "y": 0.2,
+      "w": 440,
+      "h": 100
+     }
+    ]
+   },
+   "start": 984.95,
+   "end": 996.71
+  },
+  {
+   "id": "s194",
+   "line": "Звучит ужасно.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "kitchen"
+   },
+   "start": 996.71,
+   "end": 998.07
+  },
+  {
+   "id": "s195",
+   "line": "Но работает безотказно. Однажды он зазвонил в парке.",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "phonering",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [],
+    "so": {
+     "mood": "day",
+     "branch": true
+    },
+    "items": [
+     {
+      "n": "squirrel",
+      "x": 0.5,
+      "y": 0.39,
+      "s": 1.4
+     },
+     {
+      "n": "phone2",
+      "x": 0.66,
+      "y": 0.72,
+      "s": 1.5
+     }
+    ]
+   },
+   "start": 998.07,
+   "end": 1002.01
+  },
+  {
+   "id": "s196",
+   "line": "Телефон лежал на скамике, когда ты был белкой.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "park",
+   "scene": "scene:park",
+   "params": {
+    "tpl": "scene",
+    "set": "park",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.5,
+      "p": "reach",
+      "f": 1,
+      "e": "nervous",
+      "dy": -0.33,
+      "chair": false
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.25,
+      "p": "stand",
+      "f": 1,
+      "e": "shocked"
+     },
+     {
+      "c": "OLD",
+      "x": 0.8,
+      "p": "stand",
+      "f": -1,
+      "e": "shocked"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "branch": true
+    },
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.5,
+      "y": 0.3,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 1002.01,
+   "end": 1004.95
+  },
+  {
+   "id": "s197",
+   "line": "И вся олея потом долго оглядывалась на странную белку, которая вдруг стала человеком на дереве. С Лёхой вымерились долго. Минут пять.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "sad",
+      "f": 1,
+      "e": "nervous",
+      "talk": true
+     },
+     {
+      "c": "L",
+      "x": 0.56,
+      "p": "crossArms",
+      "f": -1,
+      "e": "neutral"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    }
+   },
+   "start": 1004.95,
+   "end": 1013.73
+  },
+  {
+   "id": "s198",
+   "line": "Ты пытаешься извиниться за ту глупую ссору. А Лёха Маша трукой. Тём, я неделю тебя по подвалам искал.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "smirk",
+    "set": "street",
+    "so": {
+     "mood": "day"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Я неделю тебя по подвалам искал. Думаешь, я помню, из-за чего мы поругались?",
+      "x": 0.74,
+      "y": 0.2,
+      "w": 540,
+      "h": 140
+     }
+    ]
+   },
+   "start": 1013.73,
+   "end": 1020.33
+  },
+  {
+   "id": "s199",
+   "line": "Думаешь, я помню из -за чего мы поругались. Потом молчит и добавляет тихо. Ты только больше не улетай.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "street",
+    "so": {
+     "mood": "day"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ты только больше не улетай. Мне без тебя скучно",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 480,
+      "h": 110
+     }
+    ]
+   },
+   "start": 1020.33,
+   "end": 1027.09
+  },
+  {
+   "id": "s200",
+   "line": "Ладно, мне без тебя скучно. И ты понимаешь, что за всю ту неделю на крыше тебе ни разу не было скучно. Тебе было никак.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "ТЕБЕ БЫЛО НЕ СКУЧНО",
+    "set": "ledge",
+    "so": {
+     "mood": "storm"
+    },
+    "sub": "ТЕБЕ БЫЛО НИКАК"
+   },
+   "bars": "scope",
+   "start": 1027.09,
+   "end": 1036.21
+  },
+  {
+   "id": "s201",
+   "line": "А это гораздо хуже.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.56,
+      "p": "explain",
+      "f": -1,
+      "e": "sad",
+      "talk": true
+     },
+     {
+      "c": "A",
+      "x": 0.42,
+      "p": "stand",
+      "f": 1,
+      "e": "sad"
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false
+    }
+   },
+   "start": 1036.21,
+   "end": 1037.59
+  },
+  {
+   "id": "s202",
+   "line": "Потом Лёха рассказывает, как прошла та неделя.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "phone",
+      "f": 1,
+      "e": "worried",
+      "prop": "phone"
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "light": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ДЕНЬ 1"
+     }
+    ]
+   },
+   "start": 1037.59,
+   "end": 1040.45
+  },
+  {
+   "id": "s203",
+   "line": "В первый день он решил, что ты просто обиделся и не берёшь трубку.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "balcony",
+   "scene": "scene:balcony",
+   "params": {
+    "tpl": "scene",
+    "set": "balcony",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.5,
+      "p": "stand",
+      "f": -1,
+      "e": "scared"
+     }
+    ],
+    "so": {
+     "open": 1
+    },
+    "items": [
+     {
+      "n": "phone2",
+      "x": 0.35,
+      "y": 0.62,
+      "s": 1.5
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ДЕНЬ 2"
+     }
+    ]
+   },
+   "start": 1040.45,
+   "end": 1043.85
+  },
+  {
+   "id": "s204",
+   "line": "На второй приехал к тебе домой, нашёл открытый балкон и телефон на подоконнике.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "lab",
+   "scene": "scene:lab",
+   "params": {
+    "tpl": "scene",
+    "set": "lab",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "holdFront",
+      "f": 1,
+      "e": "sad",
+      "hold": {
+       "n": "leaflet",
+       "s": 0.3
+      }
+     },
+     {
+      "c": "MOM",
+      "x": 0.52,
+      "p": "sad",
+      "f": 1,
+      "e": "cry"
+     },
+     {
+      "c": "PLAIN",
+      "x": 0.7,
+      "p": "sit",
+      "f": -1,
+      "e": "neutral"
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ДЕНЬ 3: ПОЛИЦИЯ"
+     }
+    ]
+   },
+   "start": 1043.85,
+   "end": 1048.65
+  },
+  {
+   "id": "s205",
+   "line": "На третей вы с мамой писали заявление в полиции. Остальные дни он почти не спал. Обходил подвалы, больницы, крыши.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "stairs",
+   "scene": "scene:stairs",
+   "params": {
+    "tpl": "scene",
+    "set": "stairs",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.45,
+      "p": "stand",
+      "f": -1,
+      "e": "sad",
+      "walk": [
+       0.3,
+       0.6
+      ]
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ПОДВАЛЫ · БОЛЬНИЦЫ · КРЫШИ"
+     }
+    ]
+   },
+   "start": 1048.65,
+   "end": 1056.47
+  },
+  {
+   "id": "s206",
+   "line": "Расклеивал листовки по всему району. Знаешь, что было самое страшное, говорит он.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "sad",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Последнее, что я тебе сказал: «Ну и сиди тогда один»",
+      "x": 0.74,
+      "y": 0.2,
+      "w": 520,
+      "h": 120
+     }
+    ]
+   },
+   "start": 1056.47,
+   "end": 1062.17
+  },
+  {
+   "id": "s207",
+   "line": "Я всё время думал, что последнее, что я тебе сказал, было ну и сиди тогда один.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "face:street",
+   "params": {
+    "tpl": "face",
+    "c": "L",
+    "e": "cry",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "tears": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Я бы себе этого не простил",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 400,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1062.17,
+   "end": 1067.67
+  },
+  {
+   "id": "s208",
+   "line": "Я бы себе этого не простил.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "card:forest",
+   "params": {
+    "tpl": "card",
+    "str": "ЧЕРЕЗ МЕСЯЦ",
+    "set": "forest",
+    "so": {
+     "mood": "dusk"
+    },
+    "sub": "ПО-НАСТОЯЩЕМУ ВАЖНОЕ"
+   },
+   "bars": "scope",
+   "start": 1067.67,
+   "end": 1070.21
+  },
+  {
+   "id": "s209",
+   "line": "А через месяц твоя сила впервые делает что -то по -настоящему важное.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.5,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.3,
+       0.7
+      ],
+      "hold": {
+       "n": "basket2",
+       "s": 0.6
+      }
+     }
+    ],
+    "so": {
+     "mood": "golden"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ДЕД УШЁЛ ЗА ГРИБАМИ"
+     }
+    ]
+   },
+   "start": 1070.21,
+   "end": 1075.17
+  },
+  {
+   "id": "s210",
+   "line": "Дед уходит утром в лес за грибами и к вечеру не возвращается.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [],
+    "so": {
+     "mood": "night"
+    },
+    "cam": "slow",
+    "fx": [
+     "dust"
+    ]
+   },
+   "start": 1075.17,
+   "end": 1079.49
+  },
+  {
+   "id": "s211",
+   "line": "Темнеет, холодает.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "face:dacha",
+   "params": {
+    "tpl": "face",
+    "c": "BABA",
+    "e": "cry",
+    "set": "dacha",
+    "so": {
+     "mood": "dusk",
+     "newRoof": true
+    },
+    "tears": true,
+    "talk": true
+   },
+   "start": 1079.49,
+   "end": 1082.15
+  },
+  {
+   "id": "s212",
+   "line": "Бабушка звонит тебе в слезах. Телефон у деда выключен.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "insert:dacha",
+   "params": {
+    "tpl": "insert",
+    "set": "dacha",
+    "items": [
+     {
+      "n": "bigphone",
+      "x": 0.5,
+      "y": 0.95,
+      "s": 1.9,
+      "o": {
+       "cat": false,
+       "clock": "ДЕД: НЕ В СЕТИ"
+      }
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "newRoof": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "СПАСАТЕЛИ — К НОЧИ"
+     }
+    ]
+   },
+   "start": 1082.15,
+   "end": 1085.53
+  },
+  {
+   "id": "s213",
+   "line": "Спасатель обещает приехать только к ночи.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "holdFront",
+      "f": 1,
+      "e": "determined",
+      "hold": {
+       "n": "cap",
+       "s": 0.5
+      }
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "newRoof": true
+    }
+   },
+   "start": 1085.53,
+   "end": 1088.53
+  },
+  {
+   "id": "s214",
+   "line": "Ты стоишь у калитки, держишь в руках дедушкину старую кепку и вдыхаешь её запах.",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.02,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [],
+    "so": {
+     "mood": "dusk",
+     "newRoof": true
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.45,
+      "y": 0.8,
+      "s": 1.3,
+      "o": {
+       "tongue": true
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "poof",
+      "x": 0.5,
+      "y": 0.65,
+      "at": 0.0
+     }
+    ]
+   },
+   "start": 1088.53,
+   "end": 1094.25
+  },
+  {
+   "id": "s215",
+   "line": "А потом превращаешься в собаку. Кстати, поисковые собаки действительно спасают людей именно так. Каждый человек постоянно теряет крошечные частички кожи, тысячу в минуту. Они падают на траву, на землю, на ветки и оставляют невидимый запаховый след.",
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "bp:void",
+   "params": {
+    "tpl": "bp",
+    "id": "skinTrail"
+   },
+   "start": 1094.25,
+   "end": 1111.75
+  },
+  {
+   "id": "s216",
+   "line": "Обученная собака может пройти по нему через лес, даже если человек шёл там много часов назад. Поэтому спасатели всегда просят родственников дать им вещь пропавшего. Шапку, шарф, свитер.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "insert:dacha",
+   "params": {
+    "tpl": "insert",
+    "set": "dacha",
+    "items": [
+     {
+      "n": "cap",
+      "x": 0.5,
+      "y": 0.75,
+      "s": 3
+     }
+    ],
+    "so": {
+     "mood": "dusk",
+     "newRoof": true
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ВЕЩЬ ПРОПАВШЕГО"
+     }
+    ]
+   },
+   "start": 1111.75,
+   "end": 1123.53
+  },
+  {
+   "id": "s217",
+   "line": "Чтобы собака поняла, кого именно искать.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [],
+    "so": {
+     "mood": "night",
+     "trail": true
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.3,
+      "y": 0.8,
+      "s": 1.3,
+      "path": [
+       [
+        0,
+        0.1,
+        0.8,
+        0
+       ],
+       [
+        1,
+        0.6,
+        0.8,
+        0
+       ]
+      ],
+      "o": {
+       "run": true
+      }
+     }
+    ],
+    "cam": "left"
+   },
+   "start": 1123.53,
+   "end": 1126.59
+  },
+  {
+   "id": "s218",
+   "line": "След деда горит в воздухе, как дорожка из огоньков. Табак, которого дед не курит уже много лет, но который навсегда въелся в его куртку.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "insert:forest",
+   "params": {
+    "tpl": "insert",
+    "set": "forest",
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.4,
+      "y": 0.92,
+      "s": 2.4
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "trail": true
+    },
+    "ui": [
+     {
+      "k": "callout",
+      "at2": [
+       0.55,
+       0.45
+      ],
+      "to": [
+       0.72,
+       0.22
+      ],
+      "str": "ТАБАК · ДЁГОТЬ · ЯБЛОКИ",
+      "at": 0.1
+     }
+    ]
+   },
+   "start": 1126.59,
+   "end": 1135.09
+  },
+  {
+   "id": "s219",
+   "line": "Дёгать отцапок, яблоки из сада.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [],
+    "so": {
+     "mood": "night",
+     "trail": true
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.5,
+      "y": 0.8,
+      "s": 1.3,
+      "path": [
+       [
+        0,
+        0.0,
+        0.8,
+        0
+       ],
+       [
+        1,
+        1.0,
+        0.8,
+        0
+       ]
+      ],
+      "o": {
+       "run": true
+      }
+     }
+    ],
+    "fx": [
+     "speed"
+    ],
+    "cam": "right"
+   },
+   "start": 1135.09,
+   "end": 1137.83
+  },
+  {
+   "id": "s220",
+   "line": "Ты бежишь через лес, перепрыгиваешь через корни, ныряешь под ветки. Ты потеряешь человека в себе, если пробудишь собакой долго.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "card:forest",
+   "params": {
+    "tpl": "card",
+    "str": "НЕЛЬЗЯ БЫТЬ СОБАКОЙ ДОЛГО",
+    "set": "forest",
+    "so": {
+     "mood": "night"
+    },
+    "sub": "БЕГИ БЫСТРЕЕ"
+   },
+   "bars": "scope",
+   "start": 1137.83,
+   "end": 1145.39
+  },
+  {
+   "id": "s221",
+   "line": "Поэтому ты бежишь так быстро, как только можешь. Через 40 минут ты находишь деда.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.62,
+      "p": "sit",
+      "f": -1,
+      "e": "sad",
+      "chair": false,
+      "dy": -0.03,
+      "hold": {
+       "n": "basket2",
+       "s": 0.5
+      }
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "log": true
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.3,
+      "y": 0.8,
+      "s": 1.3,
+      "path": [
+       [
+        0,
+        0.0,
+        0.8,
+        0
+       ],
+       [
+        0.7,
+        0.35,
+        0.8,
+        0
+       ],
+       [
+        1,
+        0.35,
+        0.8,
+        0
+       ]
+      ],
+      "o": {
+       "run": true
+      }
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЧЕРЕЗ 40 МИНУТ"
+     }
+    ]
+   },
+   "start": 1145.39,
+   "end": 1150.89
+  },
+  {
+   "id": "s222",
+   "line": "Он сидит на поваленном дереве во враге, с подвернутой ногой и полной корзиной грибов.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.62,
+      "p": "sit",
+      "f": -1,
+      "e": "awe",
+      "chair": false,
+      "dy": -0.03
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "log": true
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.38,
+      "y": 0.8,
+      "s": 1.3,
+      "o": {
+       "wag": true
+      }
+     }
+    ]
+   },
+   "start": 1150.89,
+   "end": 1156.23
+  },
+  {
+   "id": "s223",
+   "line": "И смотрит на тебя с изумлением.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "face:forest",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "awe",
+    "set": "forest",
+    "so": {
+     "mood": "night"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Ты чей такой рыжий?",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 340,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1156.23,
+   "end": 1158.03
+  },
+  {
+   "id": "s224",
+   "line": "Ты чей такой рыжий? Ты не можешь ему ответить, ты просто лаешь.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.62,
+      "p": "sit",
+      "f": -1,
+      "e": "surprised",
+      "chair": false,
+      "dy": -0.03
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "log": true
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.38,
+      "y": 0.8,
+      "s": 1.3,
+      "o": {
+       "jump": true
+      }
+     }
+    ]
+   },
+   "start": 1158.03,
+   "end": 1162.13
+  },
+  {
+   "id": "s225",
+   "line": "Громко на весь лес и бежишь назад к дому и снова в лес, показывая дорогу папе и спасателем, которые как раз приехали.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [
+     {
+      "c": "DAD",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.1,
+       0.5
+      ],
+      "run": true
+     },
+     {
+      "c": "RESCUER",
+      "x": 0.25,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       -0.05,
+       0.35
+      ],
+      "run": true
+     }
+    ],
+    "so": {
+     "mood": "night",
+     "trail": true
+    },
+    "items": [
+     {
+      "n": "adog",
+      "x": 0.6,
+      "y": 0.8,
+      "s": 1.3,
+      "path": [
+       [
+        0,
+        0.3,
+        0.8,
+        0
+       ],
+       [
+        1,
+        0.75,
+        0.8,
+        0
+       ]
+      ],
+      "o": {
+       "run": true
+      }
+     }
+    ],
+    "cam": "left"
+   },
+   "start": 1162.13,
+   "end": 1170.33
+  },
+  {
+   "id": "s226",
+   "line": "Через час деда выносит из -за врага на носилках. Нога у него просто растянута, а корзина с грибами целая. Дед отказался её бросать.",
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   },
+   "set": "forest",
+   "scene": "scene:forest",
+   "params": {
+    "tpl": "scene",
+    "set": "forest",
+    "actors": [
+     {
+      "c": "RESCUER",
+      "x": 0.4,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.2,
+       0.6
+      ]
+     },
+     {
+      "c": "RESCUER",
+      "x": 0.58,
+      "p": "stand",
+      "f": 1,
+      "walk": [
+       0.38,
+       0.78
+      ],
+      "seed": 3
+     },
+     {
+      "c": "DED",
+      "x": 0.5,
+      "p": "lie",
+      "f": 1,
+      "e": "smile",
+      "rot": -1.5,
+      "dy": -0.12,
+      "dxTo": 0.7,
+      "dyTo": -0.12,
+      "dk": [
+       0,
+       1
+      ]
+     }
+    ],
+    "so": {
+     "mood": "night"
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЧЕРЕЗ ЧАС"
+     }
+    ]
+   },
+   "start": 1170.33,
+   "end": 1179.61
+  },
+  {
+   "id": "s227",
+   "line": "Потом, у печки, дед долго молчит. А потом говорит бабушке.",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "scene:kitchen",
+   "params": {
+    "tpl": "scene",
+    "set": "kitchen",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.29,
+      "p": "sit",
+      "f": -1,
+      "e": "thinking"
+     },
+     {
+      "c": "BABA",
+      "x": 0.14,
+      "p": "sit",
+      "f": 1,
+      "e": "smile"
+     }
+    ],
+    "so": {
+     "sky": "night"
+    },
+    "cam": {
+     "k": "slow",
+     "x": -350
+    }
+   },
+   "start": 1179.61,
+   "end": 1184.71
+  },
+  {
+   "id": "s228",
+   "line": "Слышь, мать, помнишь того орла над дочей? Мне всё кажется, что это был тёмка.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "kitchen",
+   "scene": "face:kitchen",
+   "params": {
+    "tpl": "face",
+    "c": "DED",
+    "e": "smile",
+    "set": "kitchen",
+    "so": {
+     "sky": "night"
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Помнишь того орла над дачей? Мне кажется, это был Тёмка",
+      "x": 0.74,
+      "y": 0.2,
+      "w": 520,
+      "h": 120
+     }
+    ]
+   },
+   "start": 1184.71,
+   "end": 1190.43
+  },
+  {
+   "id": "s229",
+   "line": "Знаешь, что ты понял за ту неделю на крыше?",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "face:ledge",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "thinking",
+    "set": "ledge",
+    "so": {
+     "mood": "golden"
+    }
+   },
+   "start": 1190.43,
+   "end": 1192.93
+  },
+  {
+   "id": "s230",
+   "line": "Ты думал, что быть человеком — это просто иметь человеческое тело. А оказалось, что человек — это гораздо больше.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "БЫТЬ ЧЕЛОВЕКОМ",
+    "set": "ledge",
+    "so": {
+     "mood": "golden"
+    },
+    "sub": "ЭТО НЕ ПРОСТО ТЕЛО"
+   },
+   "bars": "scope",
+   "start": 1192.93,
+   "end": 1199.73
+  },
+  {
+   "id": "s231",
+   "line": "Это память. Это люди, которые тебя помнят и ищут.",
+   "amb": {
+    "name": "wind",
+    "gain": -22
+   },
+   "set": "ledge",
+   "scene": "card:ledge",
+   "params": {
+    "tpl": "card",
+    "str": "ЭТО ПАМЯТЬ",
+    "set": "ledge",
+    "so": {
+     "mood": "golden"
+    },
+    "sub": "И ЛЮДИ, КОТОРЫЕ ТЕБЯ ПОМНЯТ И ИЩУТ"
+   },
+   "bars": "scope",
+   "start": 1199.73,
+   "end": 1203.37
+  },
+  {
+   "id": "s232",
+   "line": "Это Лёха, который неделю раздаёт листовки.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "L",
+      "x": 0.4,
+      "p": "holdFront",
+      "f": 1,
+      "e": "sad",
+      "hold": {
+       "n": "leaflet",
+       "s": 0.35
+      }
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 1203.37,
+   "end": 1206.07
+  },
+  {
+   "id": "s233",
+   "line": "Мама, которая стоит у подъезда в слишком лёгком пальто.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "MOM",
+      "x": 0.5,
+      "p": "sad",
+      "f": -1,
+      "e": "cry"
+     }
+    ],
+    "so": {
+     "mood": "storm",
+     "car": false
+    }
+   },
+   "start": 1206.07,
+   "end": 1209.91
+  },
+  {
+   "id": "s234",
+   "line": "Запах шурмы, который возвращает тебе твое имя.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "insert:yard",
+   "params": {
+    "tpl": "insert",
+    "set": "yard",
+    "items": [
+     {
+      "n": "shawarma",
+      "x": 0.5,
+      "y": 0.82,
+      "s": 3
+     }
+    ],
+    "so": {
+     "mood": "golden",
+     "car": false
+    }
+   },
+   "start": 1209.91,
+   "end": 1213.47
+  },
+  {
+   "id": "s235",
+   "line": "Иногда нам всем хочется сбежать от себя. Стать кем -то другим хоть на недельку. Без забот, без ссор, без зимних курток.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ИНОГДА ХОЧЕТСЯ",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "sub": "СТАТЬ КЕМ-ТО ДРУГИМ ХОТЬ НА НЕДЕЛЬКУ"
+   },
+   "bars": "scope",
+   "start": 1213.47,
+   "end": 1221.67
+  },
+  {
+   "id": "s236",
+   "line": "Но может быть всё, что делает нас нами, как раз и живёт в этих заботах. В людях, которые звонят и спрашивают, купил ли ты наконец нормальную куртку?",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "card:street",
+   "params": {
+    "tpl": "card",
+    "str": "ВСЁ, ЧТО ДЕЛАЕТ НАС НАМИ",
+    "set": "street",
+    "so": {
+     "mood": "dusk"
+    },
+    "sub": "ЖИВЁТ В ЭТИХ ЗАБОТАХ"
+   },
+   "bars": "scope",
+   "start": 1221.67,
+   "end": 1230.89
+  },
+  {
+   "id": "s237",
+   "line": "Ты, кстати, и купил. Мама выбирала. Тёплую. Ужасного зелёного цвета.",
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "living",
+   "scene": "insert:living",
+   "params": {
+    "tpl": "insert",
+    "set": "living",
+    "items": [
+     {
+      "n": "jacket",
+      "x": 0.5,
+      "y": 0.86,
+      "s": 2.4
+     }
+    ],
+    "ui": [
+     {
+      "k": "badge",
+      "str": "МАМА ВЫБИРАЛА"
+     }
+    ]
+   },
+   "start": 1230.89,
+   "end": 1236.01
+  },
+  {
+   "id": "s238",
+   "line": "Ты носишь её с гордостью.",
+   "amb": {
+    "name": "city",
+    "gain": -24
+   },
+   "set": "street",
+   "scene": "scene:street",
+   "params": {
+    "tpl": "scene",
+    "set": "street",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.45,
+      "p": "stand",
+      "f": 1,
+      "e": "happy",
+      "walk": [
+       0.3,
+       0.6
+      ]
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "light": false
+    },
+    "ui": [
+     {
+      "k": "badge",
+      "str": "ЗЕЛЁНАЯ КУРТКА — С ГОРДОСТЬЮ"
+     }
+    ]
+   },
+   "start": 1236.01,
+   "end": 1238.55
+  },
+  {
+   "id": "s239",
+   "line": "Превращаешься ты теперь очень редко и всегда ненадолго.",
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "card:sky",
+   "params": {
+    "tpl": "card",
+    "str": "РЕДКО",
+    "set": "sky",
+    "sub": "И ВСЕГДА НЕНАДОЛГО"
+   },
+   "bars": "scope",
+   "start": 1238.55,
+   "end": 1242.31
+  },
+  {
+   "id": "s240",
+   "line": "Иногда по выходным ты становишься орлом и летишь к бабушке с дедушкой.",
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "scene:sky",
+   "params": {
+    "tpl": "scene",
+    "set": "sky",
+    "actors": [],
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.5,
+      "y": 0.42,
+      "s": 1.3
+     }
+    ],
+    "cam": "right"
+   },
+   "start": 1242.31,
+   "end": 1246.59
+  },
+  {
+   "id": "s241",
+   "line": "Кружишь над дачей, а дед, завидев тебя, машет кепкой.",
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   },
+   "set": "dacha",
+   "scene": "scene:dacha",
+   "params": {
+    "tpl": "scene",
+    "set": "dacha",
+    "actors": [
+     {
+      "c": "DED",
+      "x": 0.5,
+      "p": "wave",
+      "f": 1,
+      "e": "joy",
+      "hold": {
+       "n": "cap",
+       "s": 0.4
+      }
+     },
+     {
+      "c": "BABA",
+      "x": 0.62,
+      "p": "wave",
+      "f": -1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "newRoof": true
+    },
+    "items": [
+     {
+      "n": "eagle",
+      "x": 0.6,
+      "y": 0.16,
+      "s": 0.5,
+      "path": [
+       [
+        0,
+        0.3,
+        0.18,
+        0
+       ],
+       [
+        1,
+        0.8,
+        0.15,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "start": 1246.59,
+   "end": 1250.67
+  },
+  {
+   "id": "s242",
+   "line": "А голубей ты с тех пор кормишь каждый день.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "scene:yard",
+   "params": {
+    "tpl": "scene",
+    "set": "yard",
+    "actors": [
+     {
+      "c": "A",
+      "x": 0.4,
+      "p": "reach",
+      "f": 1,
+      "e": "happy"
+     }
+    ],
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "items": [
+     {
+      "n": "seedsSpill",
+      "x": 0.55,
+      "y": 0.82,
+      "s": 1
+     },
+     {
+      "n": "pigeon",
+      "x": 0.55,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "walk": true
+      }
+     },
+     {
+      "n": "pigeon",
+      "x": 0.62,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {}
+     },
+     {
+      "n": "pigeon",
+      "x": 0.68,
+      "y": 0.8,
+      "s": 1.5,
+      "o": {
+       "walk": true
+      }
+     }
+    ]
+   },
+   "start": 1250.67,
+   "end": 1253.23
+  },
+  {
+   "id": "s243",
+   "line": "Говоришь, это благодарность бывшим коллегам.",
+   "amb": {
+    "name": "city",
+    "gain": -28
+   },
+   "set": "yard",
+   "scene": "face:yard",
+   "params": {
+    "tpl": "face",
+    "c": "A",
+    "e": "smirk",
+    "set": "yard",
+    "so": {
+     "mood": "day",
+     "car": false
+    },
+    "talk": true,
+    "ui": [
+     {
+      "k": "quote",
+      "str": "Благодарность бывшим коллегам",
+      "x": 0.76,
+      "y": 0.2,
+      "w": 420,
+      "h": 100
+     }
+    ]
+   },
+   "start": 1253.23,
+   "end": 1256.31
+  },
+  {
+   "id": "s244",
+   "line": "А что бы сделал ты?",
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "card:sky",
+   "params": {
+    "tpl": "card",
+    "str": "А ЧТО БЫ СДЕЛАЛ ТЫ?",
+    "set": "sky",
+    "size": 100
+   },
+   "bars": "scope",
+   "start": 1256.31,
+   "end": 1258.25
+  },
+  {
+   "id": "s245",
+   "line": "В кого бы превратился первым делом?",
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "card:sky",
+   "params": {
+    "tpl": "card",
+    "str": "В КОГО БЫ ПРЕВРАТИЛСЯ",
+    "set": "sky",
+    "sub": "ПЕРВЫМ ДЕЛОМ?"
+   },
+   "bars": "scope",
+   "start": 1258.25,
+   "end": 1260.51
+  },
+  {
+   "id": "s246",
+   "line": "И смог бы удержаться, чтобы не остаться в чужом облике подольше, когда жизнь станет совсем тяжёлой?",
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   },
+   "set": "sky",
+   "scene": "card:sky",
+   "params": {
+    "tpl": "card",
+    "str": "СМОГ БЫ ВЕРНУТЬСЯ",
+    "set": "sky",
+    "sub": "КОГДА ЖИЗНЬ СТАНЕТ СОВСЕМ ТЯЖЁЛОЙ?"
+   },
+   "bars": "scope",
+   "start": 1260.51,
+   "end": 1266.85
+  },
+  {
+   "id": "s247",
+   "line": "Напиши в комментариях. А если досмотрел до конца, поставь лайк, подпишись на канал и нажми на колокочек, чтобы не пропустить новые выпуски. Лайк очень помогает каналу расти. Это можно сделать даже лапой, мы проверяли. А мы скоро встретимся в новом выпуске, что если.",
+   "in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -32
+   },
+   "set": "void",
+   "scene": "end:void",
+   "params": {
+    "tpl": "end",
+    "q": "В кого бы ты превратился?"
+   },
+   "bars": "none",
+   "start": 1266.85,
+   "end": 1287.72
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 26.39,
+   "mood": "mystery",
+   "intensity": 0.45
+  },
+  {
+   "start": 26.39,
+   "end": 41.37,
+   "mood": "wonder",
+   "intensity": 0.35
+  },
+  {
+   "start": 41.37,
+   "end": 113.27,
+   "mood": "playful",
+   "intensity": 0.35
+  },
+  {
+   "start": 113.27,
+   "end": 137.27,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 137.27,
+   "end": 159.53,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 159.53,
+   "end": 244.81,
+   "mood": "playful",
+   "intensity": 0.4
+  },
+  {
+   "start": 244.81,
+   "end": 268.83,
+   "mood": "playful",
+   "intensity": 0.45
+  },
+  {
+   "start": 268.83,
+   "end": 289.35,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 289.35,
+   "end": 306.97,
+   "mood": "playful",
+   "intensity": 0.45
+  },
+  {
+   "start": 306.97,
+   "end": 342.77,
+   "mood": "triumph",
+   "intensity": 0.45
+  },
+  {
+   "start": 342.77,
+   "end": 375.45,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 375.45,
+   "end": 418.23,
+   "mood": "tension",
+   "intensity": 0.55
+  },
+  {
+   "start": 418.23,
+   "end": 435.75,
+   "mood": "mystery",
+   "intensity": 0.35
+  },
+  {
+   "start": 435.75,
+   "end": 500.79,
+   "mood": "playful",
+   "intensity": 0.35
+  },
+  {
+   "start": 500.79,
+   "end": 549.99,
+   "mood": "mystery",
+   "intensity": 0.3
+  },
+  {
+   "start": 549.99,
+   "end": 572.85,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 572.85,
+   "end": 618.13,
+   "mood": "sad",
+   "intensity": 0.3
+  },
+  {
+   "start": 618.13,
+   "end": 650.89,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 650.89,
+   "end": 673.61,
+   "mood": "mystery",
+   "intensity": 0.35
+  },
+  {
+   "start": 673.61,
+   "end": 699.63,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 699.63,
+   "end": 775.35,
+   "mood": "sad",
+   "intensity": 0.35
+  },
+  {
+   "start": 775.35,
+   "end": 799.63,
+   "mood": "mystery",
+   "intensity": 0.4
+  },
+  {
+   "start": 799.63,
+   "end": 832.77,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 832.77,
+   "end": 853.93,
+   "mood": "tension",
+   "intensity": 0.4
+  },
+  {
+   "start": 853.93,
+   "end": 904.61,
+   "mood": "triumph",
+   "intensity": 0.45
+  },
+  {
+   "start": 904.61,
+   "end": 933.91,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 933.91,
+   "end": 980.41,
+   "mood": "playful",
+   "intensity": 0.35
+  },
+  {
+   "start": 980.41,
+   "end": 1004.95,
+   "mood": "playful",
+   "intensity": 0.35
+  },
+  {
+   "start": 1004.95,
+   "end": 1067.67,
+   "mood": "sad",
+   "intensity": 0.3
+  },
+  {
+   "start": 1067.67,
+   "end": 1094.25,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 1094.25,
+   "end": 1123.53,
+   "mood": "wonder",
+   "intensity": 0.25
+  },
+  {
+   "start": 1123.53,
+   "end": 1170.33,
+   "mood": "action",
+   "intensity": 0.55
+  },
+  {
+   "start": 1170.33,
+   "end": 1179.61,
+   "mood": "hopeful",
+   "intensity": 0.4
+  },
+  {
+   "start": 1179.61,
+   "end": 1190.43,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 1190.43,
+   "end": 1238.55,
+   "mood": "hopeful",
+   "intensity": 0.35
+  },
+  {
+   "start": 1238.55,
+   "end": 1256.31,
+   "mood": "triumph",
+   "intensity": 0.4
+  },
+  {
+   "start": 1256.31,
+   "end": 1266.85,
+   "mood": "hopeful",
+   "intensity": 0.35
+  },
+  {
+   "start": 1266.85,
+   "end": 1287.72,
+   "mood": "triumph",
+   "intensity": 0.4
+  }
+ ],
+ "sfx": []
+}

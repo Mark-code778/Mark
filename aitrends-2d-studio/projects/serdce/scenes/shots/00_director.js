@@ -12,6 +12,8 @@ import { NY, headExtras } from '../lib/ny.js';
 import { blizzard } from '../sets/ny_sets.js';
 import '../lib/imm.js';
 import '../sets/imm_sets.js';
+import '../lib/heart.js';
+import '../sets/heart_sets.js';
 Object.assign(OBJ, NY);
 
 export const FIG_S = 1.2;   // единый масштаб всех фигур во всём ролике
@@ -101,7 +103,7 @@ function drawObj(g, ob, t, info, figs) {
   const pwA = ob.pw ? (ob.pw === true ? 1 : clamp(prog(t, ob.pw[0], ob.pw[0] + 0.3) * (ob.pw[1] != null ? 1 - prog(t, ob.pw[1], ob.pw[1] + 0.3) : 1))) : 0;
   if (pwA > 0.01) power(g, X, Y - (ob.ph || 40) * s, (ob.pr || 60) * s, t, pwA, 7);
   const fn = OBJ[ob.o]; if (!fn) { g.restore(); return; }
-  const extra = {}; for (const k2 of ['open', 'level', 'k', 'a', 'mv', 'bend', 'fist', 'circle', 'drip', 'h', 'tilt']) if (Array.isArray(ob[k2]) && Array.isArray(ob[k2][0])) extra[k2] = key(t, ob[k2]);
+  const extra = {}; for (const k2 of ['open', 'level', 'k', 'a', 'mv', 'bend', 'fist', 'circle', 'drip', 'h', 'tilt', 'empty', 'n']) if (Array.isArray(ob[k2]) && Array.isArray(ob[k2][0])) extra[k2] = key(t, ob[k2]);
   if (Array.isArray(ob.label) && Array.isArray(ob.label[0])) { let L = ob.label[0][1]; for (const [tk, v] of ob.label) if (t >= tk) L = v; extra.label = L; }
   fn(g, X, Y, s, { ...ob, ...extra, rot, t });
   g.restore();

@@ -1,4 +1,4 @@
-// cast.js — «Что если ты бессмертный». Все взрослые одного роста (общий масштаб), ребёнок — kid: true (ниже).
+// cast.js — «Что если сердце бьётся в 10 раз быстрее». Все взрослые одного роста (общий масштаб), ребёнок — kid: true (ниже).
 export const ARTEM = { top: 'hoodie', color: '#ee7a2b', head: 'none', legs: '#2e3448' };                 // Тёма — оранжевое худи
 export const LEHA = { top: 'hoodie', color: '#2f6fe0', head: 'none', legs: '#2b2b33' };                  // Лёха — синее худи
 export const MAMA = { top: 'dress', color: '#c24f7c', head: 'bun' };

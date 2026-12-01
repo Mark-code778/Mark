@@ -1,0 +1,16 @@
+{
+  "voice_id": "AcvYIdxAokX5Ipfbi2t0",
+  "_voice": "Алексей (Alexei - Gravelly, Measured) из библиотеки голосов ElevenLabs. Сначала добавь его в My Voices.",
+  "model_id": "eleven_v4",
+  "seed": 11,
+  "output_format": "mp3_44100_128",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "key_index": 1,
+  "gap": 0.6
+}

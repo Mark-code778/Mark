@@ -6,7 +6,7 @@
 Потом выбранные фото скачиваются командой tools/get_photo.py <title> <name>.
 Запросы пиши по-английски и ещё на языке места событий (японский, немецкий, русский...): так архивы называют файлы.
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 UA = {"User-Agent": "khronika-documentary/1.0 (archive photo search)"}
 FREE = re.compile(r"public domain|^pd|cc0|no restrictions|no known copyright", re.I)
@@ -14,7 +14,14 @@ FREE = re.compile(r"public domain|^pd|cc0|no restrictions|no known copyright", r
 
 def get(params):
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
-    return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))
+    import time
+    for k in range(6):
+        try:
+            time.sleep(1.5)
+            return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == 5: raise
+            time.sleep(10 * (k + 1))
 
 
 out_path = sys.argv[1]

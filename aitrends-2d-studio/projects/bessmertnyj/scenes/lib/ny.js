@@ -36,6 +36,23 @@ export function headExtras(g, of, hx, hy, r, f = 1, big = false, o = {}) {
   if (of.chef) { g.fillStyle = '#f4f1ea'; rr(g, hx - r * 0.75, hy - r * 1.35, r * 1.5, r * 0.8, r * 0.1); g.fill(); for (const dx of [-0.5, 0, 0.5]) circle(g, hx + dx * r, hy - r * 1.4, r * 0.45, '#f4f1ea'); }
   if (of.kokoshnik) { g.fillStyle = '#5fb0ff'; g.beginPath(); g.moveTo(hx - r * 1.0, hy - r * 0.4); g.quadraticCurveTo(hx, hy - r * 2.0, hx + r * 1.0, hy - r * 0.4); g.closePath(); g.fill(); for (let i = 0; i < 5; i++) circle(g, hx - r * 0.6 + i * r * 0.3, hy - r * 0.75 - Math.sin((i / 4) * Math.PI) * r * 0.5, r * 0.08, '#ffffff'); }
   if (of.snowflake) { g.strokeStyle = '#ffffff'; g.lineWidth = Math.max(1.5, r * 0.08); for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; g.beginPath(); g.moveTo(hx + Math.cos(a) * r * 0.35, hy - r * 1.25 + Math.sin(a) * r * 0.35); g.lineTo(hx - Math.cos(a) * r * 0.35, hy - r * 1.25 - Math.sin(a) * r * 0.35); g.stroke(); } }
+  // ---- возраст: седина, лысина, морщины, уши (аккуратно, тонкими штрихами) ----
+  if (of.ears) for (const sx of (big ? [-1, 1] : [-f])) { g.fillStyle = S().ink; g.beginPath(); g.ellipse(hx + sx * r * 0.97, hy + r * 0.02, r * 0.13, r * 0.2, sx * 0.25, 0, 7); g.fill(); }
+  if (of.gray) {
+    const c = of.gray, lw = Math.max(1.2, r * (big ? 0.035 : 0.07));
+    g.save(); g.lineCap = 'round'; g.strokeStyle = alpha(c, 0.9); g.lineWidth = lw;
+    if (of.head === 'bun') {   // пучок: седые пряди поверх тёмного пучка
+      const bx = hx - r * 0.55, by = hy - r * 0.95, br = r * 0.45;
+      for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(bx, by, br * (0.35 + i * 0.17), Math.PI * (1.1 + i * 0.05), Math.PI * (1.85 - i * 0.04)); g.stroke(); }
+    }
+    // пряди у висков: короткие штрихи вдоль контура головы
+    const sides = big ? [-1, 1] : [-f];
+    for (const sx of sides) for (let i = 0; i < 4; i++) { const a0 = sx < 0 ? Math.PI * (1.02 + i * 0.05) : Math.PI * (1.98 - i * 0.05); const x0 = hx + Math.cos(a0) * r * 0.97, y0 = hy + Math.sin(a0) * r * 0.97; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 - sx * r * 0.05, y0 + r * 0.14); g.stroke(); }
+    if (!of.bald && of.head !== 'bun') { for (let i = 0; i < 6; i++) { const a0 = Math.PI * (1.25 + i * 0.1); const x0 = hx + Math.cos(a0) * r * 0.96, y0 = hy + Math.sin(a0) * r * 0.96; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + Math.cos(a0 + 1.9) * r * 0.12, y0 + Math.sin(a0 + 1.9) * r * 0.12); g.stroke(); } }
+    if (of.bald && big) { g.strokeStyle = alpha('#ffffff', 0.12); g.lineWidth = r * 0.05; g.beginPath(); g.arc(hx, hy, r * 0.88, Math.PI * 1.35, Math.PI * 1.65); g.stroke(); }
+    g.restore();
+  } else if (of.temples) { g.save(); g.lineCap = 'round'; g.strokeStyle = alpha(of.temples, 0.9); g.lineWidth = Math.max(1.2, r * (big ? 0.035 : 0.07)); for (const sx of (big ? [-1, 1] : [-f])) for (let i = 0; i < 3; i++) { const a0 = sx < 0 ? Math.PI * (1.02 + i * 0.05) : Math.PI * (1.98 - i * 0.05); const x0 = hx + Math.cos(a0) * r * 0.97, y0 = hy + Math.sin(a0) * r * 0.97; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 - sx * r * 0.05, y0 + r * 0.12); g.stroke(); } g.restore(); }
+  if (of.wrinkles && big) { g.save(); g.strokeStyle = alpha('#ffffff', 0.22); g.lineWidth = Math.max(1, r * 0.022); g.lineCap = 'round'; for (let i = 0; i < 2; i++) { const yy = hy - r * (0.5 + i * 0.1); g.beginPath(); g.moveTo(hx - r * 0.26, yy); g.quadraticCurveTo(hx, yy - r * 0.04, hx + r * 0.26, yy); g.stroke(); } for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(hx + sx * r * 0.6, hy - r * 0.04); g.lineTo(hx + sx * r * 0.7, hy + r * 0.02); g.stroke(); } g.restore(); }
   if (of.beard) { g.fillStyle = of.beard; g.beginPath(); g.ellipse(hx + fx * 0.6, hy + r * 0.62, r * 0.55, r * 0.45, 0, 0, Math.PI); g.fill(); }
 }
 

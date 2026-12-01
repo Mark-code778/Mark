@@ -10,6 +10,8 @@ import { OBJ, power, powerWave, fitText } from '../lib/objs.js';
 import { BP } from '../lib/bp.js';
 import { NY, headExtras } from '../lib/ny.js';
 import { blizzard } from '../sets/ny_sets.js';
+import '../lib/imm.js';
+import '../sets/imm_sets.js';
 Object.assign(OBJ, NY);
 
 export const FIG_S = 1.2;   // единый масштаб всех фигур во всём ролике
@@ -56,7 +58,7 @@ function figState(f, t, info) {
   if (f.bob) y += Math.sin(t * (f.bob.rate || 4) * Math.PI) * (f.bob.amp || 10) * s;
   let fl = 0; if (f.fl) { const q = f.fl; fl = ease.inOut(prog(t, q.at || 0, (q.at || 0) + (q.dur || 0.8))) * (q.until != null ? 1 - ease.inOut(prog(t, q.until, q.until + (q.down || 0.6))) : 1); y -= fl * (q.h ?? 60) * s + (q.bob !== false ? Math.sin(t * 2.2) * 6 * s * fl : 0); }
   if (f.jit) { const a = at(f.jit, t, 0); const [jx, jy] = shake(t, a, 22, 7); x += jx; y += jy; }
-  let rot = f.rot || 0; if (f.lie) { rot = f.lie * Math.PI / 2; y += (100 - 14) * s; }
+  let rot = f.rot || 0; const lieV = Array.isArray(f.lie) ? key(t, f.lie) : f.lie; if (lieV) { rot = lieV * Math.PI / 2; y += (100 - 14) * s * Math.min(1, Math.abs(lieV)); }
   if (f.dx) x += Array.isArray(f.dx) ? key(t, f.dx) : f.dx;
   if (!moving && !f.pushup && !f.lie && f.breathe !== false) p = breathe(p, t, 1, (f.w || 'A').charCodeAt(0));
   return { x, y, s, facing, pose: p, rot, fl };
@@ -154,6 +156,7 @@ TPL.st = (g, t, info) => {
   else layer(g, cam, 1, (g) => objs.filter((o) => o.front).forEach((o) => drawObj(g, o, t, info, figs)));
   if (info.fx === 'rain') FX.rain(g, t, { count: 180 });
   if (info.storm) blizzard(g, t, info.storm);
+  if (info.rain) FX.rain(g, t, { count: 160, a: 0.3 });
   if (info.flakes) FX.snow(g, t, { count: info.flakes, speed: 50 });
   overlays(g, t, info, cam, M);
 };

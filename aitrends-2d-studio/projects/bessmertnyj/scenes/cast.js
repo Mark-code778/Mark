@@ -1,4 +1,4 @@
-// cast.js — «Что если ты можешь читать мысли». Все взрослые одного роста (общий масштаб), ребёнок — kid: true (ниже).
+// cast.js — «Что если ты бессмертный». Все взрослые одного роста (общий масштаб), ребёнок — kid: true (ниже).
 export const ARTEM = { top: 'hoodie', color: '#ee7a2b', head: 'none', legs: '#2e3448' };                 // Тёма — оранжевое худи
 export const LEHA = { top: 'hoodie', color: '#2f6fe0', head: 'none', legs: '#2b2b33' };                  // Лёха — синее худи
 export const MAMA = { top: 'dress', color: '#c24f7c', head: 'bun' };
@@ -22,6 +22,21 @@ export const SCI = { top: 'labcoat', face: 'glasses', head: 'none' };
 export const POK1 = { top: 'tshirt', color: '#8a5ad6', head: 'capBack', headColor: '#8a5ad6' };
 export const POK2 = { top: 'tshirt', color: '#5fa86a', head: 'none' };                                   // парень с дочкой
 export const MAN = { top: 'none' };
-export const WHO = { A: ARTEM, L: LEHA, M: MAMA, P: PAPA, B: BABA, D: DED, W: BEIGE, Y: BRIEF, U: STUD, O: OLDY, G: GIRL, S: SELLER, T: STRICT, N: SOSED, C: COLL, R: GUARD, E: CLEAN, Q: MOM2, K: BOY, H: SCI, J: POK1, F: POK2, X: MAN };
+export const LEHA35 = { ...LEHA, bald: true, gray: '#3a3440' };                                     // Лёха в 35: лысина на макушке
+export const LEHA50 = { ...LEHA, bald: true, gray: '#b8b4c0', wrinkles: true };                       // Лёха в 50: седина
+export const LEHA85 = { ...LEHA, bald: true, gray: '#f4f1ea', wrinkles: true };      // Лёха в 85: седой старик (синее худи)
+export const MAMA2 = { ...MAMA, gray: '#c8c4d0', wrinkles: true };
+export const MAMA3 = { ...MAMA, gray: '#f4f1ea', wrinkles: true };
+export const PAPA2 = { ...PAPA, gray: '#c8c4d0', wrinkles: true };
+export const DED2 = { ...DED, gray: '#f4f1ea', wrinkles: true, bald: true };
+export const BABA2 = { ...BABA, wrinkles: true };
+export const WIFE = { top: 'dress', color: '#3fa8a0', head: 'ponytail' };                              // жена Лёхи
+export const GIRLK = { top: 'dress', color: '#ff8ab0', head: 'ponytail', kid: true };                  // девочка
+export const BOY2 = { top: 'tshirt', color: '#5fd39a', head: 'spiky', kid: true };                     // младший внук Лёхи
+export const BOY3 = { top: 'hoodie', color: '#9a6ad6', head: 'none', kid: true };                      // мальчишка у ларька
+export const REDW = { top: 'trench', color: '#6a8aa8', head: 'bun', gray: '#e0915a', ears: true, wrinkles: true };  // рыжеватая пожилая женщина на Марсе
+export const DRIVER = { top: 'trench', color: '#4a4a5a', head: 'cap', headColor: '#2a2a33' };
+export const MARSK = { top: 'suit', color: '#e8e4ec', color2: '#d6402a', head: 'none', kid: true };    // ребёнок-колонист
+export const WHO = { A: ARTEM, L: LEHA, M: MAMA, P: PAPA, B: BABA, D: DED, W: BEIGE, Y: BRIEF, U: STUD, O: OLDY, G: GIRL, S: SELLER, T: STRICT, N: SOSED, C: COLL, R: GUARD, E: CLEAN, Q: MOM2, K: BOY, H: SCI, J: POK1, F: POK2, X: MAN, L2: LEHA35, L3: LEHA50, L4: LEHA85, M2: MAMA2, M3: MAMA3, P2: PAPA2, D2: DED2, B2: BABA2, Z: WIFE, I: GIRLK, K2: BOY2, K3: BOY3, V: REDW, Y2: DRIVER, KM: MARSK };
 export const CAST = [ARTEM, LEHA, MAMA, PAPA, BABA, DED];
 export const POWER = '#7fe8ff';   // цвет телепатии — холодное бирюзовое свечение

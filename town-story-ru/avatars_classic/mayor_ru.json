@@ -1,0 +1,20 @@
+{
+  "name": "mayor_ru",
+  "role": "\u043c\u044d\u0440-\u0432\u0440\u0443\u043d (\u0440\u0443\u0441\u0441\u043a\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f)",
+  "height": 1.25,
+  "body_colors": {
+    "head": "#EAB892",
+    "torso": "#EAB892",
+    "left_arm": "#EAB892",
+    "right_arm": "#EAB892",
+    "left_leg": "#EAB892",
+    "right_leg": "#EAB892"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803,
+    86095903432829
+  ],
+  "shirt": "/home/user/Mark/town-story-ru/assets/clothes_ru/mayor_ru_shirt.png",
+  "pants": "/home/user/Mark/town-story-ru/assets/clothes_ru/mayor_ru_pants.png"
+}

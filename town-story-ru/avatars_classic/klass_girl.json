@@ -1,0 +1,19 @@
+{
+  "name": "klass_girl",
+  "role": "\u043e\u0434\u043d\u043e\u043a\u043b\u0430\u0441\u0441\u043d\u0438\u0446\u0430",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#F5CDB0",
+    "torso": "#F5CDB0",
+    "left_arm": "#F5CDB0",
+    "right_arm": "#F5CDB0",
+    "left_leg": "#F5CDB0",
+    "right_leg": "#F5CDB0"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    76933646020995
+  ],
+  "shirt": "/home/user/Mark/town-story-ru/assets/clothes_ru/klass_girl_shirt.png",
+  "pants": "/home/user/Mark/town-story-ru/assets/clothes_ru/klass_girl_pants.png"
+}

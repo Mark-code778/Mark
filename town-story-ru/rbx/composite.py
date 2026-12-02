@@ -14,7 +14,12 @@ ATLAS_W, ATLAS_H = 1024, 512
 
 
 def roblox_content_dir():
-    base = os.path.join(os.environ["LOCALAPPDATA"], "Roblox", "Versions")
+    # Linux / cloud: files from tools/get_roblox_content.py (or ROBLOX_CONTENT=<path to content>)
+    for c in (os.environ.get("ROBLOX_CONTENT", ""),
+              os.path.join(os.path.expanduser("~"), ".cache", "roblox-content", "content")):
+        if c and os.path.isdir(os.path.join(c, "avatar", "compositing")):
+            return c
+    base = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Roblox", "Versions")
     hits = glob.glob(os.path.join(base, "*", "content", "avatar", "compositing"))
     if not hits:
         raise FileNotFoundError("Roblox install not found under %s" % base)

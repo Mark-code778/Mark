@@ -119,7 +119,7 @@ def build(rng, lk):
     T.box((10.2, 5.5, 1.4), (0.3, 2.8, 2.6), tw)
     T.box((15.8, 5.5, 1.4), (0.3, 2.8, 2.6), tw)
     T.build()
-    _lib("lamp", 14.6, 6.0, 2.88)
+    # the desk lamp is a plan prop (it gets knocked over in the story)
     C = Batch("cl_ceiling")
     C.box((0, 0, H + 0.2), (X1 - X0 + 60, Y1 - Y0 + 60, 0.4), mat("cl_ceiling", "#f4f1ea", 0.8))
     for x in (-8.0, 8.0):

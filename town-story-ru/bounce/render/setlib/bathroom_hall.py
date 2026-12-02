@@ -14,7 +14,7 @@ from sets import Batch, mat, emit_mat, plane, cutaway, _noise_mat
 
 
 def build(rng, lk):
-    X0, X1, Y0, Y1, H = -16.0, 16.0, -9.0, 9.0, 10.5
+    X0, X1, Y0, Y1, H = -16.0, 16.0, -9.0, 16.0, 10.5
     tiles = K.checker_mat("bh_tiles", "#e8f4fb", "#9fd3ee", 1.2)
     plane("bh_tile_floor", X0 - 30, Y0 - 30, 0.0, Y1 + 30, 0.0, tiles)
     try:

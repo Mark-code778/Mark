@@ -144,6 +144,11 @@ def _solid_check(S, info, r=0.6, step=0.25):
     (setinfo "solid" boxes + the room walls). Russian edition, 2026-12-02."""
     boxes = [tuple(b) for b in info.get("solid", [])]
     room = info.get("room")
+    try:
+        import propinfo
+        seats = [(v[0], v[1]) for v in propinfo.SEATS.get(S.set, {}).values()]
+    except Exception:
+        seats = []
     out, seen = [], set()
     n = int(S.duration / step) + 1
     for a in S.actors:
@@ -156,6 +161,8 @@ def _solid_check(S, info, r=0.6, step=0.25):
             if z > 2.2:                                   # standing on / lying on something, flying
                 continue
             hit = None
+            if any(abs(x - sx) < 1.0 and abs(y - sy) < 1.0 for sx, sy in seats):
+                continue                                  # sitting on a chair at a desk / table: knees under it
             for b in boxes:
                 if b[0] - r < x < b[2] + r and b[1] - r < y < b[3] + r:
                     hit = "inside furniture/wall %s" % (b,)

@@ -38,21 +38,21 @@ SETS = {
         spots=[(-16, -1.5, 30), (-13.5, -2.5, -60), (18, 2.5, 200), (20, 1.0, 130)]),
     "school_hall": dict(
         use="inside school: hallway, lockers, between classes, running in the hall, fire drill",
-        look="hall", surface="tile", ambience=("amb_school_hall", 28),
+        look="hall", surface="tile", ambience=("amb_school_hall", 28), room=(-64, -9, 64, 9, 12),
         stage=(-50, -5.5, 50, 5.5), lanes=[(-60, -5.0, 60, -5.0), (-60, 4.6, 60, 4.6)],
         spots=[(-14, -6.2, 0), (-12.2, -6.0, -40), (15, -6.2, 20), (17, -6.1, -30), (24, 6.0, 180)]),
     "school_hall_night": dict(
         use="the school hallway after hours: empty, lights off, moonlight",
-        look="hall_night", surface="tile", ambience=("amb_house", 32),
+        look="hall_night", surface="tile", ambience=("amb_house", 32), room=(-64, -9, 64, 9, 12),
         stage=(-50, -5.5, 50, 5.5), lanes=[], spots=[]),
     "cafeteria": dict(
         use="school cafeteria, lunch, lunch lady, food",
-        look="hall", surface="tile", ambience=("amb_school_hall", 26),
+        look="hall", surface="tile", ambience=("amb_school_hall", 26), room=(-32, -16, 32, 16, 13),
         stage=(-14, -3, 14, 4), lanes=[(-30, 9.5, 30, 9.5), (-30, 3.5, -8, 3.5)],
         spots=[(-12, 6.5, 160), (12, 7.5, 200), (9.5, 7.0, 150)]),
     "bedroom": dict(
         use="kid's bedroom, mirror, getting ready, at home inside, thinking alone",
-        look="room", surface="wood", ambience=("amb_house", 34),
+        look="room", surface="wood", ambience=("amb_house", 34), room=(-12, -10, 12, 10, 10),
         regions=[((-4.5, -6.5, 4.5, 2.5), "carpet")],
         stage=(-6, -8, 6, 6), lanes=[], spots=[]),
     "park": dict(

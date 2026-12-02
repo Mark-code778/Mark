@@ -9,8 +9,10 @@ def build():
     S = anim.Scene("settest_" + name, duration=6 / 24, set_name=name)
     if os.environ.get("LOOK"):                 # LOOK=dusk|night|day: test a set under another look
         S.look = os.environ["LOOK"]
-    leo = S.actor("leo", avatar="red", x=0.0, y=0.0, yaw=0)
-    mia = S.actor("mia", avatar="mia", x=2.5, y=0.5, yaw=-30)
+    import setinfo
+    cx, cy = setinfo.get(name).get("showcase", (0.0, 0.0))      # a free spot (not inside a wall or a desk)
+    leo = S.actor("leo", avatar="red", x=cx, y=cy, yaw=0)
+    mia = S.actor("mia", avatar="mia", x=cx + 2.5, y=cy + 0.5, yaw=-30)
     crowd.walkers(S, 0.0, 1.0, n=5, seed=3)
     crowd.groups(S, 0.0, 1.0, n=3, seed=4)
     angles = (("wide", "chest", 0), ("medium", "chest", 30), ("medium", "chest", 180),

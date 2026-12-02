@@ -3,8 +3,20 @@
   "look": "room",
   "surface": "wood",
   "ambience": null,
-  "stage": [-10, -8, 10, 8],
+  "stage": [
+    -10,
+    -8,
+    10,
+    8
+  ],
   "regions": [],
   "lanes": [],
-  "spots": []
+  "spots": [],
+  "room": [
+    -14,
+    -12,
+    14,
+    10,
+    13.5
+  ]
 }

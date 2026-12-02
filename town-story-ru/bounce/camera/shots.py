@@ -404,6 +404,7 @@ def frame(S, subject, t, size="medium", height="chest", az=0.0, fov=None, side=0
                 lo, hi = P["level_el"][height]
                 e = max(lo, min(hi, e))
     vh = 2 * dist * tanh_
+    e, dist, fov, tanh_ = _keep_in_room(S, tgt, caz, e, dist, fov, vh)
     ev, eh, cu, cr = _extent(pts, caz, e)
     _, _, up = _basis((0, 0, 0), tuple(-x for x in _u(caz, e)))
     head_u = _dot(tgt, up)                              # target's position on the up axis
@@ -417,6 +418,36 @@ def frame(S, subject, t, size="medium", height="chest", az=0.0, fov=None, side=0
         v_head = top_y + (top_u - head_u) / vh if top_y is not None else             _top_y(frac, size) + (top_u - head_u) / vh
     return dict(tx=tgt[0], ty=tgt[1], tz=tgt[2], dist=dist, az=caz, el=e, fov=fov, roll=0.0,
                 sx=-side * ASPECT, sy=v_head - 0.5)
+
+
+def _keep_in_room(S, tgt, az, el, dist, fov, vh, margin=1.6, ceil_gap=1.4):
+    """Indoor sets (setinfo "room": x0, y0, x1, y1, ceiling): keep the lens inside the room and under the ceiling,
+    so a shot never looks through a cut-away ceiling or past the walls into the empty void (Russian edition,
+    2026-12-02). A camera that would be too high comes down (lower elevation); one that would be outside the walls
+    comes closer along its own line and widens the lens so the framing stays the same."""
+    try:
+        import setinfo
+        room = setinfo.get(getattr(S, "set", "")).get("room")
+    except Exception:
+        room = None
+    if not room:
+        return el, dist, fov, math.tan(math.radians(fov) / 2)
+    x0, y0, x1, y1, h = room
+    zmax = h - ceil_gap
+    if tgt[2] + dist * math.sin(math.radians(el)) > zmax:
+        el = math.degrees(math.asin(max(-0.95, min(0.95, (zmax - tgt[2]) / dist))))
+    u = _u(az, el)
+    s = 1.0
+    for k, lo, hi in ((0, x0 + margin, x1 - margin), (1, y0 + margin, y1 - margin)):
+        c = tgt[k] + dist * u[k]
+        if c > hi and u[k] > 1e-6:
+            s = min(s, max(0.05, (hi - tgt[k]) / (dist * u[k])))
+        elif c < lo and u[k] < -1e-6:
+            s = min(s, max(0.05, (lo - tgt[k]) / (dist * u[k])))
+    if s < 1.0:
+        dist *= s
+        fov = min(78.0, math.degrees(2 * math.atan(vh / (2 * dist))))
+    return el, dist, fov, math.tan(math.radians(fov) / 2)
 
 
 # ====================================================================================== shots

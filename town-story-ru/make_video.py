@@ -139,6 +139,46 @@ def _hook_action(S, secs=1.0, fps=24):
     return ok, "people move max %.1f studs, props %.1f, size change %.2f" % (people, props, size)
 
 
+def _solid_check(S, info, r=0.6, step=0.25):
+    """SOLID: nobody (cast or extra) may stand inside a wall, desk, table, door or other furniture of the set
+    (setinfo "solid" boxes + the room walls). Russian edition, 2026-12-02."""
+    boxes = [tuple(b) for b in info.get("solid", [])]
+    room = info.get("room")
+    out, seen = [], set()
+    n = int(S.duration / step) + 1
+    for a in S.actors:
+        for k in range(n):
+            t = min(S.duration, k * step)
+            try:
+                x, y, z = a.world(t)["loc"]
+            except Exception:
+                break
+            if z > 2.2:                                   # standing on / lying on something, flying
+                continue
+            hit = None
+            for b in boxes:
+                if b[0] - r < x < b[2] + r and b[1] - r < y < b[3] + r:
+                    hit = "inside furniture/wall %s" % (b,)
+                    break
+            if room and not (room[0] + r < x < room[2] - r and room[1] + r < y < room[3] - r):
+                hit = "outside the room walls"
+            if hit and a.name not in seen:
+                seen.add(a.name)
+                out.append("SOLID: %s stands %s at %.2fs (%.1f, %.1f): move them" % (a.name, hit, t, x, y))
+    cuts = sorted(c[0] for c in S.cuts) or [0.0]
+    for c0 in cuts:                                      # the lens must not sit inside a desk, table or wall
+        t = min(S.duration - 1e-3, c0 + 0.05)
+        try:
+            px, py, pz = S.camera_at(t).sample(t)["pos"]
+        except Exception:
+            continue
+        for b in boxes:
+            if b[0] - 0.3 < px < b[2] + 0.3 and b[1] - 0.3 < py < b[3] + 0.3 and pz < 3.4:
+                out.append("SOLID: the camera of the shot at %.2fs is inside/under furniture %s: change az/size" % (c0, b))
+                break
+    return out
+
+
 def cmd_check(a):
     """Build every beat without rendering. Problems: collisions, a hook with no motion in its first second,
     shots longer than 3 s, unknown sets."""
@@ -171,6 +211,7 @@ def cmd_check(a):
             msgs.append("bodies overlap: %s + %s at %.2fs (%.2f studs)" % (x, y, t, ov))
         import shot_check                     # camera + extras/creature checks (OLD_VIDEO_ISSUES.md 10-18)
         msgs += shot_check.check(S)
+        msgs += _solid_check(S, setinfo.get(set_name))
         cuts = sorted([c[0] for c in S.cuts] + [S.duration])
         for c0, c1 in zip(cuts, cuts[1:]):
             if c1 - c0 > 3.05:

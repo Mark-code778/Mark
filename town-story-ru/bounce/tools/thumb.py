@@ -43,6 +43,10 @@ CHARS = {
     "angry": dict(avatar="nora", face="angry",
                   pose={"arms.raise": (26.2, 26.2), "arms.swing": (-5.3, -5.3), "arms.twist": (22.7, 22.7),
                         "torso.roll": 5, "head.tilt": 8, "head.nod": 5}, yaw=8),
+    # Leo (remy) channel avatar, Russian edition 2026-12-02: arms crossed, chin up, a little turned
+    "leo_avatar": dict(avatar="remy",                     # his own face (generated faces add glasses)
+                       pose=dict(act.POSES["hips"], **{"head.tilt": -8, "head.nod": -4, "torso.roll": 4}),
+                       yaw=-22),
     "shock": dict(avatar="jax", face="shock",
                   pose={"arms.swing": (150, 150), "arms.twist": (30, 30), "arms.raise": (12, 12),
                         "head.nod": -6, "torso.pitch": -4}, yaw=10),

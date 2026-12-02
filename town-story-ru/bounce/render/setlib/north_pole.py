@@ -61,7 +61,7 @@ def build(rng, lk):
         B.box((x, y, 8.6), (13, 11, 1.2), snowcap)
         B.box((x, y + 5.05, 4.5), (2.4, 0.1, 2.4), glow)
     B.build()
-    K.text("SANTA'S WORKSHOP", (0, Y0 + 0.45, 13.4), 1.8, "#ffd23f")
+    K.text("МАСТЕРСКАЯ САНТЫ", (0, Y0 + 0.45, 13.4), 1.8, "#ffd23f")
     # props (free-standing ones are occluders: hidden when they would block the subject)
     K.place("11466549093", (0.0, -19.0, 0.05), yaw=90, scale=0.8)              # lit arch over the path
     K.place("16638069675", (-24.0, -14.0, 0.0), yaw=0, scale=0.75)             # big decorated tree

@@ -615,7 +615,7 @@ def school_front(rng, lk):
         B.box((0, Y0 + 1.0 + k * 1.0, 0.25 + k * 0.4), (14.0 - k * 0.0, 2.0, 0.5 + k * 0.8), concrete)
     B.box((0, Y0 + 0.3, 15.0), (30.0, 0.3, 4.0), mat("school_sign", "#1d4ed8", 0.5))
     B.build()
-    text("MAPLE HILL SCHOOL", (0, Y0 + 0.5, 15.0), 2.2, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
+    text("ШКОЛА № 7", (0, Y0 + 0.5, 15.0), 2.2, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
     # grounds between the road and the school: hedges, flagpole, sign, trees, bike rack, bus
     flag = Batch("flag")
     flag.box((-22.0, -29.0, 9.0), (0.35, 0.35, 18.0), mat("pole", "#d9dde5", 0.3))
@@ -627,7 +627,7 @@ def school_front(rng, lk):
     for k in range(6):
         flag.box((-40.0 + k * 1.4, -29.5, 1.0), (0.15, 2.4, 2.0), mat("rack", "#64748b", 0.4))
     flag.build()
-    text("WELCOME BACK!", (24.0, -27.15, 3.0), 1.1, "#fde047", rot=(math.radians(90), 0, math.radians(180)))
+    text("ПРИВЕТ, ШКОЛА!", (24.0, -27.15, 3.0), 1.1, "#fde047", rot=(math.radians(90), 0, math.radians(180)))
     for x in (-62.0, -48.0, 46.0, 62.0):
         place("hedge", (x, -30.0, 0.1), yaw=0, scale=0.6)
     school_bus((58.0, -18.0, 0.06), yaw=180)            # parked bus at the curb, far right
@@ -705,7 +705,7 @@ def school_bus(loc=(0, 0, 0), yaw=0.0):
             h = bpy.context.active_object
             h.data.materials.append(chrome)
             h.parent = root
-    t = text("SCHOOL BUS", (14.2, 0, z0 + H - 0.4), 1.0, "#111111", rot=(math.radians(90), 0, math.radians(90)))
+    t = text("ДЕТИ", (14.2, 0, z0 + H - 0.4), 1.0, "#111111", rot=(math.radians(90), 0, math.radians(90)))
     t.parent = root
     root.location = loc
     root.rotation_euler = (0, 0, math.radians(yaw))

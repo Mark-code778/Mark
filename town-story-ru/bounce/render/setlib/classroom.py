@@ -81,12 +81,12 @@ def build(rng, lk):
     wall_group("cl_left", (X0 - 0.25, (Y0 + Y1) / 2), (0.5, Y1 - Y0), (X0, 0, 0), (1, 0, 0), left)
     wall_group("cl_right", (X1 + 0.25, (Y0 + Y1) / 2), (0.5, Y1 - Y0), (X1, 0, 0), (-1, 0, 0), right)
     # chalk writing (Russian)
-    rot = (math.radians(90), 0, 0)
+    rot = (math.radians(90), 0, math.radians(180))   # faces +y (toward the class / camera), like the school sign
     K.text("ЧЕСТНОСТЬ", (0, Y0 + 0.55, 7.4), 1.25, chalk, rot=rot, extrude=0.01)
     K.text("2 + 2 = 4", (-4.0, Y0 + 0.55, 5.4), 0.9, chalk, rot=rot, extrude=0.01)
     K.text("НЕ ВРИ!", (4.5, Y0 + 0.55, 5.4), 0.9, "#fde68a", rot=rot, extrude=0.01)
     for i, ch in enumerate("АБВГДЕЁЖ"):
-        K.text(ch, (-14.5 + i * 4.15, Y0 + 0.47, 10.0), 0.8, "#ffffff", rot=rot, extrude=0.02)
+        K.text(ch, (14.5 - i * 4.15, Y0 + 0.47, 10.0), 0.8, "#ffffff", rot=rot, extrude=0.02)
     # desks (парты) and chairs: kids face +y, desk in front of them
     D = Batch("cl_desks")
     top, leg = mat("cl_desk_top", "#d9a066", 0.5), mat("cl_desk_leg", "#475569", 0.4)

@@ -269,4 +269,4 @@ def tiny_door_wall(B, m, y0, y1, x_extent=262.0, face=1, sign=True):
         B.box((0, yf + face * 0.2, DOOR_H + 1.9), (4.6, 0.25, 1.5), red)
         B.box((0, yf + face * 0.12, DOOR_H + 1.9), (4.9, 0.12, 1.8), mat("mz_sign_rim", "#f8fafc", 0.5))
         rot = (1.5708, 0, 3.14159) if face > 0 else (1.5708, 0, 0)
-        K.text("NO RUNNING", (0, yf + face * 0.36, DOOR_H + 1.9), 0.62, "#ffffff", rot=rot)
+        K.text("НЕ БЕГАТЬ", (0, yf + face * 0.36, DOOR_H + 1.9), 0.62, "#ffffff", rot=rot)

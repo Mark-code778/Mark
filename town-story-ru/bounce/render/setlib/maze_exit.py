@@ -65,7 +65,7 @@ def build(rng, lk):
     P.box(((x0 + x1) / 2, (y0 + y1) / 2, 0.06), (x1 - x0 - 1, y1 - y0 - 1, 0.06), mat("mx_floor", "#e5e7eb", 0.4))
     P.box((15.0, 3.0, h + 2.6), (8.0, 0.6, 2.6), trim)            # roof sign, on the roof's front edge
     P.build()
-    K.text("PIZZA", (15.0, 3.38, h + 2.6), 1.9, "#fde047", emit=1.5)   # in front of the roof edge (seen from below)
+    K.text("ПИЦЦА", (15.0, 3.38, h + 2.6), 1.9, "#fde047", emit=1.5)   # in front of the roof edge (seen from below)
     # pizza slice icon on the sign
     try:
         import bpy

@@ -1,0 +1,10 @@
+{
+  "use": "home bathroom and the hallway outside its door (ванная, коридор дома), brushing teeth, mom at the door",
+  "look": "room",
+  "surface": "wood",
+  "ambience": null,
+  "regions": [[[-40, -40, 0, 40], "tile"]],
+  "stage": [-12, -6, 12, 6],
+  "lanes": [],
+  "spots": []
+}

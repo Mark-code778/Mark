@@ -1,0 +1,9 @@
+{
+  "use": "town hall square (мэрия), the mayor, speeches, officials, town square",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": ["amb_street", 32],
+  "stage": [-16, -8, 16, 10],
+  "lanes": [[-70, 16, 70, 16], [-70, -9, 70, -9]],
+  "spots": [[-20, 4, 60], [20, 6, -60]]
+}

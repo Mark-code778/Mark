@@ -477,10 +477,31 @@ def _brick_mat(name="brick", c1="#a66a5c", c2="#97604f", mortar="#d4c6c0", scale
     br.inputs["Row Height"].default_value = 0.42
     br.offset = 0.5
     nt.links.new(mp.outputs["Vector"], br.inputs["Vector"])
-    nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+    # anti-shimmer (2026-12-02): thin mortar lines alias into crawling moire far from the lens, so the pattern
+    # fades to its average colour between 18 and 55 studs from the camera, and the bump fades with it
+    cam = nt.nodes.new("ShaderNodeCameraData")
+    fade = nt.nodes.new("ShaderNodeMapRange")
+    fade.inputs["From Min"].default_value, fade.inputs["From Max"].default_value = 18.0, 55.0
+    fade.clamp = True
+    nt.links.new(cam.outputs["View Distance"], fade.inputs["Value"])
+    avg = nt.nodes.new("ShaderNodeMix")
+    avg.data_type = "RGBA"
+    a1, a2, am = hexcol(c1), hexcol(c2), hexcol(mortar)
+    avg.inputs[7].default_value = tuple(0.46 * a1[i] + 0.46 * a2[i] + 0.08 * am[i] for i in range(3)) + (1.0,)
+    nt.links.new(fade.outputs["Result"], avg.inputs[0])
+    nt.links.new(br.outputs["Color"], avg.inputs[6])
+    nt.links.new(avg.outputs[2], b.inputs["Base Color"])
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    nt.links.new(fade.outputs["Result"], inv.inputs[1])
+    stren = nt.nodes.new("ShaderNodeMath")
+    stren.operation = "MULTIPLY"
+    stren.inputs[1].default_value = 0.35
+    nt.links.new(inv.outputs[0], stren.inputs[0])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.35
     bp.inputs["Distance"].default_value = 0.03
+    nt.links.new(stren.outputs[0], bp.inputs["Strength"])
     nt.links.new(br.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     return m

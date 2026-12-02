@@ -181,10 +181,9 @@ beats = [
       do=[{"who": "leo", "do": "face", "face": "terror", "at": 0}, {"who": "max", "do": "shock", "at": "w2"}],
       life=[0, 0]),
  # 30-31 I'm not the most honest in town. I'm just already wooden.
- dict(n=10, set="classroom", place=dict({"leo": [-2.0, 3.0, 0], "max": [3.0, 3.0, 50], "uchitel": [-8.0, 5.0, -40]},
-                                        **{k: v for k, v in CL_KIDS.items()}), wood=["leo"],
-      do=kids_sit() + [{"who": "leo", "do": "face", "face": "sad", "at": 0},
-          {"who": "uchitel", "do": "shock", "at": "w2"}] + [{"who": k, "do": "face", "face": "shock", "at": "w3"} for k in CL_KIDS],
+ dict(n=10, set="classroom", place={"leo": [-2.0, 3.0, 0], "max": [3.0, 3.0, 50], "uchitel": [-8.0, 5.0, -40]}, wood=["leo"],
+      do=[{"who": "leo", "do": "face", "face": "sad", "at": 0},
+          {"who": "uchitel", "do": "shock", "at": "w2"}, {"who": "max", "do": "face", "face": "shock", "at": "w3"}],
       shots=[{"at": 0, "on": ["leo", "max"], "size": "wide", "az": 0}, {"at": "w6", "on": "leo", "size": "close", "az": 0}],
       life=[0, 0]),
 ]

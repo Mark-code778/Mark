@@ -140,9 +140,11 @@ def _hook_action(S, secs=1.0, fps=24):
 
 
 def _solid_check(S, info, r=0.6, step=0.25):
-    """SOLID: nobody (cast or extra) may stand inside a wall, desk, table, door or other furniture of the set
-    (setinfo "solid" boxes + the room walls). Russian edition, 2026-12-02."""
-    boxes = [tuple(b) for b in info.get("solid", [])]
+    """SOLID: nobody (cast or extra) may stand inside a wall, desk, table, door or other furniture of the set, no
+    hand / foot / head / body point of a cast member may pass through one, and the lens may not sit inside one
+    (setinfo "solid": [x0, y0, x1, y1(, z0, z1)] + the room walls). Russian edition, 2026-12-02."""
+    import anim
+    boxes = [tuple(b) + ((0.0, 99.0) if len(b) == 4 else ()) for b in info.get("solid", [])]
     room = info.get("room")
     try:
         import propinfo
@@ -155,23 +157,33 @@ def _solid_check(S, info, r=0.6, step=0.25):
         for k in range(n):
             t = min(S.duration, k * step)
             try:
-                x, y, z = a.world(t)["loc"]
+                w = a.world(t)
             except Exception:
                 break
-            if z > 2.2:                                   # standing on / lying on something, flying
-                continue
+            x, y, z = w["loc"]
+            seated = any(abs(x - sx) < 1.0 and abs(y - sy) < 1.0 for sx, sy in seats)
             hit = None
-            if any(abs(x - sx) < 1.0 and abs(y - sy) < 1.0 for sx, sy in seats):
-                continue                                  # sitting on a chair at a desk / table: knees under it
-            for b in boxes:
-                if b[0] - r < x < b[2] + r and b[1] - r < y < b[3] + r:
-                    hit = "inside furniture/wall %s" % (b,)
-                    break
-            if room and not (room[0] + r < x < room[2] - r and room[1] + r < y < room[3] - r):
-                hit = "outside the room walls"
+            if z <= 2.2 and not seated:
+                for b in boxes:
+                    if b[4] < 2.0 and b[0] - r < x < b[2] + r and b[1] - r < y < b[3] + r:
+                        hit = "stands inside furniture/wall %s" % (b[:4],)
+                        break
+                if room and not (room[0] + r < x < room[2] - r and room[1] + r < y < room[3] - r):
+                    hit = "stands outside the room walls"
+            if not hit and not getattr(a, "extra", False) and boxes:      # limbs, head, body through furniture
+                pts, head = anim.body_points(w["eul"])
+                c, s_ = __import__("math").cos(w["yaw"]), __import__("math").sin(w["yaw"])
+                for px, py, pz in list(pts) + [head]:
+                    qx, qy, qz = x + px * c - py * s_, y + px * s_ + py * c, z + pz
+                    for b in boxes:
+                        if b[0] + 0.1 < qx < b[2] - 0.1 and b[1] + 0.1 < qy < b[3] - 0.1 and b[4] + 0.05 < qz < b[5] - 0.05:
+                            hit = "has a body part (%.1f, %.1f, %.1f) inside furniture/wall %s" % (qx, qy, qz, b[:4])
+                            break
+                    if hit:
+                        break
             if hit and a.name not in seen:
                 seen.add(a.name)
-                out.append("SOLID: %s stands %s at %.2fs (%.1f, %.1f): move them" % (a.name, hit, t, x, y))
+                out.append("SOLID: %s %s at %.2fs: move them" % (a.name, hit, t))
     cuts = sorted(c[0] for c in S.cuts) or [0.0]
     for c0 in cuts:                                      # the lens must not sit inside a desk, table or wall
         t = min(S.duration - 1e-3, c0 + 0.05)
@@ -180,8 +192,8 @@ def _solid_check(S, info, r=0.6, step=0.25):
         except Exception:
             continue
         for b in boxes:
-            if b[0] - 0.3 < px < b[2] + 0.3 and b[1] - 0.3 < py < b[3] + 0.3 and pz < 3.4:
-                out.append("SOLID: the camera of the shot at %.2fs is inside/under furniture %s: change az/size" % (c0, b))
+            if b[0] - 0.3 < px < b[2] + 0.3 and b[1] - 0.3 < py < b[3] + 0.3 and pz < max(3.4, b[5] + 0.3):
+                out.append("SOLID: the camera of the shot at %.2fs is inside/under furniture %s: change az/size" % (c0, b[:4]))
                 break
     return out
 

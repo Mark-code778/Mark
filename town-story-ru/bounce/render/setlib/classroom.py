@@ -93,11 +93,11 @@ def build(rng, lk):
     seat, seat_leg = mat("cl_chair", "#2f6db5", 0.5), mat("cl_chair_leg", "#64748b", 0.4)
     for y in DESK_Y:
         for x in DESK_X:
-            D.box((x, y, 2.6), (5.0, 2.2, 0.2), top)
-            D.box((x, y - 0.95, 1.6), (4.8, 0.12, 1.6), top)                   # modesty panel (kid side)
+            D.box((x, y, 2.3), (5.0, 2.2, 0.16), top)
+            D.box((x, y + 0.95, 1.45), (4.8, 0.12, 1.5), top)                   # modesty panel (far side: legs go under)
             for sx in (-2.3, 2.3):
                 for sy in (-0.95, 0.95):
-                    D.box((x + sx, y + sy, 1.25), (0.18, 0.18, 2.5), leg)
+                    D.box((x + sx, y + sy, 1.11), (0.18, 0.18, 2.22), leg)
             for sx in (-1.25, 1.25):                                            # two chairs per desk
                 cy = y - 2.0
                 D.box((x + sx, cy, 1.45), (1.5, 1.4, 0.18), seat)

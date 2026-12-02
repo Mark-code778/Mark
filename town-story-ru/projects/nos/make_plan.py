@@ -4,7 +4,7 @@ toks = open(clip + "/script.txt", encoding="utf8").read().split()
 BOW = {"head.nod": 42, "torso.pitch": 28}
 BOW2 = {"head.nod": 55, "torso.pitch": 34}
 HELD_UP = {"arms.swing": [128, 128], "arms.raise": [-8, -8], "head.nod": -10}
-LOOK_HANDS = {"arms.swing": [72, 72], "arms.twist": [24, 24], "head.nod": 32}
+LOOK_HANDS = {"arms.swing": [72, 72], "arms.twist": [24, 24], "head.nod": 14}
 SEATED = {"nora": "seat6", "klass_boy": "seat7", "klass_girl": "seat10", "rosa": "seat11"}
 CL_KIDS = {"nora": [10.25, -4.5, 0], "klass_boy": [-10.25, -9.5, 0], "klass_girl": [1.25, -9.5, 0], "rosa": [7.75, -9.5, 0]}
 
@@ -197,20 +197,24 @@ SHOTS = {
     1: [sh(0, "malchik", "medium", -35), sh("w4", "mama", "medium", -25), sh("w7", "malchik", "medium", -45), sh("w8+0.1", "mama", "wide", -20)],
     2: [sh(0, ["mer", "pom1", "pom2", "pom3"], "wide", 0, world_az=True), sh("w4", "mer", "close", -50),
         sh("w8", "pom2", "medium", 0)],
-    3: [sh(0, ["kai", "nora"], "wide", 0, world_az=True), sh("w3", "kai", "medium", -78), sh("w7", ["kai", "nora"], "wide", 0, world_az=True)],
+    3: [sh(0, ["kai", "nora"], "wide", 0, world_az=True), sh("w3", "kai", "medium", -68), sh("w7", ["kai", "nora"], "wide", 0, world_az=True)],
     4: [sh(0, "leo", "medium", 0), sh("w4", "leo", "close", 15)],
     5: [sh(0, "leo", "medium", -15)],
-    6: [sh(0, "leo", "medium", 0), sh("w2", "nora", "medium", 0), sh("w3+0.3", "rosa", "medium", 0), sh("w5", "leo", "close", 0)],
-    7: [sh(0, "max", "medium", 0), sh("w4", "max", "close", 0), sh("w6", "leo", "medium", 0)],
+    6: [sh(0, "leo", "medium", 0), sh("w2", "nora", "medium", -45), sh("w3+0.3", "rosa", "medium", 45), sh("w5", "leo", "close", 0)],
+    7: [sh(0, "max", "medium", -45), sh("w4", "max", "close", -45), sh("w6", "leo", "medium", 0)],
+    8: [sh(0, "max", "wide", 0), sh("w3", "max", "close", 45), sh("w5", "max", "medium", -45)],
     9: [sh(0, "max", "wide", 0), sh("w2+0.2", "max", "medium", -60), sh("w4", "uchitel", "medium", 0)],
-    10: [sh(0, "max", "medium", 0), sh("w3", "max", "close", 25), sh("w6", "leo", "medium", 0)],
-    13: [sh(0, "leo", "medium", 0), sh("w2", "max", "medium", 0), sh("w5", "leo", "close", 0)],
-    14: [sh(0, "leo", "close", 0), sh("w1", "max", "medium", -35)],
-    15: [sh(0, "max", "medium", 0), sh("w3+0.45", "max", "close", 0)],
-    16: [sh(0, "max", "medium", 0), sh("w2", "max", "close", 20)],
-    18: [sh(0, "max", "medium", 0), sh("w3+0.45", "max", "close", 0), sh("w6", "leo", "medium", 0)],
-    19: [sh(0, "max", "close", 0)],
-    21: [sh(0, "max", "medium", 0), sh("w3", "max", "close", 0), sh("w6", "leo", "medium", 0)],
+    10: [sh(0, "max", "medium", -45), sh("w3", "max", "close", -50), sh("w6", "leo", "medium", 0)],
+    11: [sh(0, "uchitel", "medium", 0), sh("w4", "uchitel", "close", 20), sh("w6", "leo", "medium", 0), sh("w8", "max", "medium", -45)],
+    12: [sh(0, "rosa", "medium", -45), sh("w2", "rosa", "close", -45)],
+    13: [sh(0, "leo", "medium", 0), sh("w2", "max", "medium", -45), sh("w5", "leo", "close", 0)],
+    14: [sh(0, "leo", "close", 0), sh("w1", "max", "medium", -45)],
+    15: [sh(0, "max", "medium", -45), sh("w3+0.45", "max", "close", 45)],
+    16: [sh(0, "max", "medium", 45), sh("w2", "max", "close", 45)],
+    17: [sh(0, "max", "close", 45), sh("w2", "max", "close", -45)],
+    18: [sh(0, "max", "medium", 45), sh("w3+0.45", "max", "close", -45), sh("w6", "leo", "medium", 0)],
+    19: [sh(0, "max", "close", -45)],
+    21: [sh(0, "max", "medium", -45), sh("w3", "max", "close", -45), sh("w6", "leo", "medium", 0)],
     22: [sh(0, "leo", "medium", 0), sh("w2", "leo", "close", 10)],
 }
 for i, b in enumerate(beats):

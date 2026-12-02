@@ -94,11 +94,11 @@ beats = [
           {"who": "leo", "do": "shock", "at": "w5"}],
       overlay=[{"text": "СРЕДА", "style": "title"}], life=[0, 0]),
  # 11 the only way out: tell your scariest truth (teacher at the board)
- dict(n=11, set="classroom", place={"uchitel": [-4.5, -11.2, 0], "max": [1.8, 3.0, 40], "leo": [-3.4, 3.0, -40]},
+ dict(n=11, set="classroom", place={"uchitel": [-4.5, -10.0, 15], "max": [1.8, 3.0, 40], "leo": [-3.4, 3.0, -40]},
       nose={"max": 4.6},
       do=[{"who": "max", "do": "pose", "pose": BOW, "keep": True, "at": 0},
           {"who": "uchitel", "do": "face", "face": "talk", "at": 0},
-          {"who": "uchitel", "do": "point", "xy": [-4.5, -16], "at": "w2"},
+          {"who": "uchitel", "do": "point", "xy": [0.5, -12.5], "at": "w2"},
           {"who": "uchitel", "do": "wave", "at": "w6"},
           {"who": "leo", "do": "face", "face": "worried", "at": "w5"}],
       shots=[{"at": 0, "on": "uchitel", "size": "medium", "az": 0}, {"at": "w4", "on": "uchitel", "size": "close", "az": 20},

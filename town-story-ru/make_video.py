@@ -170,11 +170,14 @@ def _solid_check(S, info, r=0.6, step=0.25):
                         break
                 if room and not (room[0] + r < x < room[2] - r and room[1] + r < y < room[3] - r):
                     hit = "stands outside the room walls"
-            if not hit and not getattr(a, "extra", False) and boxes:      # limbs, head, body through furniture
+            if not hit and not getattr(a, "extra", False) and (boxes or room):      # limbs, head, body through furniture
                 pts, head = anim.body_points(w["eul"])
                 c, s_ = __import__("math").cos(w["yaw"]), __import__("math").sin(w["yaw"])
                 for px, py, pz in list(pts) + [head]:
                     qx, qy, qz = x + px * c - py * s_, y + px * s_ + py * c, z + pz
+                    if room and not (room[0] + 0.3 < qx < room[2] - 0.3 and room[1] + 0.3 < qy < room[3] - 0.3):
+                        hit = "has a body part (%.1f, %.1f, %.1f) through the room wall" % (qx, qy, qz)
+                        break
                     for b in boxes:
                         if b[0] + 0.1 < qx < b[2] - 0.1 and b[1] + 0.1 < qy < b[3] - 0.1 and b[4] + 0.05 < qz < b[5] - 0.05:
                             hit = "has a body part (%.1f, %.1f, %.1f) inside furniture/wall %s" % (qx, qy, qz, b[:4])

@@ -46,7 +46,18 @@ def edge(text, voice, speed, out_dir):
     import edge_tts
     rate = "%+d%%" % round((speed - 1.0) * 100)
     path = os.path.join(out_dir, "vo_raw.mp3")
-    asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(path))
+    text = text.replace("«", "").replace("»", "").replace("„", "").replace("“", "")   # quote marks upset the service
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None   # behind a proxy (cloud)
+    import time
+    for attempt in range(5):        # the free service drops some requests at random: try again a few times
+        try:
+            asyncio.run(edge_tts.Communicate(text, voice, rate=rate, proxy=proxy).save(path))
+            break
+        except Exception as e:  # noqa: BLE001
+            if attempt == 4:
+                raise
+            print("  voice service hiccup (%s), trying again..." % type(e).__name__)
+            time.sleep(3 + 4 * attempt)
     if os.path.getsize(path) < 2000:
         raise RuntimeError("Microsoft sent back an empty voice file")
     return path
@@ -120,6 +131,9 @@ def make(clip, provider=None, voice=None, speed=None):
             print("voice made with %s (%s) -> %s" % (p, v, path))
             return path
         except Exception as e:  # noqa: BLE001  (try the next free one)
+            for old in ("vo_raw.mp3", "vo_raw.wav"):          # never leave a broken half-file behind
+                if os.path.exists(os.path.join(out_dir, old)):
+                    os.remove(os.path.join(out_dir, old))
             print("the %s voice did not work: %s" % (p, e))
     sys.exit("No voice could be made. Check your internet, or record yourself and save it as "
              + os.path.join(out_dir, "vo_raw.mp3"))

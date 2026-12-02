@@ -1235,28 +1235,65 @@ def update_cutaways(cam_pos, target=None):
                 oo.hide_render = hide
 
 
+def _heart(name, center, size, material, y=0.0):
+    """A flat heart (two round lobes + a square tipped 45 deg), facing +y, centred on `center` (x, z)."""
+    cx, cz = center
+    r = size * 0.28
+    parts = []
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=0.12, location=(cx + sx * r * 0.95, y, cz + r * 0.55),
+                                            rotation=(math.radians(90), 0, 0))
+        o = bpy.context.active_object
+        o.data.materials.append(material)
+        parts.append(o)
+    d = box(name + "_tip", (cx, y, cz - r * 0.25), (r * 2.05, 0.12, r * 2.05), material, bevel=0.03)
+    d.rotation_euler = (0, math.radians(45), 0)
+    parts.append(d)
+    return parts
+
+
 def _sign(p, fps):
-    """Floating sign (plan "signs"): bold text on a dark rounded panel, facing the +y camera side, pops in."""
+    """Floating sign (plan "signs"), redesigned 2026-12-02 (user: smaller, nicer colours, the number exactly in the
+    middle): a soft rounded pill in a warm colour with a thin white rim and a faint halo; numbers get a small white
+    heart in front ("how many people love you"). Faces the +y camera side and pops in."""
     import sets_school
     x, y, z = p["pos"]
     sz = p.get("size", 1.0)
     root = bpy.data.objects.new("sign", None)
     bpy.context.scene.collection.objects.link(root)
     txt = str(p["text"])
-    # compact panel (user 2026-12-02: smaller box, the number exactly in the middle)
-    ph = 1.25 * sz
-    w = max(1.5, 0.62 * len(txt) * sz + 0.75)
-    pan = box("sign_panel", (0, 0, 0), (w, 0.25, ph), emit_mat("sign_panel", "#111827", 1.0), bevel=0.28)
-    pan.parent = root
-    rim = box("sign_rim", (0, -0.03, 0), (w + 0.22, 0.2, ph + 0.22), emit_mat("sign_rim", p.get("color", "#facc15"), 1.5),
-              bevel=0.32)
-    rim.parent = root
-    t = sets_school.text(txt, (0, 0.2, 0.0), 0.95 * sz, "#ffffff", emit=2.5)
+    numeric = txt.replace(" ", "").isdigit()
+    heart = p.get("heart", numeric)
+    fill = p.get("fill") or ("#ff4f79" if numeric else "#6d5dfc")          # coral pink for numbers, violet for words
+    ph = 1.15 * sz
+    t = sets_school.text(txt, (0, 0.22, 0.0), 0.86 * sz, "#ffffff", emit=2.2)
     bpy.context.view_layer.update()
-    bb = [t.matrix_world @ Vector(c) for c in t.bound_box]                    # centre the glyphs' real ink box
-    t.location = (t.location[0] - (min(v.x for v in bb) + max(v.x for v in bb)) / 2,
+    bb = [t.matrix_world @ Vector(c) for c in t.bound_box]
+    tw = max(v.x for v in bb) - min(v.x for v in bb)
+    hw = 0.62 * sz if heart else 0.0
+    gap = 0.22 * sz if heart else 0.0
+    inner = hw + gap + tw
+    w = max(ph * 1.35, inner + 0.75 * sz)
+    left = -inner / 2
+    # the camera looks from +y, so screen-left is world +x: the heart goes on +x, the number on -x
+    t.location = (t.location[0] - (min(v.x for v in bb) + max(v.x for v in bb)) / 2 - (left + hw + gap + tw / 2),
                   t.location[1], t.location[2] - (min(v.z for v in bb) + max(v.z for v in bb)) / 2)
     t.parent = root
+    pill = box("sign_panel", (0, 0, 0), (w, 0.25, ph), emit_mat("sign_fill_" + fill[1:], fill, 1.15), bevel=ph * 0.49)
+    pill.parent = root
+    rim = box("sign_rim", (0, -0.05, 0), (w + 0.16 * sz, 0.2, ph + 0.16 * sz), emit_mat("sign_rim_w", "#ffffff", 1.8),
+              bevel=(ph + 0.16 * sz) * 0.49)
+    rim.parent = root
+    halo = box("sign_halo", (0, -0.14, 0), (w + 0.55 * sz, 0.1, ph + 0.55 * sz),
+               emit_mat("sign_halo_" + fill[1:], fill, 0.55, alpha=0.35), bevel=(ph + 0.55 * sz) * 0.49)
+    halo.parent = root
+    try:
+        halo.active_material.surface_render_method = "BLENDED"
+    except Exception:
+        pass
+    if heart:
+        for o in _heart("sign_heart", (-(left + hw / 2), 0.0), hw, emit_mat("sign_heart_w", "#ffffff", 2.2), y=0.2):
+            o.parent = root
     root.location = (x, y, z)
     s0 = p.get("show", 0.0)
     for (tt, sc) in ((max(0.0, s0 - 0.01), 0.001), (s0, 0.2), (s0 + 0.12, 1.2), (s0 + 0.22, 1.0)):

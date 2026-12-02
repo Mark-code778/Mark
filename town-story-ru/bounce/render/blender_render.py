@@ -120,6 +120,7 @@ for name, avatar in data["actors"].items():
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
+    rig["adir"] = adir
     rigs[name] = rig
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
@@ -182,6 +183,63 @@ for aname, rig in rigs.items():
         shell.hide_render = True
         BELLY[aname] = shell
         rig["collection"].objects.link(shell) if shell.name not in rig["collection"].objects else None
+
+# Pinocchio nose (baked "nose" = length in studs): a skin-coloured rod out of the face with a round tip
+NOSES = {}
+
+
+def _nose_kit(aname, rig):
+    from mathutils import Vector as _V
+    head = rig["parts"].get("Head")
+    if head is None:
+        return
+    try:
+        col = json.load(open(os.path.join(rig["adir"], "avatar.json")))["parts"]["Head"].get("color")
+    except Exception:
+        col = None
+    col = col or [0.96, 0.8, 0.69]
+    hexc = "#%02x%02x%02x" % tuple(int(max(0, min(1, c)) * 255) for c in col[:3])
+    skin = bsets.mat("nose_skin_" + aname, hexc, 0.55)
+    bb = [_V(c) for c in head.bound_box]
+    lo = _V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb)))
+    hi = _V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+    base = ((lo.x + hi.x) / 2, hi.y - 0.12, lo.z + 0.43 * (hi.z - lo.z))
+    piv = bpy.data.objects.new("%s_nosepiv" % aname, None)
+    scene.collection.objects.link(piv)
+    piv.parent = head
+    piv.location = base
+    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.15, depth=1.0, location=(0, 0, 0))
+    rod = bpy.context.active_object
+    bpy.ops.object.shade_smooth()
+    rod.data.materials.append(skin)
+    rod.parent = piv
+    rod.rotation_euler = (math.radians(-90), 0, 0)        # cylinder axis z -> +y (out of the face)
+    rod.location = (0, 0.5, 0)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.19, location=(0, 0, 0))
+    tip = bpy.context.active_object
+    bpy.ops.object.shade_smooth()
+    tip.data.materials.append(skin)
+    tip.parent = head
+    for o in (rod, tip):
+        o.hide_render = True
+        rig["collection"].objects.link(o) if o.name not in rig["collection"].objects else None
+    NOSES[aname] = dict(piv=piv, rod=rod, tip=tip, base=base)
+
+
+def _nose_update(name, st, vis):
+    k = NOSES[name]
+    L = st.get("nose", 0.0)
+    show = vis and L > 0.03
+    k["rod"].hide_render = k["tip"].hide_render = not show
+    k["piv"].scale = (1.0, max(0.001, L), 1.0)
+    bx, by, bz = k["base"]
+    k["tip"].location = (bx, by + L, bz)
+
+
+for aname, rig in rigs.items():
+    if any(fr["actors"].get(aname, {}).get("nose", 0) > 0 for fr in frames):
+        _nose_kit(aname, rig)
+
 
 # cooties bug kit (baked "bug" 0..3): green spots climb the body (0-1), antennae pop out (2), wings flap (3)
 BUGS = {}
@@ -590,6 +648,8 @@ def _apply_frame(scn, *_):
                 root.scale = (rad, rad, 1.0)
         if name in BUGS:
             _bug_update(name, st, vis, t_now)
+        if name in NOSES:
+            _nose_update(name, st, vis)
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03

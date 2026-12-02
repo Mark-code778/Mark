@@ -43,7 +43,18 @@ def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. 
     return out[:int(d * SR)]
 vo = load('audio/vo.wav'); n = int(float(sys.argv[1]) * SR) if len(sys.argv) > 1 else len(vo) + int(0.35 * SR); pad = lambda x: np.pad(x, (0, max(0, n - len(x))))[:n]; vo = pad(vo)
 mfile = next((f for f in sorted(glob.glob('audio/music.*'))), None)
-music = pad(np.tile(load(mfile), 1 + n // max(1, len(load(mfile))))) if mfile else bed(n / SR)
+def loop_music(m, n, xf=2.0):
+    """Repeat a track until it covers n samples; every restart crossfades the end into the beginning over xf s
+    (equal-power), so the loop point is never a hard jump (2026-12-02: long shorts outlast the song)."""
+    k = int(xf * SR)
+    if len(m) >= n or len(m) < 3 * k:
+        return pad(np.tile(m, 1 + n // max(1, len(m))))
+    fi, fo = np.sin(np.linspace(0, np.pi / 2, k)), np.cos(np.linspace(0, np.pi / 2, k))
+    out = m.copy()
+    while len(out) < n:
+        out = np.concatenate([out[:-k], out[-k:] * fo + m[:k] * fi, m[k:]])
+    return pad(out)
+music = loop_music(load(mfile), n) if mfile else bed(n / SR)
 # ---- sound effects: assets/sfx samples first (name_0..k.wav random variant, or name.wav), synth SFX as fallback
 LIB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx")
 ALIAS = {"thud": "hit_soft", "pop": "ui_pop", "tick": "ui_toggle", "whoosh": "whoosh"}

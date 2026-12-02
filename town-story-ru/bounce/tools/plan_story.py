@@ -383,6 +383,13 @@ def bug_to(a, t, stage, dur=0.6):
     a.bug_keys.append((t, max(0.0, min(3.0, stage)), dur))
 
 
+def nose_to(a, t, length, dur=0.3):
+    """Pinocchio nose (Russian edition, 2026-12-02): length in studs straight out of the face (0 = none)."""
+    if not hasattr(a, "nose_keys"):
+        a.nose_keys = [(0.0, getattr(a, "nose_start", 0.0), 0.0)]
+    a.nose_keys.append((t, max(0.0, min(14.0, float(length))), dur))
+
+
 def _fly_layer(a):
     """Additive root.z layer from a.fly_keys [(t, height, dur)]: eased take-off/landing, a buzz bob in the air."""
     if getattr(a, "_fly_on", False):
@@ -474,6 +481,10 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].bug_start = float(st)
             bug_to(actors[name], 0.0, float(st), 0.0)
+    for name, ln in (b.get("nose") or {}).items():       # "nose": {"max": 4} = starts the beat with a 4-stud nose
+        if name in actors:
+            actors[name].nose_start = float(ln)
+            nose_to(actors[name], 0.0, float(ln), 0.0)
     for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
         if name in actors:
             actors[name].fly_start = float(h)
@@ -684,6 +695,17 @@ def build_beat(plan, i):
             else:
                 S.effect(t, "sfx", name="boing" if st_ < 3 else "whoosh", gain=0.6)
                 S.effect(t, "sparkle", pos=(px, py, 5.2 if st_ < 3 else 3.5), n=2, area=0.8)
+            reactions.append((t, a))
+        elif verb == "nose":                         # {"to": 4 (studs), "dur": 0.3}: the nose grows / shrinks
+            ln = float(d.get("to", 2))
+            prev = getattr(a, "nose_keys", [(0, getattr(a, "nose_start", 0.0), 0)])[-1][1]
+            nose_to(a, t, ln, d.get("dur", 0.3 if ln > prev else 0.15))
+            if ln > prev:
+                S.effect(t, "sfx", name=d.get("sfx", "boing"), gain=0.6)
+            else:
+                px, py = a.value("root.x", t), a.value("root.y", t)
+                S.effect(t, "sparkle", pos=(px, py, 4.5), n=4, area=1.0)
+                S.effect(t, "sfx", name="sparkle", gain=0.6)
             reactions.append((t, a))
         elif verb == "cure":                         # drawn cootie shot: spots/antennae/wings gone, lands
             bug_to(a, t, 0.0, 0.15)

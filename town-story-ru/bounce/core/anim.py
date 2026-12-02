@@ -665,6 +665,19 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["girth"] = round(g, 4)
+                if getattr(a, "nose_keys", None):                     # nose length in studs (plan_story nose)
+                    g = 0.0
+                    for (t0, val, dur) in sorted(a.nose_keys):
+                        if t >= t0 + dur:
+                            g = val
+                        elif t > t0:
+                            u = (t - t0) / dur
+                            u = 1 - (1 - u) ** 3 + 0.25 * math.sin(math.pi * u) * (1 if val > g else 0)   # springy pop
+                            g = g + (val - g) * u
+                            break
+                        else:
+                            break
+                    fr["actors"][a.name]["nose"] = round(g, 4)
                 if getattr(a, "bug_keys", None):                      # cooties stage 0..3 (plan_story bug/cure)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.bug_keys):

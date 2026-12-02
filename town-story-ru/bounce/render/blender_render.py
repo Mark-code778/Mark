@@ -240,6 +240,63 @@ for aname, rig in rigs.items():
     if any(fr["actors"].get(aname, {}).get("nose", 0) > 0 for fr in frames):
         _nose_kit(aname, rig)
 
+# wooden people (baked "wood" = 1): every body / hair material swaps to carved wood, the head keeps its face decal
+WOOD = {}
+
+
+def _wood_mat(name, c1="#c7894e", c2="#9a6232"):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Roughness"].default_value = 0.55
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.inputs["Scale"].default_value = 2.2
+    wv.inputs["Distortion"].default_value = 6.0
+    wv.inputs["Detail"].default_value = 3.0
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = bsets.hexcol(c2) if hasattr(bsets, "hexcol") else (0.32, 0.13, 0.04, 1)
+    ramp.color_ramp.elements[1].color = bsets.hexcol(c1) if hasattr(bsets, "hexcol") else (0.57, 0.25, 0.08, 1)
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+    nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def _wood_kit(aname, rig):
+    wood = _wood_mat("wood_" + aname)
+    swaps = []
+    for ob in rig["collection"].objects:
+        if ob.type != "MESH" or "_nose" in ob.name or not ob.material_slots:
+            continue
+        for slot in ob.material_slots:
+            orig = slot.material
+            if orig is None:
+                continue
+            new = wood
+            if orig.node_tree and any(n.type == "MIX" for n in orig.node_tree.nodes) and \
+                    any(n.type == "TEX_IMAGE" and n.extension == "CLIP" for n in orig.node_tree.nodes):
+                new = orig.copy()                                       # head: wood colour under the face
+                for n in new.node_tree.nodes:
+                    if n.type == "MIX":
+                        n.inputs[6].default_value = (0.45, 0.2, 0.07, 1)
+            swaps.append((slot, orig, new))
+    WOOD[aname] = swaps
+
+
+def _wood_update(name, st):
+    on = st.get("wood", 0.0) >= 0.5
+    for slot, orig, new in WOOD[name]:
+        want = new if on else orig
+        if slot.material is not want:
+            slot.material = want
+
+
+for aname, rig in rigs.items():
+    if any(fr["actors"].get(aname, {}).get("wood", 0) > 0 for fr in frames):
+        _wood_kit(aname, rig)
+
 
 # cooties bug kit (baked "bug" 0..3): green spots climb the body (0-1), antennae pop out (2), wings flap (3)
 BUGS = {}
@@ -650,6 +707,8 @@ def _apply_frame(scn, *_):
             _bug_update(name, st, vis, t_now)
         if name in NOSES:
             _nose_update(name, st, vis)
+        if name in WOOD:
+            _wood_update(name, st)
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03

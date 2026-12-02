@@ -665,6 +665,8 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["girth"] = round(g, 4)
+                if getattr(a, "wood_keys", None):                     # 1 = wooden (plan_story wood)
+                    fr["actors"][a.name]["wood"] = max([v for (t0, v, _d) in a.wood_keys if t0 <= t] or [0.0])
                 if getattr(a, "nose_keys", None):                     # nose length in studs (plan_story nose)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.nose_keys):

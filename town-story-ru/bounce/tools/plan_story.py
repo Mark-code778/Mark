@@ -390,6 +390,14 @@ def nose_to(a, t, length, dur=0.3):
     a.nose_keys.append((t, max(0.0, min(14.0, float(length))), dur))
 
 
+def wood_to(a, t):
+    """Turn a person into wood from time t on (Russian edition, 2026-12-02): clothes, skin and hair become carved
+    wood, the face stays. Rendered by blender_render (WOOD)."""
+    if not hasattr(a, "wood_keys"):
+        a.wood_keys = [(0.0, getattr(a, "wood_start", 0.0), 0.0)]
+    a.wood_keys.append((t, 1.0, 0.0))
+
+
 def _fly_layer(a):
     """Additive root.z layer from a.fly_keys [(t, height, dur)]: eased take-off/landing, a buzz bob in the air."""
     if getattr(a, "_fly_on", False):
@@ -481,6 +489,10 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].bug_start = float(st)
             bug_to(actors[name], 0.0, float(st), 0.0)
+    for name in (b.get("wood") or []):                  # "wood": ["leo"] = already wooden at the start of the beat
+        if name in actors:
+            actors[name].wood_start = 1.0
+            actors[name].wood_keys = [(0.0, 1.0, 0.0)]
     for name, ln in (b.get("nose") or {}).items():       # "nose": {"max": 4} = starts the beat with a 4-stud nose
         if name in actors:
             actors[name].nose_start = float(ln)
@@ -695,6 +707,12 @@ def build_beat(plan, i):
             else:
                 S.effect(t, "sfx", name="boing" if st_ < 3 else "whoosh", gain=0.6)
                 S.effect(t, "sparkle", pos=(px, py, 5.2 if st_ < 3 else 3.5), n=2, area=0.8)
+            reactions.append((t, a))
+        elif verb == "wood":                         # {"do": "wood"}: becomes wood (sparkle + knock)
+            wood_to(a, t)
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            S.effect(t, "sparkle", pos=(px, py, 3.0), n=6, area=1.4)
+            S.effect(t, "sfx", name=d.get("sfx", "thud"), gain=0.6)
             reactions.append((t, a))
         elif verb == "nose":                         # {"to": 4 (studs), "dur": 0.3}: the nose grows / shrinks
             ln = float(d.get("to", 2))

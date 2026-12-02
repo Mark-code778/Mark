@@ -115,6 +115,13 @@ for k, w in enumerate(words):
     text = w.strip('".,!?;:¿¡«»„“”').lower()
     if text:
         caps.append([t0, t1, text, "word"])
+if os.path.exists(os.path.join(clip, "plan.json")):    # on-screen titles per beat (Russian edition 2026-12-02):
+    import plan_story                                  # "overlay": [{"text": "ПОНЕДЕЛЬНИК", "style": "title"}]
+    _pl = plan_story.Plan(clip)
+    for _b in _pl.p["beats"]:
+        for ov in _b.get("overlay", []):
+            caps.append([_b["_t0"] + ov.get("from", 0.0), _b["_t1"] if ov.get("to") is None else _b["_t0"] + ov["to"],
+                         ov["text"], ov.get("style", "title")])
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 

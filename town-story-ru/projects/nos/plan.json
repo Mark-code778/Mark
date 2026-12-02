@@ -768,16 +768,10 @@
      "az": -45
     }
    ],
-   "signs": [
+   "overlay": [
     {
      "text": "ПОНЕДЕЛЬНИК",
-     "pos": [
-      0,
-      -2.5,
-      7.4
-     ],
-     "show": 0,
-     "size": 1.0
+     "style": "title"
     }
    ],
    "life": [
@@ -851,16 +845,10 @@
      0.7
     ]
    ],
-   "signs": [
+   "overlay": [
     {
      "text": "ВТОРНИК",
-     "pos": [
-      6,
-      4,
-      8.0
-     ],
-     "show": 0,
-     "size": 1.0
+     "style": "title"
     }
    ],
    "life": [
@@ -929,16 +917,10 @@
      "at": "w5"
     }
    ],
-   "signs": [
+   "overlay": [
     {
      "text": "СРЕДА",
-     "pos": [
-      0,
-      3,
-      8.2
-     ],
-     "show": 0,
-     "size": 1.0
+     "style": "title"
     }
    ],
    "life": [

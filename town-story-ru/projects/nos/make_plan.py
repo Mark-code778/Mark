@@ -77,7 +77,7 @@ beats = [
           {"who": "max", "do": "face", "face": "blank", "at": "w4"}],
       shots=[{"at": 0, "on": "max", "size": "wide", "az": 0}, {"at": "w3", "on": "max", "size": "close", "az": 15},
              {"at": "w5", "on": "max", "size": "medium", "az": -35}],
-      signs=[{"text": "ПОНЕДЕЛЬНИК", "pos": [0, -2.5, 7.4], "show": 0, "size": 1.0}], life=[0, 0]),
+      overlay=[{"text": "ПОНЕДЕЛЬНИК", "style": "title"}], life=[0, 0]),
  # 9 Tuesday: knocked the lamp over
  dict(n=6, set="classroom", place={"max": [8.0, 5.6, 0], "uchitel": [3.0, 1.0, -40]}, nose={"max": 6.0},
       do=[{"who": "max", "do": "turn", "yaw": -90, "at": "w2"},
@@ -86,13 +86,13 @@ beats = [
       props=[{"prop": "lamp", "name": "lamp", "pos": [14.4, 5.6, 2.88], "hide": "w2+0.3"},
              {"prop": "lamp_broken", "name": "lamp_broken", "pos": [14.0, 5.4, 2.88], "show": "w2+0.3"}],
       sfx=[["thud", "w2+0.3", 0.7]],
-      signs=[{"text": "ВТОРНИК", "pos": [6, 4, 8.0], "show": 0, "size": 1.0}], life=[0, 0]),
+      overlay=[{"text": "ВТОРНИК", "style": "title"}], life=[0, 0]),
  # 10 Wednesday: three centimetres to the floor
  dict(n=9, set="classroom", place={"max": [1.8, 3.0, 40], "leo": [-3.4, 3.0, -40]}, nose={"max": 4.6},
       do=[{"who": "max", "do": "pose", "pose": BOW, "keep": True, "at": 0},
           {"who": "max", "do": "face", "face": "terror", "at": "w2"},
           {"who": "leo", "do": "shock", "at": "w5"}],
-      signs=[{"text": "СРЕДА", "pos": [0, 3, 8.2], "show": 0, "size": 1.0}], life=[0, 0]),
+      overlay=[{"text": "СРЕДА", "style": "title"}], life=[0, 0]),
  # 11 the only way out: tell your scariest truth (teacher at the board)
  dict(n=11, set="classroom", place={"uchitel": [-4.5, -11.2, 0], "max": [1.8, 3.0, 40], "leo": [-3.4, 3.0, -40]},
       nose={"max": 4.6},

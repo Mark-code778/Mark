@@ -264,24 +264,56 @@ def _wood_mat(name, c1="#c7894e", c2="#9a6232"):
     return m
 
 
+def _woodify(orig):
+    """A copy of a body / head / hair material that keeps its own colours (clothes, skin, hair, the face decal) but
+    looks carved from wood: wood grain multiplied over the colours, a carved bump, a satin varnish (user 2026-12-02:
+    "he stays the same, he just looks like a person made of wood")."""
+    new = orig.copy()
+    nt = new.node_tree
+    b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if b is None:
+        return new
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.inputs["Scale"].default_value = 2.4
+    wv.inputs["Distortion"].default_value = 7.0
+    wv.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (0.62, 0.42, 0.24, 1)          # dark grain
+    ramp.color_ramp.elements[1].color = (1.0, 0.9, 0.76, 1)            # light wood
+    nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs[0].default_value = 0.85
+    src = next((l.from_socket for l in nt.links if l.to_socket == b.inputs["Base Color"]), None)
+    if src is not None:
+        nt.links.new(src, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    nt.links.new(ramp.outputs["Color"], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.35
+    nt.links.new(wv.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Roughness"].default_value = 0.42                           # varnished
+    return new
+
+
 def _wood_kit(aname, rig):
-    wood = _wood_mat("wood_" + aname)
-    swaps = []
+    swaps, made = [], {}
     for ob in rig["collection"].objects:
         if ob.type != "MESH" or "_nose" in ob.name or not ob.material_slots:
             continue
         for slot in ob.material_slots:
             orig = slot.material
-            if orig is None:
+            if orig is None or not orig.use_nodes:
                 continue
-            new = wood
-            if orig.node_tree and any(n.type == "MIX" for n in orig.node_tree.nodes) and \
-                    any(n.type == "TEX_IMAGE" and n.extension == "CLIP" for n in orig.node_tree.nodes):
-                new = orig.copy()                                       # head: wood colour under the face
-                for n in new.node_tree.nodes:
-                    if n.type == "MIX":
-                        n.inputs[6].default_value = (0.45, 0.2, 0.07, 1)
-            swaps.append((slot, orig, new))
+            if orig.name not in made:
+                made[orig.name] = _woodify(orig)
+            swaps.append((slot, orig, made[orig.name]))
     WOOD[aname] = swaps
 
 

@@ -1,0 +1,2948 @@
+{
+ "cast": {
+  "leo": "remy",
+  "maks": "red_mladshiy",
+  "mama": "mom",
+  "mer": "mayor_ru",
+  "babushka": "grandma",
+  "storozh": "dad_rain",
+  "zoe": "zoe",
+  "nora": "nora",
+  "kai": "kai",
+  "rosa": "rosa",
+  "novaya": "klass_girl",
+  "jeks": "klass_boy",
+  "sosed": "papa_ru",
+  "uchitel": "teacher"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "В этом городе над головой у каждого светится число.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -4.5,
+     0.5,
+     15
+    ],
+    "kai": [
+     0.0,
+     0.0,
+     0
+    ],
+    "rosa": [
+     4.5,
+     0.5,
+     -15
+    ],
+    "zoe": [
+     -12,
+     -3.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "run",
+     "to": [
+      12,
+      -3.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "happy",
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "12",
+     "over": "nora",
+     "z": 6.25,
+     "show": "w2",
+     "quiet": false
+    },
+    {
+     "text": "57",
+     "over": "kai",
+     "z": 6.25,
+     "show": "w4",
+     "quiet": false
+    },
+    {
+     "text": "8",
+     "over": "rosa",
+     "z": 7.05,
+     "show": "w6",
+     "quiet": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nora",
+      "kai",
+      "rosa"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "kai",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "Оно показывает, сколько людей тебя любит.",
+   "set": "school_front",
+   "place": {
+    "kai": [
+     -1.3,
+     0.5,
+     -60
+    ],
+    "rosa": [
+     1.3,
+     0.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "hug",
+     "to": "rosa",
+     "at": "w1"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "8",
+     "over": "rosa",
+     "z": 7.05,
+     "show": 0,
+     "quiet": true,
+     "hide": "w4"
+    },
+    {
+     "text": "9",
+     "over": "rosa",
+     "z": 7.05,
+     "show": "w4",
+     "quiet": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kai",
+      "rosa"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "rosa",
+     "size": "medium",
+     "az": -20
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "У нашего мэра три тысячи, и он носит его как корону.",
+   "set": "town_hall",
+   "place": {
+    "mer": [
+     0,
+     -2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mer",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mer",
+     "do": "wave",
+     "at": "w3"
+    },
+    {
+     "who": "mer",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w8"
+    }
+   ],
+   "signs": [
+    {
+     "text": "3000",
+     "over": "mer",
+     "z": 7.5,
+     "show": 0,
+     "quiet": true,
+     "size": 1.15
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mer",
+     "size": "wide",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "mer",
+     "size": "medium",
+     "az": 15
+    },
+    {
+     "at": "w8",
+     "on": "mer",
+     "size": "close",
+     "az": -10
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "У бабушки с пятого этажа сорок, и все сорок кошки.",
+   "set": "driveway",
+   "place": {
+    "babushka": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "c0",
+     "style": "cat:ginger",
+     "at": [
+      -0.8,
+      4.6,
+      -40
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c1",
+     "style": "cat:grey",
+     "at": [
+      -4.8,
+      3.0,
+      -15
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c2",
+     "style": "cat:black",
+     "at": [
+      -7.1,
+      0.6,
+      20
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c3",
+     "style": "cat:white",
+     "at": [
+      6.1,
+      2.0,
+      -15
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c4",
+     "style": "cat:calico",
+     "at": [
+      -8.4,
+      -0.5,
+      20
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c5",
+     "style": "cat:ginger",
+     "at": [
+      6.6,
+      -1.6,
+      35
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c6",
+     "style": "cat:grey",
+     "at": [
+      -3.5,
+      -0.1,
+      0
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c7",
+     "style": "cat:black",
+     "at": [
+      6.3,
+      4.6,
+      -40
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c8",
+     "style": "cat:white",
+     "at": [
+      -3.1,
+      3.5,
+      0
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c9",
+     "style": "cat:calico",
+     "at": [
+      9.3,
+      4.7,
+      -15
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c10",
+     "style": "cat:ginger",
+     "at": [
+      2.6,
+      4.5,
+      35
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c11",
+     "style": "cat:grey",
+     "at": [
+      8.2,
+      0.1,
+      35
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c12",
+     "style": "cat:black",
+     "at": [
+      7.8,
+      5.4,
+      -15
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c13",
+     "style": "cat:white",
+     "at": [
+      -7.5,
+      3.5,
+      -15
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c14",
+     "style": "cat:calico",
+     "at": [
+      4.3,
+      -0.7,
+      0
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c15",
+     "style": "cat:ginger",
+     "at": [
+      8.7,
+      3.0,
+      -15
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c16",
+     "style": "cat:grey",
+     "at": [
+      -8.4,
+      1.8,
+      -15
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c17",
+     "style": "cat:black",
+     "at": [
+      6.7,
+      0.3,
+      -40
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c18",
+     "style": "cat:white",
+     "at": [
+      3.2,
+      1.2,
+      35
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c19",
+     "style": "cat:calico",
+     "at": [
+      -5.7,
+      4.8,
+      20
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c20",
+     "style": "cat:ginger",
+     "at": [
+      -0.3,
+      3.1,
+      -15
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "c21",
+     "style": "cat:grey",
+     "at": [
+      -3.9,
+      1.6,
+      -15
+     ],
+     "scale": 0.5
+    }
+   ],
+   "do": [
+    {
+     "who": "babushka",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "babushka",
+     "do": "wave",
+     "at": "w6"
+    }
+   ],
+   "signs": [
+    {
+     "text": "40",
+     "over": "babushka",
+     "z": 6.75,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "babushka",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "babushka",
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "babushka",
+     "size": "medium",
+     "az": -25,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "А у сторожа на стройке ноль. Его никто не видит. Он стал прозрачным, как стекло.",
+   "set": "stroyka",
+   "place": {
+    "storozh": [
+     6.0,
+     -1.5,
+     -10
+    ]
+   },
+   "ghost": {
+    "storozh": 0.62
+   },
+   "do": [
+    {
+     "who": "storozh",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "storozh",
+     "do": "wave",
+     "at": "w6"
+    }
+   ],
+   "signs": [
+    {
+     "text": "0",
+     "over": "storozh",
+     "z": 7.25,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "storozh",
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "storozh",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w10",
+     "on": "storozh",
+     "size": "close",
+     "az": 15
+    }
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "Если твоё число погаснет, ты исчезнешь.",
+   "set": "stroyka",
+   "place": {
+    "storozh": [
+     6.0,
+     -1.5,
+     -10
+    ]
+   },
+   "ghost": {
+    "storozh": 0.62
+   },
+   "do": [
+    {
+     "who": "storozh",
+     "do": "ghost",
+     "to": 1.0,
+     "dur": 0.9,
+     "at": "w4"
+    }
+   ],
+   "signs": [
+    {
+     "text": "0",
+     "over": "storozh",
+     "z": 7.25,
+     "show": 0,
+     "quiet": true,
+     "hide": "w4+0.4",
+     "blink": [
+      "w1",
+      "w4"
+     ],
+     "period": 0.45
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "storozh",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Меня зовут Лео, и у меня двести.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "leo",
+     "z": 6.25,
+     "show": "w5",
+     "quiet": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "leo",
+     "size": "close",
+     "az": 10
+    }
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "Я самый популярный в школе. Я здороваюсь со всеми, и все здороваются со мной.",
+   "set": "school_hall",
+   "place": {
+    "leo": [
+     -9,
+     0.5,
+     -90
+    ],
+    "nora": [
+     -3,
+     -4.0,
+     20
+    ],
+    "kai": [
+     2,
+     3.6,
+     160
+    ],
+    "rosa": [
+     6,
+     -4.0,
+     -20
+    ],
+    "zoe": [
+     10,
+     3.6,
+     200
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      6,
+      0.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "wave",
+     "at": "w5"
+    },
+    {
+     "who": "kai",
+     "do": "wave",
+     "at": "w7"
+    },
+    {
+     "who": "rosa",
+     "do": "wave",
+     "at": "w9"
+    },
+    {
+     "who": "zoe",
+     "do": "wave",
+     "at": "w11"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": -60,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "nora",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": "medium",
+     "az": -50,
+     "follow": true
+    },
+    {
+     "at": "w11",
+     "on": "zoe",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "А у моего младшего брата Макса над головой горит единица. Одна.",
+   "set": "school_hall",
+   "place": {
+    "maks": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": "w7",
+     "quiet": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w10",
+     "on": "maks",
+     "size": "close",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "Он обедает один.",
+   "set": "cafeteria",
+   "place": {
+    "maks": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "hold",
+     "item": "pizza_slice",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "eat",
+     "item": "pizza_slice",
+     "at": 0.1
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "medium",
+     "az": 15
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "Он сидит на перемене один.",
+   "set": "park",
+   "place": {
+    "maks": [
+     -6.0,
+     -4.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "sit",
+     "on": "bench2",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 4.6,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    3,
+    2
+   ]
+  },
+  {
+   "text": "И каждый вечер он молча смотрит на свою единицу в окне.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "maks": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "look",
+     "nod": -18,
+     "at": "w6"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "maks",
+     "size": "close",
+     "az": 20
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Мама говорит: «Помоги брату. Ты же у нас звезда». И я решил помочь.",
+   "set": "dining_room",
+   "place": {
+    "mama": [
+     2.2,
+     2.0,
+     50
+    ],
+    "leo": [
+     -2.2,
+     2.0,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "mama",
+     "do": "face",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "mama",
+     "do": "point",
+     "xy": [
+      -2.2,
+      2.0
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "smug",
+     "at": "w7"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w10"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mama",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "mama",
+     "size": "close",
+     "az": 0
+    },
+    {
+     "at": "w9",
+     "on": "leo",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Я привёл его на день рождения к Зое.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     10,
+     3.0,
+     90
+    ],
+    "maks": [
+     12,
+     3.0,
+     90
+    ],
+    "zoe": [
+     0,
+     2.5,
+     0
+    ],
+    "nora": [
+     -4,
+     2.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      4.5,
+      3.0
+     ],
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "walk",
+     "to": [
+      6.8,
+      3.0
+     ],
+     "at": 0.3
+    },
+    {
+     "who": "zoe",
+     "do": "wave",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "pos": [
+      -1.0,
+      -6.0,
+      3.55
+     ],
+     "size": [
+      1.6,
+      1.6,
+      1.1
+     ],
+     "color": "#f9a8d4",
+     "name": "торт"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": -60,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "zoe",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Он весь праздник просидел под столом с тортом.",
+   "set": "dining_room",
+   "place": {
+    "maks": [
+     0.0,
+     -6.0,
+     0
+    ],
+    "zoe": [
+     -4,
+     -1.2,
+     0
+    ],
+    "nora": [
+     3.5,
+     -1.2,
+     0
+    ]
+   },
+   "seated": {
+    "maks": "floor"
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "pos": [
+      1.4,
+      -4.6,
+      0.0
+     ],
+     "size": [
+      1.4,
+      1.4,
+      1.0
+     ],
+     "color": "#f9a8d4",
+     "name": "торт"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 4.2,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "maks",
+      "prop:торт"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "ground"
+    },
+    {
+     "at": "w4",
+     "on": "maks",
+     "size": "medium",
+     "az": 20,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Я записал его в футбол.",
+   "set": "park",
+   "place": {
+    "leo": [
+     -2.0,
+     1.5,
+     -30
+    ],
+    "maks": [
+     1.5,
+     1.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      8,
+      6
+     ],
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "name": "мяч",
+     "pos": [
+      0,
+      4.0,
+      0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "maks"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "Мяч ни разу его не коснулся, зато он трижды коснулся его головы.",
+   "set": "park",
+   "place": {
+    "maks": [
+     0.0,
+     1.0,
+     0
+    ],
+    "kai": [
+     -9.0,
+     1.0,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "look",
+     "nod": 25,
+     "at": "w8+0.05"
+    },
+    {
+     "who": "maks",
+     "do": "look",
+     "nod": 25,
+     "at": "w9+0.05"
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "dizzy",
+     "at": "w9+0.1"
+    },
+    {
+     "who": "maks",
+     "do": "fall_back",
+     "at": "w11+0.05"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "name": "мяч",
+     "pos": [
+      -8.0,
+      1.0,
+      0.0
+     ],
+     "path": [
+      [
+       0,
+       -8.0,
+       1.0,
+       0,
+       0.0
+      ],
+      [
+       "w1",
+       -2.0,
+       2.6,
+       0,
+       0.0
+      ],
+      [
+       "w3",
+       6.0,
+       3.6,
+       0,
+       0.0
+      ],
+      [
+       "w7+0.2",
+       -6.0,
+       1.0,
+       0,
+       0.0
+      ],
+      [
+       "w8",
+       -0.3,
+       1.0,
+       0,
+       3.6
+      ],
+      [
+       "w8+0.35",
+       -2.5,
+       1.0,
+       0,
+       5.0
+      ],
+      [
+       "w9",
+       -0.3,
+       1.0,
+       0,
+       3.6
+      ],
+      [
+       "w9+0.35",
+       -2.6,
+       1.0,
+       0,
+       5.2
+      ],
+      [
+       "w11",
+       -0.3,
+       1.0,
+       0,
+       3.6
+      ],
+      [
+       "w11+0.5",
+       -4.0,
+       0.0,
+       0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w8",
+     0.7
+    ],
+    [
+     "thud",
+     "w9",
+     0.7
+    ],
+    [
+     "thud",
+     "w11",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "maks",
+      "kai"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "maks",
+     "size": "medium",
+     "az": -25
+    },
+    {
+     "at": "w10",
+     "on": "maks",
+     "size": "medium",
+     "az": 30
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "Я познакомил его с новенькой. Он спрятался за мою спину и не вылезал до вечера.",
+   "set": "school_hall",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     -30
+    ],
+    "maks": [
+     3.4,
+     0.8,
+     -20
+    ],
+    "novaya": [
+     -4.0,
+     1.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "novaya",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      -4.0,
+      1.5
+     ],
+     "face": "happy",
+     "at": "w3"
+    },
+    {
+     "who": "maks",
+     "do": "walk",
+     "to": [
+      1.8,
+      -2.6
+     ],
+     "at": "w6"
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": "w10"
+    },
+    {
+     "who": "novaya",
+     "do": "face",
+     "face": "sus",
+     "at": "w11"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "novaya"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "medium",
+     "az": -35
+    },
+    {
+     "at": "w10",
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "А Джекс, у которого над головой сто пятьдесят, смеялся громче всех: «У твоего брата единица. Скоро будет ноль».",
+   "set": "school_hall",
+   "place": {
+    "jeks": [
+     3.0,
+     1.0,
+     40
+    ],
+    "leo": [
+     -2.4,
+     0.5,
+     -30
+    ],
+    "maks": [
+     -5.2,
+     0.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "jeks",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "jeks",
+     "do": "point",
+     "xy": [
+      -4.4,
+      0.5
+     ],
+     "face": "joy",
+     "at": "w9"
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": "w12"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "angry",
+     "at": "w15"
+    }
+   ],
+   "signs": [
+    {
+     "text": "150",
+     "over": "jeks",
+     "z": 6.25,
+     "show": "w3",
+     "quiet": true
+    },
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jeks",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "jeks",
+     "size": "close",
+     "az": 10
+    },
+    {
+     "at": "w12",
+     "on": "maks",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w15",
+     "on": "jeks",
+     "size": "medium",
+     "az": -15
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "И я испугался. Потому что в тот вечер единица Макса замигала.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "leo": [
+     -2.6,
+     1.0,
+     -30
+    ],
+    "maks": [
+     2.0,
+     0.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true,
+     "blink": [
+      "w6"
+     ],
+     "period": 0.6
+    },
+    {
+     "text": "200",
+     "over": "leo",
+     "z": 6.25,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Я стал таскать его ещё больше. Кружки, праздники, компании.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -8,
+     0.5,
+     -90
+    ],
+    "maks": [
+     -10,
+     2.6,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      6,
+      0.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "walk",
+     "to": [
+      4,
+      2.6
+     ],
+     "at": 0.15
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "pain",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": -55,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "on": "maks",
+     "size": "medium",
+     "az": -50,
+     "follow": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Я был так занят, что забыл забрать его из школы.",
+   "set": "school_front",
+   "place": {
+    "maks": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "look",
+     "turn": 30,
+     "at": "w5"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Забыл его день рождения.",
+   "set": "dining_room",
+   "place": {
+    "maks": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "teary",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "pos": [
+      0.0,
+      -6.0,
+      3.55
+     ],
+     "size": [
+      1.6,
+      1.6,
+      1.1
+     ],
+     "color": "#f9a8d4",
+     "name": "торт"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Забыл, что он боится темноты.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "maks": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "terror",
+     "at": 0.1
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "А его единица мигала всё чаще.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "maks": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true,
+     "blink": [
+      0
+     ],
+     "period": 0.32
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "close",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "В пятницу я нашёл его в комнате. Он сидел в темноте и уже начал становиться прозрачным. Сквозь его руку было видно кровать.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "leo": [
+     8.0,
+     2.0,
+     90
+    ],
+    "maks": [
+     -5.9,
+     -3.0,
+     -90
+    ]
+   },
+   "ghost": {
+    "maks": 0.15
+   },
+   "overlay": [
+    {
+     "text": "ПЯТНИЦА",
+     "style": "title",
+     "to": 2.4
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      1.5,
+      1.0
+     ],
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "sit",
+     "on": "bed",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "ghost",
+     "to": 0.5,
+     "dur": 2.0,
+     "at": "w10"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w14"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 4.7,
+     "show": 0,
+     "quiet": true,
+     "blink": [
+      0
+     ],
+     "period": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": -40,
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w13",
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    },
+    {
+     "at": "w16",
+     "on": "maks",
+     "size": "close",
+     "az": -25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "«Макс, тебе не грустно, что у тебя всего один?» Он посмотрел на меня и тихо сказал: «Мне хватало. Пока ты был рядом».",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "leo": [
+     -3.4,
+     -1.0,
+     -60
+    ],
+    "maks": [
+     -5.9,
+     -3.0,
+     -90
+    ]
+   },
+   "ghost": {
+    "maks": 0.5
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "sit",
+     "on": "bed",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "look",
+     "turn": -35,
+     "at": "w10"
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "teary",
+     "at": "w14"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 4.7,
+     "show": 0,
+     "quiet": true,
+     "blink": [
+      0
+     ],
+     "period": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w9",
+     "on": "maks",
+     "size": "medium",
+     "az": -50
+    },
+    {
+     "at": "w14",
+     "on": "maks",
+     "size": "close",
+     "az": 0
+    },
+    {
+     "at": "w18",
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "И тогда я понял. Число показывает не сколько любят тебя. А сколько любишь ты. Его единица это я. И она гасла, потому что я сам его отталкивал.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "leo": [
+     -3.4,
+     -1.0,
+     -60
+    ],
+    "maks": [
+     -5.9,
+     -3.0,
+     -90
+    ]
+   },
+   "ghost": {
+    "maks": 0.5
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "sit",
+     "on": "bed",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "terror",
+     "at": "w14"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "cry",
+     "at": "w20"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 4.7,
+     "show": 0,
+     "quiet": true,
+     "blink": [
+      0
+     ],
+     "period": 0.5
+    },
+    {
+     "text": "200",
+     "over": "leo",
+     "z": 6.25,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "medium",
+     "az": 15
+    },
+    {
+     "at": "w10",
+     "on": "maks",
+     "size": "medium",
+     "az": -50
+    },
+    {
+     "at": "w14",
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w20",
+     "on": "leo",
+     "size": "close",
+     "az": -10
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Я пересчитал свои двести.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "leo": [
+     -3.4,
+     -1.0,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "think",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "leo",
+     "z": 6.25,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Друзья,",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     -2,
+     0.5,
+     20
+    ],
+    "kai": [
+     2,
+     0.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "wave",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "wave",
+     "at": 0.05
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nora",
+      "kai"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "соседи,",
+   "set": "driveway",
+   "place": {
+    "sosed": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sosed",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sosed",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "учителя,",
+   "set": "classroom",
+   "place": {
+    "uchitel": [
+     0,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "uchitel",
+     "do": "wave",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "uchitel",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "даже мэр.",
+   "set": "town_hall",
+   "place": {
+    "mer": [
+     0,
+     -2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mer",
+     "do": "wave",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mer",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    1,
+    1
+   ]
+  },
+  {
+   "text": "Макса среди них не было.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "maks": [
+     -5.9,
+     -3.0,
+     -90
+    ]
+   },
+   "ghost": {
+    "maks": 0.55
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "sit",
+     "on": "bed",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 4.7,
+     "show": 0,
+     "quiet": true,
+     "blink": [
+      0
+     ],
+     "period": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Я обнял его так крепко, как никогда. И сказал то, что должен был сказать давно: «Я люблю тебя, брат».",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "leo": [
+     -2.6,
+     0.5,
+     -60
+    ],
+    "maks": [
+     -0.4,
+     0.5,
+     60
+    ]
+   },
+   "ghost": {
+    "maks": 0.55
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hug",
+     "to": "maks",
+     "at": "w1",
+     "until": "w18"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "cry",
+     "at": "w2"
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "teary",
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": "w15"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true,
+     "blink": [
+      0
+     ],
+     "period": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "maks"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    },
+    {
+     "at": "w12",
+     "on": "maks",
+     "size": "close",
+     "az": 0
+    },
+    {
+     "at": "w15",
+     "on": [
+      "leo",
+      "maks"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Его единица вспыхнула ярче солнца.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "leo": [
+     -2.6,
+     0.5,
+     -60
+    ],
+    "maks": [
+     -0.4,
+     0.5,
+     60
+    ]
+   },
+   "ghost": {
+    "maks": 0.55
+   },
+   "do": [
+    {
+     "who": "maks",
+     "do": "ghost",
+     "to": 0.0,
+     "dur": 0.8,
+     "at": "w2"
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true,
+     "hide": "w2"
+    },
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": "w2",
+     "quiet": false,
+     "size": 1.6,
+     "fill": "#ffcc33"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w2",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "maks",
+     "size": "close",
+     "az": 10
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "А над моей головой загорелось: двести один.",
+   "set": "bedroom",
+   "look": "night",
+   "place": {
+    "leo": [
+     -2.6,
+     0.5,
+     -60
+    ],
+    "maks": [
+     -0.4,
+     0.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "look",
+     "nod": -20,
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    }
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "leo",
+     "z": 6.25,
+     "show": 0,
+     "quiet": true,
+     "hide": "w5"
+    },
+    {
+     "text": "201",
+     "over": "leo",
+     "z": 6.25,
+     "show": "w5",
+     "quiet": false
+    },
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true,
+     "size": 1.6,
+     "fill": "#ffcc33"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w5",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 50
+    },
+    {
+     "at": "w5",
+     "on": "leo",
+     "size": "close",
+     "az": 50
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "В этом городе над головой у каждого светится число. Теперь я знаю, что оно значит.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -1.9,
+     0.5,
+     10
+    ],
+    "maks": [
+     1.9,
+     0.5,
+     -10
+    ],
+    "nora": [
+     -7,
+     2.5,
+     20
+    ],
+    "rosa": [
+     7,
+     2.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "maks",
+     "do": "wave",
+     "at": "w10"
+    }
+   ],
+   "signs": [
+    {
+     "text": "201",
+     "over": "leo",
+     "z": 6.25,
+     "show": 0,
+     "quiet": true
+    },
+    {
+     "text": "1",
+     "over": "maks",
+     "z": 5.35,
+     "show": 0,
+     "quiet": true
+    },
+    {
+     "text": "12",
+     "over": "nora",
+     "z": 6.25,
+     "show": 0,
+     "quiet": true
+    },
+    {
+     "text": "9",
+     "over": "rosa",
+     "z": 7.05,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "maks",
+      "nora",
+      "rosa"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "maks",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w9",
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    1,
+    0
+   ]
+  },
+  {
+   "text": "А сколько горит над тобой? Пиши в комментариях.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      0,
+      12
+     ],
+     "face": "smug",
+     "at": "w1"
+    }
+   ],
+   "signs": [
+    {
+     "text": "201",
+     "over": "leo",
+     "z": 6.25,
+     "show": 0,
+     "quiet": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    }
+   ],
+   "life": [
+    1,
+    0
+   ]
+  }
+ ]
+}

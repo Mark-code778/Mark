@@ -497,6 +497,12 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].bug_start = float(st)
             bug_to(actors[name], 0.0, float(st), 0.0)
+    for name, on in (b.get("seated") or {}).items():   # "seated": {"maks": "floor" | "bed" | "chair2"}: sitting from
+        if name in actors:                               # frame 1 (the sit-down happens before the beat starts)
+            st_ = dict(h=0.0) if on == "floor" else propinfo.seat(b.get("set", "baseplate"), on, S.props)
+            st_["box"] = False
+            done = SI.sit(actors[name], -1.5, seat=st_, scene=S)
+            SI.sit_idle(actors[name], max(0.0, done), S.duration)
     for name, g in (b.get("ghost") or {}).items():       # "ghost": {"storozh": 0.6} = already see-through
         if name in actors:
             actors[name].ghost_start = float(g)

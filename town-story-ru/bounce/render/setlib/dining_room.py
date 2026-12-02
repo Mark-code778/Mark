@@ -50,25 +50,25 @@ def build(rng, lk):
     # dinner table along x behind the actors
     T = Batch("table")
     wood = mat("table_wood", "#6e3b1f", 0.5)
-    T.box((0, -6.0, 2.8), (20.0, 5.0, 0.4), wood)
+    T.box((0, -6.0, 3.25), (20.0, 5.0, 0.4), wood)
     for x in (-9.3, 9.3):
         for y in (-8.0, -4.0):
-            T.box((x, y, 1.3), (0.5, 0.5, 2.6), wood)
-    T.box((0, -6.0, 3.02), (20.4, 5.4, 0.06), mat("tablecloth", "#e98a2e", 0.8))
-    T.box((0, -6.0, 3.06), (20.6, 1.4, 0.04), mat("runner", "#7a2e1d", 0.8))
+            T.box((x, y, 1.525), (0.5, 0.5, 3.05), wood)   # +0.45: a small kid fits under it
+    T.box((0, -6.0, 3.47), (20.4, 5.4, 0.06), mat("tablecloth", "#e98a2e", 0.8))
+    T.box((0, -6.0, 3.51), (20.6, 1.4, 0.04), mat("runner", "#7a2e1d", 0.8))
     plate, gold = mat("plate", "#fbfbf8", 0.3), mat("gold", "#d4a017", 0.3)
     for x in range(-8, 9, 4):
         for y in (-7.8, -4.2):
-            T.cone((x, y, 3.06), 0.75, 0.75, 0.06, plate, sides=16)
+            T.cone((x, y, 3.51), 0.75, 0.75, 0.06, plate, sides=16)
     ham, glaze = mat("ham", "#c9625a", 0.5), mat("ham_glaze", "#a8452e", 0.5)
-    T.cone((0, -6.0, 3.06), 1.4, 1.4, 0.08, gold, sides=20)                  # the ham (the last line)
-    T.cone((0, -6.0, 3.12), 1.1, 0.7, 1.1, ham, sides=12)
-    T.cone((0, -6.0, 4.2), 0.7, 0.2, 0.35, glaze, sides=12)
+    T.cone((0, -6.0, 3.51), 1.4, 1.4, 0.08, gold, sides=20)                  # the ham (the last line)
+    T.cone((0, -6.0, 3.57), 1.1, 0.7, 1.1, ham, sides=12)
+    T.cone((0, -6.0, 4.65), 0.7, 0.2, 0.35, glaze, sides=12)
     for x, c in ((-5.0, "#d97b29"), (5.0, "#7b3f1c"), (-2.5, "#f1c27d"), (2.6, "#7cb342")):   # pies, dishes
-        T.cone((x, -6.0, 3.06), 0.9, 0.9, 0.35, mat("dish%d" % int(x * 10), c, 0.5), sides=16)
+        T.cone((x, -6.0, 3.51), 0.9, 0.9, 0.35, mat("dish%d" % int(x * 10), c, 0.5), sides=16)
     for x in (-7.5, 7.5):                                                    # candles
-        T.box((x, -6.0, 3.6), (0.25, 0.25, 1.1), mat("candle", "#fff3e0", 0.5))
-        T.box((x, -6.0, 4.25), (0.15, 0.15, 0.25), emit_mat("flame", "#ffb347", 6.0))
+        T.box((x, -6.0, 4.05), (0.25, 0.25, 1.1), mat("candle", "#fff3e0", 0.5))
+        T.box((x, -6.0, 4.70), (0.15, 0.15, 0.25), emit_mat("flame", "#ffb347", 6.0))
     for x in range(-8, 9, 4):                                                # chairs on the far side
         T.box((x, -10.0, 1.4), (1.8, 1.8, 0.3), wood)
         T.box((x, -10.85, 2.8), (1.8, 0.3, 2.8), wood)

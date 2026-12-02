@@ -390,6 +390,14 @@ def nose_to(a, t, length, dur=0.3):
     a.nose_keys.append((t, max(0.0, min(14.0, float(length))), dur))
 
 
+def ghost_to(a, t, g, dur=1.0):
+    """See-through (Russian edition, 2026-12-02): g 0 = solid, 0.6 = like glass, 1 = gone. Rendered by WOOD-style
+    material copies whose alpha follows the baked "ghost"."""
+    if not hasattr(a, "ghost_keys"):
+        a.ghost_keys = [(0.0, getattr(a, "ghost_start", 0.0), 0.0)]
+    a.ghost_keys.append((t, max(0.0, min(1.0, float(g))), dur))
+
+
 def wood_to(a, t):
     """Turn a person into wood from time t on (Russian edition, 2026-12-02): clothes, skin and hair become carved
     wood, the face stays. Rendered by blender_render (WOOD)."""
@@ -489,6 +497,10 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].bug_start = float(st)
             bug_to(actors[name], 0.0, float(st), 0.0)
+    for name, g in (b.get("ghost") or {}).items():       # "ghost": {"storozh": 0.6} = already see-through
+        if name in actors:
+            actors[name].ghost_start = float(g)
+            actors[name].ghost_keys = [(0.0, float(g), 0.0)]
     for name in (b.get("wood") or []):                  # "wood": ["leo"] = already wooden at the start of the beat
         if name in actors:
             actors[name].wood_start = 1.0
@@ -708,6 +720,11 @@ def build_beat(plan, i):
                 S.effect(t, "sfx", name="boing" if st_ < 3 else "whoosh", gain=0.6)
                 S.effect(t, "sparkle", pos=(px, py, 5.2 if st_ < 3 else 3.5), n=2, area=0.8)
             reactions.append((t, a))
+        elif verb == "ghost":                        # {"to": 0.6, "dur": 1.5}: fades see-through (0 = solid again)
+            ghost_to(a, t, d.get("to", 0.6), d.get("dur", 1.2))
+            if d.get("to", 0.6) < 0.05:
+                px, py = a.value("root.x", t), a.value("root.y", t)
+                S.effect(t, "sparkle", pos=(px, py, 3.0), n=5, area=1.2)
         elif verb == "wood":                         # {"do": "wood"}: becomes wood (sparkle + knock)
             wood_to(a, t)
             px, py = a.value("root.x", t), a.value("root.y", t)
@@ -839,9 +856,21 @@ def build_beat(plan, i):
         vis = [[0.0, show <= 0.0]] + ([[show, True]] if show > 0 else [])
         if "hide" in sg:
             vis.append([at(sg["hide"]), False])
+        if sg.get("blink"):                          # "blink": ["w3", "w9"] (or [t0]) + "period": 0.5 s -> flickers
+            b0 = at(sg["blink"][0])
+            b1 = at(sg["blink"][1]) if len(sg["blink"]) > 1 else dur
+            per, on = float(sg.get("period", 0.5)), True
+            tt = b0
+            while tt < b1:
+                on = not on
+                vis.append([tt, on])
+                tt += per * (0.35 if not on else 0.65)
+            vis.append([b1, True])
+            vis.sort(key=lambda v: v[0])
         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                             size=sg.get("size", 1.0), name="sign"))
-        S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
+        if not sg.get("quiet"):
+            S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
     for pr in b.get("props", []):
         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
             if pr.get("on"):

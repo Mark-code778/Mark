@@ -331,6 +331,68 @@ for aname, rig in rigs.items():
     if any(fr["actors"].get(aname, {}).get("wood", 0) > 0 for fr in frames):
         _wood_kit(aname, rig)
 
+# see-through people (baked "ghost" 0..1): every material gets an alpha-blended copy whose alpha follows the bake
+GHOST = {}
+
+
+def _ghostify(orig):
+    new = orig.copy()
+    try:
+        new.surface_render_method = "BLENDED"
+    except Exception:
+        new.blend_method = "BLEND"
+    try:
+        new.use_transparency_overlap = False
+    except Exception:
+        pass
+    b = next((n for n in new.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if b is not None:
+        e = b.inputs.get("Emission Color") or b.inputs.get("Emission")
+        if e is not None:
+            try:
+                e.default_value = (0.55, 0.75, 1.0, 1.0)                    # a faint cold glass glow
+                b.inputs["Emission Strength"].default_value = 0.15
+            except Exception:
+                pass
+    return new, b
+
+
+def _ghost_kit(aname, rig):
+    swaps, made = [], {}
+    for ob in rig["collection"].objects:
+        if ob.type != "MESH" or not ob.material_slots:
+            continue
+        ob.visible_shadow = True
+        for slot in ob.material_slots:
+            orig = slot.material
+            if orig is None or not orig.use_nodes:
+                continue
+            if orig.name not in made:
+                made[orig.name] = _ghostify(orig)
+            swaps.append((slot, orig, made[orig.name], ob))
+    GHOST[aname] = swaps
+
+
+def _ghost_update(name, st):
+    g = st.get("ghost", 0.0)
+    for slot, orig, (new, b), ob in GHOST[name]:
+        if g <= 0.01:
+            if slot.material is not orig:
+                slot.material = orig
+            ob.visible_shadow = True
+            continue
+        if slot.material is not new:
+            slot.material = new
+        if b is not None:
+            b.inputs["Alpha"].default_value = max(0.0, 1.0 - g)
+        ob.visible_shadow = g < 0.5
+        ob.hide_render = ob.hide_render or g >= 0.99
+
+
+for aname, rig in rigs.items():
+    if any(fr["actors"].get(aname, {}).get("ghost", 0) > 0 for fr in frames):
+        _ghost_kit(aname, rig)
+
 
 # cooties bug kit (baked "bug" 0..3): green spots climb the body (0-1), antennae pop out (2), wings flap (3)
 BUGS = {}
@@ -743,6 +805,8 @@ def _apply_frame(scn, *_):
             _nose_update(name, st, vis)
         if name in WOOD:
             _wood_update(name, st)
+        if name in GHOST:
+            _ghost_update(name, st)
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03

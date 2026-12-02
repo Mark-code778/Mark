@@ -16,7 +16,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -143,6 +143,33 @@ def dog(k, coat="#c58a50"):
     k.box((1.2, 0.2, 0.25), (0, 1.0, 2.0), "#ef4444", bevel=0.06)                          # collar
 
 
+CAT_COATS = {"ginger": ("#f2994a", "#fde3c4"), "grey": ("#8d96a3", "#e5e7eb"), "black": ("#2b2d33", "#4b4f58"),
+             "white": ("#f5f5f4", "#fecdd3"), "calico": ("#f5f5f4", "#f2994a")}
+
+
+def cat(k, coat="ginger"):
+    """A blocky Roblox-style cat (Russian edition, 2026-12-02): pointy ears, tail up, whiskers; scale 0.5-0.6."""
+    c, c2 = CAT_COATS.get(coat, CAT_COATS["ginger"])
+    k.box((1.1, 2.2, 1.0), (0, 0, 1.35), c, bevel=0.3)                                     # body
+    k.box((1.15, 1.0, 0.95), (0, 1.35, 2.05), c, bevel=0.3)                                # head
+    k.box((0.6, 0.35, 0.4), (0, 1.9, 1.85), c2, bevel=0.14)                                 # muzzle
+    k.sphere(0.1, (0, 2.08, 1.98), "#f472b6", rough=0.3)                                    # nose
+    for sx in (-1, 1):
+        k.box((0.32, 0.18, 0.5), (sx * 0.36, 1.25, 2.62), c, rot=(0, sx * -12, 0), bevel=0.06)          # ears
+        k.box((0.18, 0.06, 0.3), (sx * 0.36, 1.35, 2.6), "#fda4af", rot=(0, sx * -12, 0), bevel=0.03)  # inner ear
+        k.sphere(0.14, (sx * 0.27, 1.85, 2.2), "#a3e635", scale=(1, 0.5, 1.2), rough=0.2)               # green eyes
+        k.box((0.05, 0.04, 0.2), (sx * 0.27, 1.91, 2.2), "#111111", bevel=0.01)                          # slit pupils
+        for dz in (-0.05, 0.08):
+            k.box((0.55, 0.02, 0.02), (sx * 0.55, 2.0, 1.85 + dz), "#ffffff", rot=(0, 0, sx * 8), bevel=0.0)  # whiskers
+        for y in (0.75, -0.75):
+            k.box((0.32, 0.32, 0.85), (sx * 0.33, y, 0.43), c, bevel=0.1)                     # legs
+            k.box((0.34, 0.4, 0.14), (sx * 0.33, y + 0.06, 0.07), c2, bevel=0.05)            # paws
+    k.box((0.2, 0.2, 1.4), (0, -1.15, 2.1), c, rot=(-18, 0, 0), bevel=0.08)                  # tail up
+    if coat == "calico":
+        k.box((0.6, 0.9, 0.06), (0.25, 0.2, 1.86), "#2b2d33", bevel=0.03)
+        k.box((0.5, 0.4, 0.06), (-0.2, 1.3, 2.53), "#f2994a", bevel=0.03)
+
+
 def gatekeeper(k, pose="down", red=False):
     """The maze's Gatekeeper (2026-11-20): a hunched stone giant, mossy, heavy brow, glowing eyes (cyan, or red when
     it hunts), a big nose (it sniffs) and arms so long the fists hang by its ankles. Kid-sized like the other
@@ -209,6 +236,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         queen(k)
     elif style == "dog":
         dog(k)
+    elif style == "cat":                             # "cat", "cat:grey", "cat:black", "cat:white", "cat:calico"
+        cat(k, coat=arg or "ginger")
     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
         opts = arg.split(":") if arg else []
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)

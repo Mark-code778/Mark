@@ -47,6 +47,10 @@ CHARS = {
     "leo_avatar": dict(avatar="remy",                     # his own face (generated faces add glasses)
                        pose=dict(act.POSES["hips"], **{"head.tilt": -8, "head.nod": -4, "torso.roll": 4}),
                        yaw=-22),
+    # the first avatar the user picked (2026-12-02): arms crossed, smug face, chin up
+    "leo_cross": dict(avatar="remy", face="smug",
+                      pose=dict(act.POSES["arms_crossed"], **{"head.tilt": -7, "head.nod": -5, "torso.roll": 3}),
+                      yaw=-18),
     "shock": dict(avatar="jax", face="shock",
                   pose={"arms.swing": (150, 150), "arms.twist": (30, 30), "arms.raise": (12, 12),
                         "head.nod": -6, "torso.pitch": -4}, yaw=10),

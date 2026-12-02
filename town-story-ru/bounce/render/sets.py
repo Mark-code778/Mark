@@ -1243,13 +1243,19 @@ def _sign(p, fps):
     root = bpy.data.objects.new("sign", None)
     bpy.context.scene.collection.objects.link(root)
     txt = str(p["text"])
-    w = max(2.0, 0.85 * len(txt) * sz + 1.0)
-    pan = box("sign_panel", (0, 0, 0), (w, 0.25, 1.7 * sz), emit_mat("sign_panel", "#111827", 1.0), bevel=0.35)
+    # compact panel (user 2026-12-02: smaller box, the number exactly in the middle)
+    ph = 1.25 * sz
+    w = max(1.5, 0.62 * len(txt) * sz + 0.75)
+    pan = box("sign_panel", (0, 0, 0), (w, 0.25, ph), emit_mat("sign_panel", "#111827", 1.0), bevel=0.28)
     pan.parent = root
-    rim = box("sign_rim", (0, -0.03, 0), (w + 0.3, 0.2, 1.7 * sz + 0.3), emit_mat("sign_rim", p.get("color", "#facc15"), 1.5),
-              bevel=0.4)
+    rim = box("sign_rim", (0, -0.03, 0), (w + 0.22, 0.2, ph + 0.22), emit_mat("sign_rim", p.get("color", "#facc15"), 1.5),
+              bevel=0.32)
     rim.parent = root
-    t = sets_school.text(txt, (0, 0.2, -0.45 * sz), 1.15 * sz, "#ffffff", emit=2.5)
+    t = sets_school.text(txt, (0, 0.2, 0.0), 0.95 * sz, "#ffffff", emit=2.5)
+    bpy.context.view_layer.update()
+    bb = [t.matrix_world @ Vector(c) for c in t.bound_box]                    # centre the glyphs' real ink box
+    t.location = (t.location[0] - (min(v.x for v in bb) + max(v.x for v in bb)) / 2,
+                  t.location[1], t.location[2] - (min(v.z for v in bb) + max(v.z for v in bb)) / 2)
     t.parent = root
     root.location = (x, y, z)
     s0 = p.get("show", 0.0)

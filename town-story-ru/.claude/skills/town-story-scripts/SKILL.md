@@ -3,6 +3,18 @@ name: town-story-scripts
 description: Write scripts and pitch ideas for vertical "In this town..." / "In this world..." Roblox-style story Shorts that hold viewers to the end. Covers ideas, the hook, the beat map, word budgets, writing rules, a scorecard, titles, and making sure every line can actually be animated. Use when the user asks for a script, video ideas, a hook, a title, "what should my next video be", or gives a premise to turn into a script.
 ---
 
+## Русская версия (читай первым)
+
+- Пиши сценарии **по-русски** и начинай с **«В этом городе…»** (или «В этом мире…»). Говори с человеком по-русски.
+- Темп русской речи ниже английского: около **3 слов в секунду**. 30 с ≈ 90 слов, 60 с ≈ 180 слов, 90 с ≈ 270 слов.
+  Считай слова, а не прикидывай.
+- В конце нужен **шокирующий поворот**, который меняет смысл начала (пример: «Я не самый честный в городе. Я просто
+  уже деревянный»).
+- Числа пиши словами («пять минут», «три сантиметра»), чтобы голос и субтитры совпали.
+- Если человек будет озвучивать в ElevenLabs, дай ему тот же текст с эмоциями в квадратных скобках на английском
+  (`[whispers]`, `[shouting]`, `[sad]`, `[pause]`; модель Eleven v3), а в `script.txt` оставь только слова.
+
+
 # Town story scripts
 
 You write the script. The `make-town-video` skill turns it into a video. Explain things simply: many users are

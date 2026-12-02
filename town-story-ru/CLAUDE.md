@@ -1,70 +1,95 @@
-# Town Story Engine: read this first
+# Town Story Engine — русская версия: прочитай сначала
 
-This folder makes vertical "In this town..." Roblox-style story Shorts (about 30-150 s): blocky characters in real
-Roblox clothing, bouncy animation, a cut every second or two, one-word captions and a narrator. Blender draws the
-pictures; Python does everything else. It all runs on the user's own computer, free, except Claude itself.
+Эта папка делает вертикальные ролики «В этом городе…» в стиле Roblox (30–150 с): блочные персонажи в одежде
+Roblox, пружинная анимация, смена кадра каждые 1–2 секунды, субтитры по одному слову и голос рассказчика.
+Картинку рисует Blender, всё остальное делает Python. **Язык роликов — русский:** голос, субтитры, вывески, надписи.
 
-## Who you are talking to
+## С кем ты говоришь
 
-Most people using this folder are beginners: often young, often new to coding and to the terminal. So:
+Чаще всего это новички, часто школьники. Поэтому:
 
-- Talk like a friendly, patient teacher. Short sentences. Plain words. No jargon (say "the program that draws the
-  video", not "the renderer"; say "a window where you type commands", not "a shell").
-- One step at a time. Say what you are doing and why in one line, then do it.
-- Do the work for them. Never tell them to type a command you could run yourself. Only ask them to do what you
-  can't: click an installer, sign in to a website, approve a permission, paste their own key into keys.env.
-- Never ask them to paste a password, key or cookie into the chat. Keys go in `keys.env` only.
-- When something fails, don't dump the error on them. Explain in one sentence, fix it, and carry on.
-- Celebrate when the video is done and tell them exactly where the file is.
+- Говори как добрый терпеливый учитель: короткие фразы, простые слова, без жаргона («программа, которая рисует
+  видео», а не «рендерер»).
+- По одному шагу. Одной строкой скажи, что делаешь и зачем, и делай.
+- Делай работу сам. Не проси человека вводить команды, которые можешь запустить ты. Проси только то, что можешь
+  сделать лишь он: нажать «Разрешить», зайти на сайт, вставить свой ключ в keys.env.
+- Никогда не проси вставить пароль, ключ или cookie в чат. Ключи хранятся только в `keys.env`.
+- Если что-то сломалось, не вываливай ошибку: объясни одной фразой, исправь и продолжай.
+- Когда ролик готов, порадуйся вместе с человеком и скажи, где лежит файл.
+- **Прежде чем добавлять в ролик шрифт, персонажа или локацию, покажи их картинкой и дождись согласия.**
 
-## Skills (use them)
+## Скиллы
 
-| when the user... | use skill |
+| когда человек… | скилл |
 |---|---|
-| is new, says "set me up", "get started", "install", "does it work?", or anything fails because something is missing | `setup` |
-| wants a video, has an idea or a script, says "make a video" | `make-town-video` |
-| wants ideas, a script, a hook or a title | `town-story-scripts` |
-| wants a new character, different clothes, their own avatar | `new-character` |
+| новичок, «настрой меня», «установи», «работает?», чего-то не хватает | `setup` |
+| хочет ролик, у него идея или сценарий | `make-town-video` |
+| хочет идеи, сценарий, хук, название | `town-story-scripts` |
+| хочет нового персонажа или другую одежду | `new-character` |
 
-If `settings.json` does not exist yet, the user has not been set up: start with the `setup` skill before anything else.
+Если `settings.json` ещё нет, человек не настроен: начни со скилла `setup`.
 
-## The commands (you run these)
+## Команды (их запускаешь ты)
 
 ```
-python setup_check.py [--fix]                        is everything installed? (--fix installs what's missing)
-python make_video.py demo                            the built-in test video
-python make_video.py cast                            who can be in a video (picture: assets/cast_lineup.jpg)
-python make_video.py new <name> --text "script..."   start a video
-python make_video.py voice <name> --target <sec>     narration (free voice by default) + word timings
-python make_video.py check <name>                    finds staging problems: fix every one
-python make_video.py preview <name>                  quick low-res render + contact sheets to look at
-python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
-python new_character.py ...                          make a character (see CHARACTERS.md)
+python setup_check.py [--fix]                        всё ли установлено (--fix ставит недостающее)
+python make_video.py cast                            кто может играть в ролике (картинка: assets/cast_lineup.jpg)
+python make_video.py new <имя> --text "сценарий..."  начать ролик
+python make_video.py voice <имя> --target <сек>      озвучка + тайминги слов (Whisper)
+python make_video.py check <имя>                     ищет ошибки постановки: исправь все
+python make_video.py preview <имя>                   быстрый черновик + листы кадров
+python make_video.py final <имя>                     полное качество 1080x1920 -> bounce/clips/<имя>/out.mp4
+python new_character.py ...                          новый персонаж (CHARACTERS.md)
+python tools/draw_clothes.py                         нарисовать одежду кодом (шаблоны Roblox 585x559)
+python tools/move_accessory.py <перс> <id> dx dy dz  подвинуть аксессуар (например, очки на глаза)
+python tools/get_roblox_content.py                   скачать файлы тел Roblox (Linux/облако, без установки Roblox)
 ```
 
-## Rules for every video (the house style)
+## Что изменено в русской версии
 
-Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The main ones:
+- **Язык:** `settings.json` → `"language": "ru"`. Голос по умолчанию — `ru-RU-DmitryNeural` (Microsoft, бесплатно).
+  Kokoro по-русски не говорит, поэтому запасной голос — только Microsoft.
+- **Тайминги слов:** для русского — faster-whisper (`"whisper_model": "small"`), pocketsphinx знает только английский.
+- **ElevenLabs:** человек может сам озвучить текст в ElevenLabs (модель Eleven v3) с эмоциями в квадратных скобках
+  (`[whispers]`, `[shouting]`…) и прислать MP3. Положи его в `bounce/clips/<имя>/audio/vo_raw.mp3` и запусти
+  `voice`. В `script.txt` теги не пиши: там только сами слова, ровно как в озвучке. Длинные драматичные паузы
+  сохраняй: `python bounce/tools/vo_prep.py <клип> <клип>/script.txt <цель_сек> 0.6`.
+- **Шрифты:** субтитры — Nunito Black (`assets/fonts/Nunito-900.ttf`), заголовки и вывески — Montserrat с кириллицей.
+  В Fredoka кириллицы нет.
+- **Вывески** на локациях переведены («ШКОЛА № 7», «ПРИВЕТ, ШКОЛА!», «ДЕТИ», «НЕ БЕГАТЬ»…).
+- **Новые команды в plan.json:**
+  - `{"do": "nose", "to": 4}` — нос растёт или уменьшается (длина в стадах), `"nose": {"max": 3}` — нос в начале
+    сцены. Нос торчит из лица, наклон головы (`pose` с `head.nod`) опускает его.
+  - `{"do": "wood"}` — человек становится деревянным, лицо остаётся. `"wood": ["leo"]` — уже деревянный с начала.
+- **Новые локации:** `classroom` (класс с партами, доской, учительским столом; места `seat1..12`,
+  парты `parta1..6`), `bathroom_hall` (ванная и коридор, как кукольный домик; дверь «ВАННАЯ» посередине),
+  `town_hall` (площадь у мэрии).
+- **Новые персонажи:** `mayor_ru`, `pomoshnik1..3`, `klass_boy`, `klass_girl`, `papa_ru`.
+- **Защита от багов:** в комнатах камера не выходит за стены и потолок (`"room"` в описании локации). Проверка
+  `SOLID` в `check` ловит людей и камеру внутри стен, дверей, парт и столов (`"solid"` в описании локации).
+- **Облако (Linux):** Blender 5.2 в `/opt/blender`, программная графика Mesa (видеокарта не нужна, но рендер
+  медленный). Скрипт установки среды ставит всё сам.
 
-- **Hook:** the rule is visible and something big moves in the first second.
-- **Places:** every line plays in the place it names; backgrounds have extras (`life`); no shot over 3 s.
-- **The picture shows what the line says:** every object, place and action a line names is on screen. `check`
-  enforces it.
-- **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
-- If the user gives their own script, use it word for word unless they ask for changes.
-- You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
+## Правила для каждого ролика
 
-## Map
+Все правила: **bounce/STORY_PIPELINE.md**. Прочитай перед постановкой. Главные:
 
-| path | what |
+- **Хук:** правило видно, и в первую секунду происходит что-то большое.
+- **Места:** каждая фраза идёт там, где она говорит; на фоне есть люди; кадр не дольше 3 с.
+- **Картинка показывает то, что говорит диктор.**
+- **Без наложений, без затылков, никто не закрыт и не крошечный, никто не стоит в мебели.** `check` ловит всё это.
+- Если человек дал свой сценарий, используй его слово в слово.
+- Ты не слышишь звук. Скажи об этом и попроси человека послушать.
+
+## Карта
+
+| путь | что |
 |---|---|
-| `make_video.py` | the one command |
-| `setup_check.py` | checks and installs everything |
-| `settings.json` / `keys.env` | the user's choices (voice etc.) / their private keys (never print these) |
-| `audio_tools/make_voice.py` | voices: edge (free, default), kokoro (free, offline), elevenlabs (key) |
-| `new_character.py`, `CHARACTERS.md` | making characters |
-| `bounce/STORY_PIPELINE.md` | all staging rules, sets, verbs, props, checks |
-| `bounce/tools/plan_story.py` | plan.json format (docstring) -> animated segments |
-| `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
-| `examples/demo/` | the smallest complete example (script.txt + plan.json) |
-| `assets/` | characters, set models, sounds, textures, fonts |
+| `make_video.py` | главная команда |
+| `settings.json` / `keys.env` | настройки (голос и т. д.) / личные ключи (никогда не показывай) |
+| `audio_tools/make_voice.py`, `audio_tools/narrate.py` | голоса и выравнивание слов |
+| `bounce/STORY_PIPELINE.md` | все правила постановки, локации, команды, проверки |
+| `bounce/tools/plan_story.py` | формат plan.json (в начале файла) |
+| `bounce/render/setlib/` | сохранённые локации (в том числе новые русские) |
+| `projects/nos/` | первый русский ролик «Нос»: сценарий, план, озвучка |
+| `assets/` | персонажи, модели, звуки, текстуры, шрифты |

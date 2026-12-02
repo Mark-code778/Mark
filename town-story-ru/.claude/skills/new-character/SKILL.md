@@ -3,6 +3,17 @@ name: new-character
 description: Make a new character for town story videos in simple steps: mix clothes, hair and skin from the bundled cast (no account needed), use their own clothing picture, or use any Roblox catalog item or account with a free Roblox API key. Use when the user wants a new character, different clothes, a coach/robot/etc. that isn't in the cast, or their own Roblox avatar.
 ---
 
+## Русская версия (читай первым)
+
+- Без установленного Roblox (Linux/облако): сначала `python tools/get_roblox_content.py` — он скачивает с
+  официального сервера Roblox только файлы тел.
+- Свою одежду можно нарисовать кодом: функции в `tools/draw_clothes.py` (костюм, свитер, джерси, брюки…) пишут
+  шаблоны 585x559 в `assets/clothes_ru/`, потом `new_character.py ... --shirt <png> --pants <png>`.
+- Аксессуар не на месте (очки на лбу)? `python tools/move_accessory.py <персонаж> <id> 0 -0.5 0`.
+- Всегда показывай нового персонажа картинкой (`python tools/cast_picture.py <имя>`) и жди «ок» перед тем, как
+  ставить его в ролик.
+
+
 # Make a new character
 
 Everything is explained for beginners in `CHARACTERS.md`. You run the commands; the user just describes who they want.

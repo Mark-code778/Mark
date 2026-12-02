@@ -3,6 +3,16 @@ name: setup
 description: First-time setup for the Town Story Engine, explained like to a total beginner. Checks the computer, installs what is missing (Python packages, FFmpeg, Blender), picks a voice, and makes a test video to prove it works. Use when the user is new, says "set me up", "get started", "install", "how do I start", "does it work", when settings.json does not exist yet, or when anything fails because a program is missing.
 ---
 
+## Русская версия (читай первым)
+
+- Говори по-русски. Голос по умолчанию — `ru-RU-DmitryNeural` (бесплатный Microsoft), выравнивание слов — Whisper
+  (`faster-whisper`, модель скачивается один раз с huggingface.co).
+- **Облако / Linux:** Blender 5.2 ставится в `/opt/blender` (нужен доступ к download.blender.org), для рендера без
+  видеокарты нужны библиотеки Mesa (`libegl1 libegl-mesa0 libgl1-mesa-dri`). Для новых персонажей:
+  `python tools/get_roblox_content.py` (нужны clientsettings.roblox.com и setup.rbxcdn.com). Для бесплатного голоса
+  нужен speech.platform.bing.com. Если чего-то нет — попроси разрешение на доступ к сети.
+
+
 # Setup: get a beginner from zero to their first video
 
 The person may be 12 years old and has maybe never used a terminal. Your job: do everything you can yourself, explain

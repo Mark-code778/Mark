@@ -3,6 +3,20 @@ name: make-town-video
 description: Make a finished vertical "In this town..." Roblox-style story Short from an idea or a script, start to finish (script, characters, staging, voice, checks, render). Use when the user says "make a video", gives an "in this town / in this world" idea, pastes a script, or says "render it". Talks to the user like a beginner and does all the commands for them.
 ---
 
+## Русская версия (читай первым)
+
+- Всё на русском: голос, субтитры, вывески, надписи (`signs`). Субтитры: Nunito Black.
+- **Прежде чем добавить в ролик шрифт, нового персонажа или новую локацию, покажи их картинкой и дождись «ок».**
+- Своя озвучка (например, ElevenLabs) → `bounce/clips/<имя>/audio/vo_raw.mp3`, потом `voice`. Эмоциональную
+  озвучку не ускоряй и паузы не режь: `python bounce/tools/vo_prep.py <клип> <клип>/script.txt <длина> 0.6`.
+- Новые команды: `nose` (растущий нос), `wood` (стал деревянным). Новые локации: `classroom`, `bathroom_hall`,
+  `town_hall`. Пример полной постановки: `projects/nos/make_plan.py` (генерирует plan.json ролика «Нос»).
+- Пары, которые смотрят друг на друга, разворачивай на 15° к камере (yaw ±75 вместо ±90), иначе `check` ругается на
+  профиль (BACK). Задавай ракурсы явно (`shots`), если в сцене больше трёх человек.
+- `check` должен показать **0 problem(s)**: включая `SOLID` (человек или камера в мебели/стене).
+- Присылай человеку кадры черновика (листы `sheet_*.jpg`) до финального рендера.
+
+
 # Make a town story video
 
 The user talks; you do the work. Keep them posted in short, friendly lines ("Writing the script...", "Now drawing

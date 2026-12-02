@@ -67,6 +67,7 @@ def blender_exe(required=True):
         cands += ["/Applications/Blender.app/Contents/MacOS/Blender",
                   os.path.expanduser("~/Applications/Blender.app/Contents/MacOS/Blender")]
     else:
+        cands += sorted(glob.glob("/opt/blender/blender-*/blender"), key=_ver, reverse=True)   # cloud setup script
         cands += ["/usr/bin/blender", "/snap/bin/blender"]
     for c in cands:
         if c and os.path.isfile(c):
@@ -79,5 +80,5 @@ def blender_exe(required=True):
 
 def _ver(path):
     import re
-    m = re.search(r"Blender\s*([\d.]+)", path)
+    m = re.search(r"[Bb]lender[\s-]*([\d.]+)", path)
     return tuple(int(x) for x in m.group(1).split(".") if x) if m else (0,)

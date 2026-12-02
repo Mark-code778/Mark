@@ -197,7 +197,7 @@ SHOTS = {
     1: [sh(0, "malchik", "medium", -35), sh("w4", "mama", "medium", -25), sh("w7", "malchik", "medium", -45), sh("w8+0.1", "mama", "wide", -20)],
     2: [sh(0, ["mer", "pom1", "pom2", "pom3"], "wide", 0, world_az=True), sh("w4", "mer", "close", -50),
         sh("w8", "pom2", "medium", 0)],
-    3: [sh(0, ["kai", "nora"], "wide", 0, world_az=True), sh("w3", "kai", "medium", -40), sh("w7", ["kai", "nora"], "wide", 0, world_az=True)],
+    3: [sh(0, ["kai", "nora"], "wide", 0, world_az=True), sh("w3", "kai", "medium", -78), sh("w7", ["kai", "nora"], "wide", 0, world_az=True)],
     4: [sh(0, "leo", "medium", 0), sh("w4", "leo", "close", 15)],
     5: [sh(0, "leo", "medium", -15)],
     6: [sh(0, "leo", "medium", 0), sh("w2", "nora", "medium", 0), sh("w3+0.3", "rosa", "medium", 0), sh("w5", "leo", "close", 0)],

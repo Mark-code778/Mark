@@ -77,8 +77,11 @@ def build(rng, lk):
     M.box((0, 0, 7.75), (0.7, 3.4, 0.25), trim)
     M.box((0.22, 1.05, 3.6), (0.2, 0.2, 0.5), mat("bh_knob", "#d4a017", 0.25))
     M.box((0.2, 0, 6.3), (0.08, 2.2, 0.8), mat("bh_sign", "#1e3a8a", 0.5))    # sign plate (hallway side)
-    M.build()
-    K.text("ВАННАЯ", (0.27, 0, 6.3), 0.42, "#ffffff", rot=(math.radians(90), 0, math.radians(90)), extrude=0.02)
+    mid = M.build()
+    sign = K.text("ВАННАЯ", (0.27, 0, 6.3), 0.42, "#ffffff", rot=(math.radians(90), 0, math.radians(90)), extrude=0.02)
+    # the middle wall hides for a whole shot whenever it stands between the camera and the shot's subject
+    # (a camera in the hallway filming the boy in the bathroom); seen from the hallway it stays, door and all
+    S.occluder(mid + [sign])
     # toilet in the bathroom corner
     T = Batch("bh_toilet")
     T.box((-13.5, -6.5, 0.9), (1.6, 2.2, 1.8), white)

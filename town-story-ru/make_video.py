@@ -172,6 +172,8 @@ def _solid_check(S, info, r=0.6, step=0.25):
                     hit = "stands outside the room walls"
             if not hit and not getattr(a, "extra", False) and (boxes or room):      # limbs, head, body through furniture
                 pts, head = anim.body_points(w["eul"])
+                k_ = getattr(a, "scale", 1.0)
+                pts, head = [(u * k_, v * k_, q * k_) for u, v, q in pts], tuple(u * k_ for u in head)
                 c, s_ = __import__("math").cos(w["yaw"]), __import__("math").sin(w["yaw"])
                 for px, py, pz in list(pts) + [head]:
                     qx, qy, qz = x + px * c - py * s_, y + px * s_ + py * c, z + pz

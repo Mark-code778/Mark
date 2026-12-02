@@ -107,10 +107,32 @@ def _expand(pose):
     return out
 
 
+_HEIGHTS = {}
+
+
+def _avatar_height(avatar):
+    """Body scale from the avatar's own avatar.json "height" (Russian edition, 2026-12-02: it was read but never
+    applied, so kids and grown-ups were the same size). Clamped to 0.7..1.3."""
+    if avatar not in _HEIGHTS:
+        h = 1.0
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets")
+        for sub in ("avatars_classic", "avatars"):
+            p = os.path.join(root, sub, avatar, "avatar.json")
+            if os.path.exists(p):
+                try:
+                    h = float(json.load(open(p)).get("height", 1.0) or 1.0)
+                except Exception:
+                    pass
+                break
+        _HEIGHTS[avatar] = max(0.7, min(1.3, h))
+    return _HEIGHTS[avatar]
+
+
 class Actor:
     def __init__(self, name, avatar=None, x=0.0, y=0.0, yaw=0.0, lag=None):
         self.name = name
         self.avatar = avatar or name
+        self.scale = _avatar_height(self.avatar)      # 1.0 kid, 0.82 little kid, 1.2 adult (avatar.json "height")
         self.ch = {c: Channel(DEFAULT.get(c, 0.0)) for c in ALL}
         self.ch["root.x"].default = x
         self.ch["root.y"].default = y
@@ -351,6 +373,9 @@ class Actor:
         top=z of the head top incl. a hair/hat allowance). For camera framing of sitting/lying/jumping bodies."""
         w = self.world(t)
         pts, head = body_points(w["eul"])
+        k = getattr(self, "scale", 1.0)
+        pts = [(px * k, py * k, pz * k) for px, py, pz in pts]
+        head = (head[0] * k, head[1] * k, head[2] * k)
         yw = w["yaw"]
         c, s_ = math.cos(yw), math.sin(yw)
         lx, ly, lz = w["loc"]

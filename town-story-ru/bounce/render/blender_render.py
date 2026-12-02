@@ -121,6 +121,8 @@ for name, avatar in data["actors"].items():
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
     rig["adir"] = adir
+    k = max(0.7, min(1.3, float(rig.get("height", 1.0) or 1.0)))      # grown-ups taller, little kids smaller
+    rig["root"].scale = (k, k, k)
     rigs[name] = rig
     for ob in rig["collection"].objects:
         if ob.type == "MESH":

@@ -884,7 +884,7 @@
    "place": {
     "maks": [
      -6.0,
-     -4.0,
+     1.0,
      0
     ]
    },
@@ -892,7 +892,7 @@
     {
      "who": "maks",
      "do": "sit",
-     "on": "bench2",
+     "on": "floor",
      "at": 0
     },
     {
@@ -916,7 +916,8 @@
      "at": 0,
      "on": "maks",
      "size": "medium",
-     "az": 0
+     "az": 0,
+     "world_az": true
     }
    ],
    "life": [

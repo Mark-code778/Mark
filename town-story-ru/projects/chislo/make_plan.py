@@ -121,9 +121,9 @@ beats = [
       props=[{"prop": "tray", "name": "поднос", "on": "caf_table_r", "x": 21.5}],
       signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 90, world_az=True)], life=[0, 1]),
  # 10 he sits alone at break
- dict(n=5, set="park", place={"maks": [-6.0, -4.0, 0]},
-      do=[{"who": "maks", "do": "sit", "on": "bench2", "at": 0}, {"who": "maks", "do": "face", "face": "sad", "at": 0}],
-      signs=[num("maks", "1", 0, z=4.6)], shots=[sh(0, "maks", "medium", 0)], life=[3, 2]),
+ dict(n=5, set="park", place={"maks": [-6.0, 1.0, 0]},
+      do=[{"who": "maks", "do": "sit", "on": "floor", "at": 0}, {"who": "maks", "do": "face", "face": "sad", "at": 0}],
+      signs=[num("maks", "1", 0, z=4.6)], shots=[sh(0, "maks", "medium", 0, world_az=True)], life=[3, 2]),
  # 11 every evening he silently looks at his one in the window
  dict(n=11, set="bedroom", look=NIGHT, place={"maks": [0, 0, 0]},
       do=[{"who": "maks", "do": "face", "face": "sad", "at": 0}, {"who": "maks", "do": "look", "nod": -18, "at": "w6"}],

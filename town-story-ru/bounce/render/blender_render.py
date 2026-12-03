@@ -819,7 +819,7 @@ if FOLLOW_SIGNS:
                 continue
             x, y, zt = ht
             half = 0.66 * p.get("size", 1.0) + 0.12
-            r.location = (x, y, zt + 0.7 + half)
+            r.location = (x, y, zt + 0.5 + half)
             r.rotation_mode = "XYZ"
             r.rotation_euler = (0, 0, math.atan2(-(cp.x - x), cp.y - y))
             r.keyframe_insert("location", frame=i + 1)

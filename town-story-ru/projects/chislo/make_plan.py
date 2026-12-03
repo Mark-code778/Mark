@@ -55,8 +55,8 @@ def _arc(t0, p0, t1, p1, apex, n=6):
 
 
 HEAD = (-0.15, 1.0, 4.45)          # top of Max's hat in the park (he stands at 0, 1)
-BALL = [[0, 8.0, 3.0, 0, 0.0], [1.15, -7.4, 1.6, 0, 0.0], [1.35, -7.6, 1.2, 0, 0.0]]       # rolls past him to Kai
-BALL += _arc(1.35, (-7.6, 1.2, 0.0), 2.0, HEAD, 6.0)                                      # Kai kicks: bonk 1
+BALL = [[0, 8.0, 3.0, 0, 0.0], [1.15, -4.6, 1.6, 0, 0.0], [1.35, -4.8, 1.2, 0, 0.0]]       # rolls past him to Kai
+BALL += _arc(1.35, (-4.8, 1.2, 0.0), 2.0, HEAD, 6.0)                                      # Kai kicks: bonk 1
 BALL += _arc(2.0, HEAD, 2.55, HEAD, 6.4, 4)                                               # straight up and down: 2
 BALL += _arc(2.55, HEAD, 3.06, HEAD, 6.1, 4)                                              # 3
 BALL += _arc(3.06, HEAD, 3.6, (4.5, 1.6, 0.0), 5.6) + [[4.2, 6.5, 2.2, 0, 0.0]]          # off his head to the grass
@@ -153,7 +153,7 @@ beats = [
       props=[{"prop": "soccer_ball", "name": "мяч", "pos": [0, 4.0, 0]}],
       shots=[wide0(0, ["leo", "maks"], "medium")], life=[2, 1]),
  # 16 the ball never touched him... but he touched it three times with his head
- dict(n=12, set="park", place={"maks": [0.0, 1.0, 0], "kai": [-9.0, 1.0, -60]},
+ dict(n=12, set="park", place={"maks": [0.0, 1.0, 0], "kai": [-6.2, 1.0, -60]},
       do=[{"who": "maks", "do": "face", "face": "worried", "at": 0}, {"who": "kai", "do": "face", "face": "happy", "at": 0},
           {"who": "kai", "do": "hop", "at": 1.2},
           {"who": "maks", "do": "look", "nod": 25, "at": 2.0}, {"who": "maks", "do": "look", "nod": 25, "at": 2.55},

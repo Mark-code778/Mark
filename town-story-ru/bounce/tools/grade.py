@@ -23,7 +23,36 @@ PRESETS = {
                   sat=1.05, warm=0.04, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
     "vivid_v1": dict(clarity=0.45, clarity_sigma=0.022, contrast=0.42, black=0.025, gamma=1.0, vibrance=0.75,
                      sat=1.12, warm=0.05, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
+    # "shader" (user 2026-12-03: "like Minecraft shaders"): vivid + golden highlights, cool blue shadows, a soft
+    # glow bleeding from bright areas, light rays from the top, and a vignette.
+    "shader": dict(clarity=0.35, clarity_sigma=0.022, contrast=0.32, black=0.012, gamma=0.92, vibrance=0.7,
+                   sat=1.12, warm=0.07, shadow_cool=0.035, green_damp=0.2, green_warm=0.12,
+                   glow=0.45, glow_thr=0.62, gold=0.10, rays=0.10, vignette=0.32),
 }
+
+
+def _shader_fx(x, p):
+    h, w = x.shape[:2]
+    L = x @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    # glow: bright parts bleed light around them (two radii, warm-tinted)
+    hi = np.clip((L - p["glow_thr"]) / (1 - p["glow_thr"]), 0, 1)[..., None] * x
+    g = cv2.GaussianBlur(hi, (0, 0), w * 0.012) * 0.6 + cv2.GaussianBlur(hi, (0, 0), w * 0.05) * 0.4
+    g *= np.array([1.0, 0.9, 0.72], np.float32)
+    x = 1 - (1 - x) * (1 - p["glow"] * g)                  # screen blend
+    # golden highlights
+    m = np.clip((L - 0.45) * 2.2, 0, 1)[..., None]
+    x = x * (1 + p["gold"] * m * np.array([0.9, 0.35, -0.45], np.float32))
+    # sun rays: a warm wash fanning down from the upper-left, stronger in the sky and bright areas
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = np.sqrt((xx / w + 0.15) ** 2 + (yy / h + 0.12) ** 2)
+    ang = np.arctan2(yy / h + 0.12, xx / w + 0.15)
+    streak = 0.6 + 0.4 * np.cos(ang * 38.0)
+    ray = np.clip(1 - d / 1.1, 0, 1) ** 2 * streak
+    x = x + p["rays"] * ray[..., None] * np.array([1.0, 0.82, 0.55], np.float32)
+    # vignette
+    v = np.sqrt(((xx / w - 0.5) / 0.75) ** 2 + ((yy / h - 0.5) / 0.85) ** 2)
+    x = x * (1 - p["vignette"] * np.clip(v - 0.35, 0, 1)[..., None] ** 1.6)
+    return np.clip(x, 0, 1)
 
 
 def grade(rgb, p):
@@ -56,7 +85,10 @@ def grade(rgb, p):
     x[..., 2] = b * (1 - w)
     sh = p["shadow_cool"] * np.clip(1 - L[..., 0] * 3, 0, 1)
     x[..., 2] += sh
-    return np.clip(x, 0, 1)
+    x = np.clip(x, 0, 1)
+    if p.get("glow"):
+        x = _shader_fx(x.astype(np.float32), p)
+    return x
 
 
 def _one(job):

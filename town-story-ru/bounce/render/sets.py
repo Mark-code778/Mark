@@ -124,12 +124,12 @@ def _soften(lk):
     sun = lk.get("sun") or {}
     if not night:
         if sun.get("energy", 0) > 0:
-            sun["color"] = "#ffd9a8"
-            sun["elev"] = min(sun.get("elev", 50.0), 38.0)
-            sun["energy"] = sun.get("energy", 2.5) * 0.92
-        sun["angle"] = max(sun.get("angle", 2.0), 9.0)          # soft-edged shadows
+            sun["color"] = "#ffc98a"                              # golden-hour sun (shader-pack look)
+            sun["elev"] = min(sun.get("elev", 50.0), 32.0)
+            sun["energy"] = sun.get("energy", 2.5) * 1.05
+        sun["angle"] = max(sun.get("angle", 2.0), 7.0)          # soft-edged shadows
         amb = lk.get("ambient") or {}
-        amb["color"] = "#ffe6d6" if lk.get("name") in ("hall", "room", "interior") else "#c9c2f0"
+        amb["color"] = "#ffe6d6" if lk.get("name") in ("hall", "room", "interior") else "#9fb0ff"   # cool shadows
         amb["strength"] = amb.get("strength", 0.6) * 1.18
         lk["lift"] = (0.03, 0.018, 0.01)
         lk["sat"] = lk.get("sat", 1.0) * 1.04

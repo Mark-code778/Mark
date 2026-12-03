@@ -1,0 +1,42 @@
+{
+  "use": "thanksgiving dinner, dining room, family dinner, kitchen, holiday meal, grandma's house",
+  "look": "room",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [
+    -10,
+    -2,
+    10,
+    6
+  ],
+  "lanes": [],
+  "spots": [
+    [
+      -12,
+      4,
+      140
+    ],
+    [
+      12.5,
+      6,
+      200
+    ]
+  ],
+  "room": [
+    -18,
+    -13,
+    18,
+    11,
+    11
+  ],
+  "solid": [
+    [
+      -10.2,
+      -8.6,
+      10.2,
+      -3.4,
+      2.95,
+      3.55
+    ]
+  ]
+}

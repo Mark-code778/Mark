@@ -1,0 +1,1942 @@
+{
+ "cast": {
+  "leo": "remy",
+  "max": "jax",
+  "vrun": "klass_boy",
+  "malchik": "red",
+  "mama": "mom",
+  "mer": "mayor_ru",
+  "pom1": "pomoshnik1",
+  "pom2": "pomoshnik2",
+  "pom3": "pomoshnik3",
+  "uchitel": "teacher",
+  "zoe": "zoe",
+  "nora": "nora",
+  "kai": "kai",
+  "rosa": "rosa",
+  "klass_boy": "klass_boy",
+  "klass_girl": "klass_girl",
+  "papa": "papa_ru"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "В этом городе за каждую ложь у тебя вырастает нос.",
+   "set": "school_front",
+   "place": {
+    "vrun": [
+     -4,
+     0.5,
+     -75
+    ],
+    "zoe": [
+     1.4,
+     1.9,
+     75
+    ]
+   },
+   "nose": {
+    "vrun": 0.6
+   },
+   "do": [
+    {
+     "who": "vrun",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "vrun",
+     "do": "nose",
+     "to": 5.2,
+     "at": 0.12,
+     "dur": 0.22
+    },
+    {
+     "who": "zoe",
+     "do": "fall_back",
+     "at": 0.3
+    },
+    {
+     "who": "vrun",
+     "do": "shock",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "vrun",
+      "zoe"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "vrun",
+     "size": "close",
+     "az": -50
+    },
+    {
+     "at": "w7",
+     "on": "zoe",
+     "size": "medium",
+     "az": -40,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Мальчик сказал маме, что почистил зубы, и нос пробил дверь ванной.",
+   "set": "bathroom_hall",
+   "place": {
+    "malchik": [
+     -4.5,
+     0.0,
+     -75
+    ],
+    "mama": [
+     5.0,
+     2.5,
+     75
+    ]
+   },
+   "do": [
+    {
+     "who": "malchik",
+     "do": "hold",
+     "item": "toothbrush",
+     "at": 0,
+     "until": "w9"
+    },
+    {
+     "who": "mama",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "malchik",
+     "do": "face",
+     "face": "smug",
+     "at": "w1"
+    },
+    {
+     "who": "malchik",
+     "do": "nose",
+     "to": 9.0,
+     "at": "w7",
+     "dur": 0.25
+    },
+    {
+     "who": "mama",
+     "do": "face",
+     "face": "shock",
+     "at": "w8"
+    },
+    {
+     "who": "mama",
+     "do": "fall_back",
+     "at": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w8",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "malchik",
+     "size": "medium",
+     "az": -35
+    },
+    {
+     "at": "w4",
+     "on": "mama",
+     "size": "medium",
+     "az": -25
+    },
+    {
+     "at": "w7",
+     "on": "malchik",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w8+0.1",
+     "on": "mama",
+     "size": "wide",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "Наш мэр врёт так много, что его нос несут три помощника.",
+   "set": "town_hall",
+   "place": {
+    "mer": [
+     -7.5,
+     -4.2,
+     -75
+    ],
+    "pom1": [
+     -4.0,
+     -4.5,
+     0
+    ],
+    "pom2": [
+     0.3,
+     -3.4,
+     0
+    ],
+    "pom3": [
+     4.4,
+     -2.3,
+     0
+    ]
+   },
+   "nose": {
+    "mer": 12.5
+   },
+   "do": [
+    {
+     "who": "mer",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "pom1",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       128,
+       128
+      ],
+      "arms.raise": [
+       -8,
+       -8
+      ],
+      "head.nod": -10
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "pom2",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       128,
+       128
+      ],
+      "arms.raise": [
+       -8,
+       -8
+      ],
+      "head.nod": -10
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "pom3",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       128,
+       128
+      ],
+      "arms.raise": [
+       -8,
+       -8
+      ],
+      "head.nod": -10
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "mer",
+     "do": "wave",
+     "at": "w3"
+    },
+    {
+     "who": "pom2",
+     "do": "face",
+     "face": "pain",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mer",
+      "pom1",
+      "pom2",
+      "pom3"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "mer",
+     "size": "close",
+     "az": -50
+    },
+    {
+     "at": "w8",
+     "on": "pom2",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Но если нос коснётся земли, ты навсегда станешь деревянным.",
+   "set": "park",
+   "place": {
+    "kai": [
+     -1.0,
+     0.5,
+     -75
+    ],
+    "nora": [
+     6.5,
+     2.0,
+     75
+    ]
+   },
+   "nose": {
+    "kai": 4.6
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": {
+      "head.nod": 55,
+      "torso.pitch": 34
+     },
+     "keep": true,
+     "at": "w2"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "terror",
+     "at": "w3"
+    },
+    {
+     "who": "kai",
+     "do": "wood",
+     "at": "w7"
+    },
+    {
+     "who": "nora",
+     "do": "shock",
+     "at": "w7+0.2"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kai",
+      "nora"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "kai",
+     "size": "medium",
+     "az": -68
+    },
+    {
+     "at": "w7",
+     "on": [
+      "kai",
+      "nora"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Меня зовут Лео, и я никогда не вру.",
+   "set": "school_hall",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "close",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Ни разу в жизни.",
+   "set": "school_hall",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 25,
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": -25,
+     "at": "w2"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "Поэтому мой нос самый маленький в школе.",
+   "set": "school_hall",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "nora": [
+     -4.5,
+     2.0,
+     40
+    ],
+    "rosa": [
+     4.5,
+     2.0,
+     -40
+    ],
+    "klass_girl": [
+     -8.0,
+     1.0,
+     55
+    ]
+   },
+   "nose": {
+    "nora": 2.2,
+    "rosa": 2.8,
+    "klass_girl": 1.6
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "sad",
+     "at": "w1"
+    },
+    {
+     "who": "nora",
+     "do": "point",
+     "xy": [
+      0,
+      0.5
+     ],
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "rosa",
+     "do": "point",
+     "xy": [
+      0,
+      0.5
+     ],
+     "face": "grin",
+     "at": "w2+0.2"
+    },
+    {
+     "who": "klass_girl",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "nora",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w3+0.3",
+     "on": "rosa",
+     "size": "medium",
+     "az": 45
+    },
+    {
+     "at": "w5",
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Мой лучший друг Макс врёт каждые пять минут.",
+   "set": "school_hall",
+   "place": {
+    "max": [
+     2.6,
+     0.5,
+     50
+    ],
+    "leo": [
+     -2.6,
+     0.5,
+     -50
+    ]
+   },
+   "nose": {
+    "max": 1.4
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "nose",
+     "to": 2.4,
+     "at": "w4"
+    },
+    {
+     "who": "max",
+     "do": "nose",
+     "to": 3.4,
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "facepalm",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w4",
+     "on": "max",
+     "size": "close",
+     "az": -45
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "В понедельник его нос лёг на парту.",
+   "set": "classroom",
+   "place": {
+    "max": [
+     -1.25,
+     -4.5,
+     0
+    ],
+    "leo": [
+     -7.75,
+     -4.5,
+     0
+    ],
+    "uchitel": [
+     13.0,
+     1.5,
+     30
+    ],
+    "nora": [
+     10.25,
+     -4.5,
+     0
+    ],
+    "klass_boy": [
+     -10.25,
+     -9.5,
+     0
+    ],
+    "klass_girl": [
+     1.25,
+     -9.5,
+     0
+    ],
+    "rosa": [
+     7.75,
+     -9.5,
+     0
+    ]
+   },
+   "nose": {
+    "max": 2.0
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "sit",
+     "on": "seat6",
+     "at": 0
+    },
+    {
+     "who": "klass_boy",
+     "do": "sit",
+     "on": "seat7",
+     "at": 0
+    },
+    {
+     "who": "klass_girl",
+     "do": "sit",
+     "on": "seat10",
+     "at": 0
+    },
+    {
+     "who": "rosa",
+     "do": "sit",
+     "on": "seat11",
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "sit",
+     "on": "seat3",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "sit",
+     "on": "seat2",
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "nose",
+     "to": 3.4,
+     "at": "w3"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 34
+     },
+     "keep": true,
+     "at": "w4"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "blank",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "wide",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "max",
+     "size": "close",
+     "az": 45
+    },
+    {
+     "at": "w5",
+     "on": "max",
+     "size": "medium",
+     "az": -45
+    }
+   ],
+   "overlay": [
+    {
+     "text": "ПОНЕДЕЛЬНИК",
+     "style": "title"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Во вторник он задевал им лампу.",
+   "set": "classroom",
+   "place": {
+    "max": [
+     8.0,
+     5.6,
+     0
+    ],
+    "uchitel": [
+     3.0,
+     1.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 6.0
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": -90,
+     "at": "w2"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "uchitel",
+     "do": "shock",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lamp",
+     "name": "lamp",
+     "pos": [
+      14.4,
+      5.6,
+      2.88
+     ],
+     "hide": "w2+0.3"
+    },
+    {
+     "prop": "lamp_broken",
+     "name": "lamp_broken",
+     "pos": [
+      14.0,
+      5.4,
+      2.88
+     ],
+     "show": "w2+0.3"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2+0.3",
+     0.7
+    ]
+   ],
+   "overlay": [
+    {
+     "text": "ВТОРНИК",
+     "style": "title"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "wide",
+     "az": 0
+    },
+    {
+     "at": "w2+0.2",
+     "on": "max",
+     "size": "medium",
+     "az": -60
+    },
+    {
+     "at": "w4",
+     "on": "uchitel",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "А в среду до пола оставалось всего три сантиметра.",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     40
+    ],
+    "leo": [
+     -3.4,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 4.6
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 42,
+      "torso.pitch": 28
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "terror",
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w5"
+    }
+   ],
+   "overlay": [
+    {
+     "text": "СРЕДА",
+     "style": "title"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w3",
+     "on": "max",
+     "size": "close",
+     "az": -50
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Есть только один способ спастись: сказать правду, которую страшнее всего сказать.",
+   "set": "classroom",
+   "place": {
+    "uchitel": [
+     -4.5,
+     -10.0,
+     15
+    ],
+    "max": [
+     1.8,
+     3.0,
+     40
+    ],
+    "leo": [
+     -3.4,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 4.6
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 42,
+      "torso.pitch": 28
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "uchitel",
+     "do": "face",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "uchitel",
+     "do": "point",
+     "xy": [
+      0.5,
+      -12.5
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "uchitel",
+     "do": "wave",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "uchitel",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "uchitel",
+     "size": "close",
+     "az": 20
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": "max",
+     "size": "medium",
+     "az": -45
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Тогда нос сразу станет маленьким.",
+   "set": "classroom",
+   "place": {
+    "rosa": [
+     6.5,
+     2.5,
+     30
+    ],
+    "leo": [
+     -3.4,
+     3.0,
+     -40
+    ],
+    "max": [
+     1.8,
+     3.0,
+     40
+    ]
+   },
+   "nose": {
+    "rosa": 3.0,
+    "max": 4.6
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 42,
+      "torso.pitch": 28
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "rosa",
+     "do": "nose",
+     "to": 0.0,
+     "at": "w2"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "face": "joy",
+     "at": "w2+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "rosa",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w2",
+     "on": "rosa",
+     "size": "close",
+     "az": -45
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Я схватил Макса за плечи: «Говори!",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     40
+    ],
+    "leo": [
+     -3.4,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 4.6
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 42,
+      "torso.pitch": 28
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      -2.2,
+      3.0
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "angry",
+     "at": "w2",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "scream",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "max",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w5",
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Самую страшную правду!»",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     40
+    ],
+    "leo": [
+     -2.2,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 4.6
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 42,
+      "torso.pitch": 28
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "furious",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "scream",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "max",
+     "size": "medium",
+     "az": -45
+    }
+   ]
+  },
+  {
+   "text": "Макс заплакал и отвернулся.",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     40
+    ],
+    "leo": [
+     -2.2,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 4.6
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 42,
+      "torso.pitch": 28
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "cry",
+     "at": "w1"
+    },
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": -40,
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w3+0.45",
+     "on": "max",
+     "size": "close",
+     "az": 45
+    }
+   ]
+  },
+  {
+   "text": "Нос опустился ещё ниже.",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     -40
+    ],
+    "leo": [
+     -2.2,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 4.6
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 42,
+      "torso.pitch": 28
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "sob",
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 55,
+      "torso.pitch": 34
+     },
+     "keep": true,
+     "at": "w1"
+    },
+    {
+     "who": "max",
+     "do": "nose",
+     "to": 4.9,
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": 45
+    },
+    {
+     "at": "w2",
+     "on": "max",
+     "size": "close",
+     "az": 45
+    }
+   ]
+  },
+  {
+   "text": "Два сантиметра. Один.",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     -40
+    ],
+    "leo": [
+     -2.2,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 4.9
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 55,
+      "torso.pitch": 34
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "nose",
+     "to": 5.15,
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "close",
+     "az": 45
+    },
+    {
+     "at": "w2",
+     "on": "max",
+     "size": "close",
+     "az": -45
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "«Ладно!» закричал Макс. «Лео, я всё время тебе врал!»",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     -40
+    ],
+    "leo": [
+     -2.2,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 5.15
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": 55,
+      "torso.pitch": 34
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "neutral",
+     "face": "scream",
+     "at": 0.05
+    },
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": 40,
+     "at": "w3"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "cry",
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": 45
+    },
+    {
+     "at": "w3+0.45",
+     "on": "max",
+     "size": "close",
+     "az": -45
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "«Ты не обычный мальчик.",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     40
+    ],
+    "leo": [
+     -2.2,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 5.15
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "close",
+     "az": -45
+    }
+   ]
+  },
+  {
+   "text": "Тебя сделал папа. Из дерева.»",
+   "set": "driveway",
+   "place": {
+    "papa": [
+     -1.6,
+     0.5,
+     -40
+    ],
+    "leo": [
+     1.6,
+     0.5,
+     40
+    ]
+   },
+   "wood": [
+    "leo"
+   ],
+   "do": [
+    {
+     "who": "papa",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "papa",
+     "do": "hug",
+     "to": "leo",
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "papa",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": [
+      "papa",
+      "leo"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "И его нос щёлкнул и стал маленьким.",
+   "set": "classroom",
+   "place": {
+    "max": [
+     1.8,
+     3.0,
+     40
+    ],
+    "leo": [
+     -2.2,
+     3.0,
+     -40
+    ]
+   },
+   "nose": {
+    "max": 5.15
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "nose",
+     "to": 0.0,
+     "at": "w3",
+     "dur": 0.12
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": -45
+    },
+    {
+     "at": "w3",
+     "on": "max",
+     "size": "close",
+     "az": -45
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Я посмотрел на свои руки.",
+   "set": "classroom",
+   "place": {
+    "leo": [
+     -2.0,
+     3.0,
+     0
+    ],
+    "max": [
+     3.0,
+     3.0,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       72,
+       72
+      ],
+      "arms.twist": [
+       24,
+       24
+      ],
+      "head.nod": 14
+     },
+     "face": "worried",
+     "keep": true,
+     "at": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "leo",
+     "size": "close",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Постучал по ним. Тук-тук.",
+   "set": "classroom",
+   "place": {
+    "leo": [
+     -2.0,
+     3.0,
+     0
+    ],
+    "max": [
+     3.0,
+     3.0,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       72,
+       72
+      ],
+      "arms.twist": [
+       24,
+       24
+      ],
+      "head.nod": 14
+     },
+     "keep": true,
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "wood",
+     "at": "w0"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.7
+    ],
+    [
+     "thud",
+     "w3+0.2",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "az": 15
+    },
+    {
+     "at": "w3",
+     "on": "leo",
+     "size": "xclose",
+     "az": -10
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Вот почему мой нос никогда не рос.",
+   "set": "classroom",
+   "place": {
+    "leo": [
+     -2.0,
+     3.0,
+     0
+    ],
+    "max": [
+     3.0,
+     3.0,
+     50
+    ]
+   },
+   "wood": [
+    "leo"
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Я не самый честный в городе. Я просто уже деревянный.",
+   "set": "classroom",
+   "place": {
+    "leo": [
+     -2.0,
+     3.0,
+     0
+    ],
+    "max": [
+     3.0,
+     3.0,
+     50
+    ],
+    "uchitel": [
+     -8.0,
+     5.0,
+     -40
+    ]
+   },
+   "wood": [
+    "leo"
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "uchitel",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "max"
+     ],
+     "size": "wide",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "close",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}

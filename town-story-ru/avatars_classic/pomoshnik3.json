@@ -1,0 +1,20 @@
+{
+  "name": "pomoshnik3",
+  "role": "\u043f\u043e\u043c\u043e\u0449\u043d\u0438\u043a \u043c\u044d\u0440\u0430 3",
+  "height": 1.2,
+  "body_colors": {
+    "head": "#E0AC86",
+    "torso": "#E0AC86",
+    "left_arm": "#E0AC86",
+    "right_arm": "#E0AC86",
+    "left_leg": "#E0AC86",
+    "right_leg": "#E0AC86"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    63690008,
+    13395037201
+  ],
+  "shirt": "/home/user/Mark/town-story-ru/assets/clothes_ru/pomoshnik3_shirt.png",
+  "pants": "/home/user/Mark/town-story-ru/assets/clothes_ru/pomoshnik3_pants.png"
+}

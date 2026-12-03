@@ -69,10 +69,11 @@ beats = [
       signs=[num("nora", "12", "w2", quiet=False), num("kai", "57", "w4", quiet=False), num("rosa", "8", "w6", quiet=False)],
       shots=[wide0(0, ["nora", "kai", "rosa"], "medium"), sh("w5", "kai", "medium", 0)], life=[2, 1]),
  # 1 it shows how many people love you: Kai hugs Rosa, her 8 becomes 9
- dict(n=6, set="school_front", place={"kai": [-1.3, 0.5, -90], "rosa": [1.3, 0.5, 90]},
-      do=[{"who": "kai", "do": "give", "to": "rosa", "item": "cookie", "at": "w1"}, {"who": "rosa", "do": "face", "face": "joy", "at": "w3"}],
+ dict(n=6, set="school_front", place={"kai": [-2.2, 0.5, -20], "rosa": [2.2, 0.5, 20]},
+      do=[{"who": "kai", "do": "face", "face": "happy", "at": 0}, {"who": "kai", "do": "wave", "at": "w1"},
+          {"who": "rosa", "do": "face", "face": "joy", "at": "w3"}],
       signs=[num("rosa", "8", 0, hide="w4"), num("rosa", "9", "w4", quiet=False)],
-      shots=[sh(0, "kai", "medium", 70), sh("w4", "rosa", "medium", -45)], life=[2, 1]),
+      shots=[sh(0, ["kai", "rosa"], "medium", 0, world_az=True), sh("w4", "rosa", "medium", 0)], life=[2, 1]),
  # 2 the mayor: 3000 like a crown
  dict(n=11, set="town_hall", place={"mer": [0, -2.0, 0]},
       do=[{"who": "mer", "do": "face", "face": "smug", "at": 0}, {"who": "mer", "do": "wave", "at": "w3"},

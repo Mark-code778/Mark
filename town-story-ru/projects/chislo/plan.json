@@ -111,22 +111,26 @@
    "set": "school_front",
    "place": {
     "kai": [
-     -1.3,
+     -2.2,
      0.5,
-     -90
+     -20
     ],
     "rosa": [
-     1.3,
+     2.2,
      0.5,
-     90
+     20
     ]
    },
    "do": [
     {
      "who": "kai",
-     "do": "give",
-     "to": "rosa",
-     "item": "cookie",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "wave",
      "at": "w1"
     },
     {
@@ -156,15 +160,19 @@
    "shots": [
     {
      "at": 0,
-     "on": "kai",
+     "on": [
+      "kai",
+      "rosa"
+     ],
      "size": "medium",
-     "az": 70
+     "az": 0,
+     "world_az": true
     },
     {
      "at": "w4",
      "on": "rosa",
      "size": "medium",
-     "az": -45
+     "az": 0
     }
    ],
    "life": [

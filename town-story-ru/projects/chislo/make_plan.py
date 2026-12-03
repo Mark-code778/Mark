@@ -62,7 +62,7 @@ BALL += _arc(2.55, HEAD, 3.06, HEAD, 6.1, 4)                                    
 BALL += _arc(3.06, HEAD, 3.6, (4.5, 1.6, 0.0), 5.6) + [[4.2, 6.5, 2.2, 0, 0.0]]          # off his head to the grass
 
 NIGHT = "night"
-DARK = {"base": "night", "lights": 0.05, "sun": {"energy": 0.8}, "ambient": {"color": "#4a56b8", "strength": 0.3}}  # lamp off
+DARK = {"base": "night", "lights": 0.05, "sun": {"energy": 0.3}, "ambient": {"color": "#3a4496", "strength": 0.12}}  # lamp off
 beats = [
  # 0 hook: numbers pop over people; Zoe runs through the shot
  dict(n=9, set="school_front", place={"nora": [-3.6, 0.5, 15], "kai": [0.0, 0.0, 0], "rosa": [3.6, 0.5, -15], "zoe": [-12, -3.5, -90]},
@@ -204,32 +204,33 @@ beats = [
       do=[{"who": "maks", "do": "face", "face": "sad", "at": 0}],
       signs=[num("maks", "1", 0, blink=[0], period=0.32)], shots=[sh(0, "maks", "close", 0)], life=[0, 0]),
  # 25 Friday: I found him in his room, in the dark, turning see-through; through his hand you could see the bed
- dict(n=22, set="bedroom", look=NIGHT, place={"leo": [8.0, 2.0, 90], "maks": [-5.9, -3.0, -90]}, ghost={"maks": 0.15},
+ dict(n=22, set="bedroom", look=NIGHT, props=[{"prop": "chair", "name": "стул", "pos": [-3.5, -2.5, 0.0], "yaw": -45}], place={"leo": [5.0, 5.0, 120], "maks": [-3.5, -2.5, -45]}, ghost={"maks": 0.15},
       overlay=[{"text": "ПЯТНИЦА", "style": "title", "to": 2.4}],
-      do=[{"who": "leo", "do": "walk", "to": [1.5, 1.0], "at": 0}, {"who": "maks", "do": "sit", "on": "bed", "at": 0},
+      do=[{"who": "leo", "do": "walk", "to": [1.0, -0.2], "at": 0}, {"who": "maks", "do": "sit", "on": "стул", "at": 0},
           {"who": "maks", "do": "face", "face": "sad", "at": 0}, {"who": "maks", "do": "ghost", "to": 0.5, "dur": 2.0, "at": "w10"},
-          {"who": "leo", "do": "face", "face": "shock", "at": "w14"}],
+          {"who": "leo", "do": "turn", "yaw": 55, "at": "w12"}, {"who": "leo", "do": "face", "face": "shock", "at": "w14"}],
       signs=[num("maks", "1", 0, z=4.7, blink=[0], period=0.5)],
-      shots=[sh(0, "leo", "medium", -40, follow=True), sh("w7", "maks", "medium", 0), sh("w13", "leo", "close", 0),
+      shots=[sh(0, "leo", "medium", -40, follow=True), sh("w7", "maks", "medium", 40), sh("w13", "leo", "close", 0),
              sh("w16", "maks", "close", -25)], life=[0, 0]),
  # 26 "Max, aren't you sad you only have one?" He looked at me and said quietly: "It was enough. While you were near."
- dict(n=22, set="bedroom", look=NIGHT, place={"leo": [-3.4, -1.0, -60], "maks": [-5.9, -3.0, -90]}, ghost={"maks": 0.5},
-      do=[{"who": "maks", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "worried", "at": 0},
+ dict(n=22, set="bedroom", look=NIGHT, props=[{"prop": "chair", "name": "стул", "pos": [-3.5, -2.5, 0.0], "yaw": -45}], place={"leo": [0.8, -0.3, 55], "maks": [-3.5, -2.5, -45]}, ghost={"maks": 0.5},
+      do=[{"who": "maks", "do": "sit", "on": "стул", "at": 0}, {"who": "leo", "do": "face", "face": "worried", "at": 0},
           {"who": "maks", "do": "look", "turn": -35, "at": "w10"}, {"who": "maks", "do": "face", "face": "teary", "at": "w14"}],
       signs=[num("maks", "1", 0, z=4.7, blink=[0], period=0.5)],
       shots=[sh(0, "leo", "medium", 0), sh("w9", "maks", "medium", -50), sh("w14", "maks", "close", 0), sh("w18", "leo", "close", 0)],
       life=[0, 0]),
  # 27 And then I understood. It shows not how many love you, but how many YOU love. His one is me. It faded because I pushed him away.
- dict(n=27, set="bedroom", look=NIGHT, place={"leo": [-3.4, -1.0, -60], "maks": [-5.9, -3.0, -90]}, ghost={"maks": 0.5},
-      do=[{"who": "maks", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "shock", "at": "w2"},
+ dict(n=27, set="bedroom", look=NIGHT, props=[{"prop": "chair", "name": "стул", "pos": [-3.5, -2.5, 0.0], "yaw": -45}], place={"leo": [0.8, -0.3, 55], "maks": [-3.5, -2.5, -45]}, ghost={"maks": 0.5},
+      do=[{"who": "maks", "do": "sit", "on": "стул", "at": 0}, {"who": "leo", "do": "shock", "at": "w2"},
           {"who": "leo", "do": "pose", "pose": "hands_on_head", "face": "terror", "at": "w14"},
           {"who": "leo", "do": "face", "face": "cry", "at": "w20"}],
       signs=[num("maks", "1", "w10", z=4.7, blink=[0], period=0.5, hide="w14"), num("leo", "200", 0)],
       shots=[sh(0, "leo", "close", 0), sh("w4", "leo", "medium", 15), sh("w10", "maks", "medium", -50), sh("w14", "leo", "medium", 0),
              sh("w20", "leo", "close", -10)], life=[0, 0]),
  # 28 I counted my two hundred.
- dict(n=4, set="bedroom", look=NIGHT, place={"leo": [-3.4, -1.0, -60]},
-      do=[{"who": "leo", "do": "face", "face": "worried", "at": 0}, {"who": "leo", "do": "look", "nod": -15, "turn": 20, "at": 0.2}],
+ dict(n=4, set="bedroom", look=NIGHT, props=[{"prop": "chair", "name": "стул", "pos": [-3.5, -2.5, 0.0], "yaw": -45}], place={"leo": [0.8, -0.3, 55], "maks": [-3.5, -2.5, -45]}, ghost={"maks": 0.5},
+      do=[{"who": "maks", "do": "sit", "on": "стул", "at": 0}, {"who": "leo", "do": "face", "face": "worried", "at": 0},
+          {"who": "leo", "do": "look", "nod": -15, "turn": 20, "at": 0.2}],
       signs=[num("leo", "200", 0)], shots=[sh(0, "leo", "medium", 0)], life=[0, 0]),
  # 29 friends
  dict(n=1, set="school_hall", place={"nora": [-2, 0.5, 20], "kai": [2, 0.5, -20]},

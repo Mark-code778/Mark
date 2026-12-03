@@ -51,6 +51,7 @@ PROPS = {
     "microphone":   dict(size=(1.2, 1.2, 4.9)),
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
     "cake":         dict(size=(2.0, 2.0, 1.95)),
+    "chair":        dict(size=(1.8, 1.7, 3.5)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
     "rocking_chair": dict(size=(2.2, 2.8, 4.0)),
@@ -78,7 +79,9 @@ HAND = {k for k, v in PROPS.items() if v.get("hand")}
 # Furniture tops per set: name -> (x0, y0, x1, y1, z). A prop "on" one gets z = top and x/y clamped inside.
 SURFACES = {
     "dining_room": {"dining_table": (-10.0, -8.4, 10.0, -3.6, 3.5)},
-    "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
+    "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5),
+                "desk_chair": (6.7, 1.6, 8.5, 3.4, 4.1), "nightstand": (-11.3, 3.0, -9.3, 4.8, 3.9),
+                "wardrobe": (-12.0, 5.7, -9.8, 9.7, 8.0)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
     "classroom": dict({"parta%d" % (r * 3 + c + 1): (x - 2.5, y - 1.1, x + 2.5, y + 1.1, 2.38)

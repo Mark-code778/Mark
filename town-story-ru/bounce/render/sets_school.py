@@ -398,111 +398,247 @@ def cafeteria(rng, lk):
 
 
 def bedroom(rng, lk):
+    """Kid's bedroom (2026-12-03 v2, «Число»: "make the room more detailed"). Same layout as v1 (mirror centre of
+    the back wall, window right, bed along the left wall, desk on the right, door + wardrobe on the front wall) so
+    staging keeps working; the middle of the room (x -7..7, y -8..6) stays free."""
     X, Y, H = 12.0, 10.0, 10.0
+    lights = lk.get("lights", 1.0)                 # look {"lights": 0.05}: lamp off, only moonlight from the window
+    dark = lights <= 0.5
+    MC = {}
+
+    def m(name, col, rough=0.6, **kw):
+        if (name, col) not in MC:
+            MC[(name, col)] = mat(name, col, rough, **kw)
+        return MC[(name, col)]
+
+    def glow(name, col, strength):
+        if (name, col) not in MC:
+            MC[(name, col)] = emit_mat(name, col, strength)
+        return MC[(name, col)]
+
     planks = _noise_mat("planks", "#c98f58", "#b77c48", scale=6.0, rough=0.5, bump=0.1, detail=2)
     plane("room_floor", -X - 20, -Y - 20, X + 20, Y + 20, 0.0, planks)
-    wallm = mat("room_wall", "#bfe6dc", 0.8)
-    stripe = mat("room_stripe", "#ffd166", 0.6)
-    trim = mat("trim", "#ffffff", 0.5)
-    pcols = [mat("rposter%d" % i, c, 0.6) for i, c in enumerate(
+    fl = Batch("floor_lines")                      # plank seams (raised 2 mm: never coplanar with the floor)
+    for k in range(-9, 10):
+        fl.box((k * 1.3, 0.0, 0.01), (0.04, 2 * Y, 0.02), m("seam", "#9a6a3e", 0.7))
+    fl.build(shadows=False)
+    wallm = m("room_wall", "#bfe6dc", 0.8)
+    wain = m("room_wainscot", "#8fd3c3", 0.7)
+    stripe = m("room_stripe", "#ffd166", 0.6)
+    trim = m("trim", "#ffffff", 0.5)
+    wood = m("frame_wood", "#8a5a33", 0.5)
+    lwood = m("desk_wood", "#e0a868", 0.5)
+    pcols = [m("rposter%d" % i, c, 0.6) for i, c in enumerate(
         ("#ff6f59", "#4361ee", "#ffd23f", "#7b2cbf", "#06d6a0", "#ffffff"))]
+    book_cols = [m("book%d" % i, c, 0.6) for i, c in enumerate(
+        ("#e63946", "#457b9d", "#f4a261", "#2a9d8f", "#9b5de5", "#ffbe0b", "#1d3557", "#ef476f"))]
 
     def wall(name, c, size, p, n, extra=None):
         B = Batch(name)
         B.box((c[0], c[1], H / 2), (size[0], size[1], H), wallm)
-        B.box((c[0], c[1], 3.4), (size[0] + 0.02, size[1] + 0.02, 0.5), stripe)
-        B.box((c[0], c[1], 0.25), (size[0] + 0.04, size[1] + 0.04, 0.5), trim)
+        B.box((c[0], c[1], 1.85), (size[0] + 0.03, size[1] + 0.03, 2.6), wain)        # lower panels
+        B.box((c[0], c[1], 3.4), (size[0] + 0.06, size[1] + 0.06, 0.5), stripe)        # chair rail
+        B.box((c[0], c[1], 0.25), (size[0] + 0.06, size[1] + 0.06, 0.5), trim)         # skirting
+        B.box((c[0], c[1], H - 0.2), (size[0] + 0.06, size[1] + 0.06, 0.4), trim)      # ceiling cove
         objs = B.build()
         if extra:
             objs += extra()
         cutaway(objs, p, n)
 
-    def back():                                  # y = -Y: mirror (centre), window (right), posters
+    def framed(B, x, y, z, w, h, facing, body, motif):
+        """Poster in a wooden frame on a wall at y (facing +1 -> +y) with a simple picture on it."""
+        B.box((x, y + facing * 0.06, z), (w + 0.3, 0.12, h + 0.3), wood)
+        B.box((x, y + facing * 0.16, z), (w, 0.1, h), body)
+        f = y + facing * 0.25
+        if motif == "rocket":
+            B.box((x, f, z + 0.2), (0.6, 0.08, 1.8), m("rk_body", "#f1faee", 0.5))
+            B.cone((x, f - facing * 0.04, z + 1.1), 0.32, 0.0, 0.7, m("rk_nose", "#e63946", 0.5), sides=4)
+            B.box((x, f, z - 0.75), (1.2, 0.08, 0.4), m("rk_fin", "#e63946", 0.5))
+            B.box((x, f, z - 1.15), (0.4, 0.08, 0.5), glow("rk_fire", "#ffb703", 2.0))
+            for k in range(5):
+                B.box((x + rng.uniform(-w / 2.6, w / 2.6), f, z + rng.uniform(-h / 2.6, h / 2.6)),
+                      (0.12, 0.06, 0.12), m("rk_star", "#ffd166", 0.5))
+        elif motif == "game":
+            for k in range(4):
+                B.box((x - w / 3 + k * w / 4.5, f, z - h / 4 + (k % 2) * 0.5), (0.7, 0.08, 0.7), pcols[k])
+            B.box((x, f, z + h / 4), (w * 0.7, 0.08, 0.35), m("gm_title", "#ffffff", 0.5))
+
+    def back():                                  # y = -Y: mirror (centre), window (right), posters, garland
         out = []
         out.append(mirror((0.0, -Y + 0.46, 4.6), 3.6, 7.2))
         fr = Batch("mirror_frame")
-        wood = mat("frame_wood", "#8a5a33", 0.5)
         fr.box((0.0, -Y + 0.25, 4.6), (4.2, 0.3, 7.8), wood)
         out += fr.build()
         wb = Batch("window")
-        dark = lk.get("lights", 1.0) <= 0.5
-        wb.box((7.0, -Y + 0.3, 5.6), (5.0, 0.1, 4.4), emit_mat("bedroom_sky", "#22346e" if dark else "#bfe6ff",
-                                                                 1.2 if dark else 1.8))
-        wb.box((7.0, -Y + 0.35, 5.6), (5.4, 0.2, 0.25), trim)
-        wb.box((7.0, -Y + 0.35, 5.6), (0.25, 0.2, 4.8), trim)
-        wb.box((4.1, -Y + 0.5, 5.4), (1.0, 0.4, 6.0), mat("curtain", "#ff5d73", 0.8))
-        wb.box((9.9, -Y + 0.5, 5.4), (1.0, 0.4, 6.0), mat("curtain", "#ff5d73", 0.8))
-        posters(wb, rng, -10.5, -3.0, -Y + 0.1, 4.2, 8.8, 1, pcols, every=(3.4, 4.0))
+        wb.box((7.0, -Y + 0.3, 5.6), (5.0, 0.1, 4.4), glow("bedroom_sky", "#22346e" if dark else "#bfe6ff",
+                                                           1.2 if dark else 1.8))
+        if dark or lk.get("night") or lk.get("name") == "night":
+            for k in range(7):                     # stars + moon behind the glass
+                wb.box((rng.uniform(4.9, 9.1), -Y + 0.37, rng.uniform(4.0, 7.6)), (0.1, 0.02, 0.1),
+                       glow("win_star", "#fff6d5", 4.0))
+            wb.cone((8.4, -Y + 0.38, 6.9), 0.45, 0.45, 0.02, glow("win_moon", "#fff3c4", 3.0), sides=16)
+        wb.box((7.0, -Y + 0.4, 5.6), (5.4, 0.2, 0.25), trim)
+        wb.box((7.0, -Y + 0.4, 5.6), (0.25, 0.2, 4.8), trim)
+        wb.box((7.0, -Y + 0.4, 7.9), (5.6, 0.25, 0.3), trim)
+        wb.box((7.0, -Y + 0.65, 3.35), (6.0, 0.9, 0.25), trim)                          # sill
+        wb.box((7.0, -Y + 0.75, 8.45), (7.6, 0.12, 0.12), m("rod", "#5c4033", 0.4))     # curtain rod
+        for x0, sgn in ((4.1, -1), (9.9, 1)):                                            # pleated curtains
+            for k in range(3):
+                wb.box((x0 + sgn * (k - 1) * 0.36, -Y + 0.75 + (k % 2) * 0.08, 5.6), (0.38, 0.3, 5.6),
+                       m("curtain%d" % (k % 2), "#ff5d73" if k % 2 else "#ff7b8f", 0.85))
+        wb.cone((8.6, -Y + 0.75, 3.48), 0.32, 0.4, 0.55, m("pot", "#d9734e", 0.7), sides=10)  # plant on the sill
+        for k in range(4):
+            wb.cone((8.6 + rng.uniform(-0.25, 0.25), -Y + 0.75, 4.0 + k * 0.18), 0.42 - k * 0.07, 0.05, 0.6,
+                    m("leaf", "#2a9d8f", 0.7), sides=7, rot=rng.uniform(0, 3))
+        framed(wb, -7.4, -Y, 6.2, 3.0, 4.0, 1, m("pst_space", "#14213d", 0.7), "rocket")
+        framed(wb, -3.6, -Y, 7.0, 2.2, 2.6, 1, m("pst_game", "#8ecae6", 0.7), "game")
+        # garland along the top of the back wall: wire + glowing bulbs (off when the room is dark)
+        for k in range(23):
+            x = -11.0 + k * 1.0
+            z = 9.25 - 0.35 * math.sin(math.pi * ((k % 6) / 6.0))
+            wb.box((x, -Y + 0.3, z + 0.12), (1.0, 0.04, 0.04), m("wire", "#333333", 0.5))
+            wb.cone((x, -Y + 0.35, z - 0.18), 0.12, 0.12, 0.26,
+                    glow("bulb%d" % (k % 4), ("#ffd166", "#ff6b6b", "#4cc9f0", "#80ed99")[k % 4],
+                         0.4 if dark else 3.0), sides=8)
         out += wb.build()
         return out
 
-    def left():                                  # x = -X: bed
+    def left():                                  # x = -X: bed (head at y = -8), shelf of books above it
         bb = Batch("bed")
-        bb.box((-X + 3.4, -3.0, 0.9), (6.4, 10.5, 1.8), mat("bed_frame", "#8a5a33", 0.6))
-        bb.box((-X + 3.4, -3.0, 2.1), (6.0, 10.0, 0.8), mat("mattress", "#ffffff", 0.7))
-        bb.box((-X + 3.4, -1.6, 2.6), (6.2, 7.4, 0.3), mat("blanket", "#3f7be0", 0.75))
-        bb.box((-X + 3.4, -7.0, 2.8), (4.0, 1.6, 0.8), mat("pillow", "#fff8e6", 0.8))
-        bb.box((-X + 0.4, -3.0, 2.8), (0.5, 10.6, 5.6), mat("headboard", "#8a5a33", 0.6))
-        for k in range(3):
-            bb.box((-X + 0.1, 3.0 + k * 2.6, 7.0), (0.08, 2.0, 2.6), rng.choice(pcols))
+        bx = -X + 3.4
+        for yy in (-8.0, 2.0):                                                            # legs
+            for xx in (bx - 2.9, bx + 2.9):
+                bb.box((xx, yy, 0.35), (0.4, 0.4, 0.7), wood)
+        bb.box((bx, -3.0, 1.0), (6.4, 10.5, 0.7), wood)                                   # frame
+        bb.box((bx, -3.0, 1.75), (6.0, 10.0, 0.8), m("mattress", "#ffffff", 0.7))
+        bb.box((bx, 2.35, 2.0), (6.4, 0.35, 2.6), wood)                                   # footboard
+        bb.box((bx, -8.3, 2.9), (6.4, 0.35, 4.4), wood)                                   # headboard
+        q = (m("quilt_a", "#3f7be0", 0.8), m("quilt_b", "#74c0fc", 0.8))
+        for i in range(4):                                                               # checked quilt
+            for j in range(5):
+                bb.box((bx - 2.25 + i * 1.5, -5.4 + j * 1.5, 2.29), (1.5, 1.5, 0.28), q[(i + j) % 2])
+        bb.box((bx, -1.65, 2.2), (6.3, 7.6, 0.2), q[0])                                  # quilt edge
+        bb.box((bx - 1.4, -7.0, 2.6), (2.4, 1.4, 0.75), m("pillow", "#fff8e6", 0.8))
+        bb.box((bx + 1.4, -7.0, 2.6), (2.4, 1.4, 0.75), m("pillow2", "#ffe5ec", 0.8))
+        teddy = m("teddy", "#b5835a", 0.9)                                               # teddy on the pillow
+        bb.cone((bx + 1.6, -6.7, 2.95), 0.55, 0.4, 0.9, teddy, sides=10)
+        bb.cone((bx + 1.6, -6.7, 3.85), 0.45, 0.35, 0.65, teddy, sides=10)
+        for ex in (-0.32, 0.32):
+            bb.cone((bx + 1.6 + ex, -6.7, 4.4), 0.17, 0.12, 0.2, teddy, sides=8)
+        bb.box((bx + 1.6, -6.35, 4.1), (0.3, 0.1, 0.2), m("teddy_nose", "#3a2a1a", 0.6))
+        bb.box((-X + 0.45, -4.0, 6.4), (0.7, 6.5, 0.2), wood)                            # shelf over the bed
+        y = -7.0
+        while y < -1.0:
+            w = rng.uniform(0.25, 0.45)
+            hb = rng.uniform(0.9, 1.4)
+            bb.box((-X + 0.5, y + w / 2, 6.5 + hb / 2), (0.55, w, hb), rng.choice(book_cols))
+            y += w + 0.04
+        bb.box((-X + 0.5, -1.1, 7.0), (0.5, 0.5, 0.9), m("trophy", "#ffd23f", 0.3, spec=0.6))
+        for k in range(1):                                                               # small framed picture
+            bb.box((-X + 0.06, 3.6 + k * 2.6, 7.0), (0.12, 2.1, 2.5), wood)
+            bb.box((-X + 0.16, 3.6 + k * 2.6, 7.0), (0.1, 1.8, 2.2), pcols[k])
+            bb.box((-X + 0.25, 3.6 + k * 2.6, 6.8), (0.06, 0.9, 0.9), pcols[(k + 3) % len(pcols)])
+        # wardrobe in the front-left corner (not on the front wall: the camera stands there)
+        bb.box((-X + 1.1, 7.7, 4.0), (2.2, 4.0, 8.0), lwood)
+        bb.box((-X + 2.23, 7.7, 4.2), (0.05, 0.06, 7.4), wood)
+        for sy in (-0.35, 0.35):
+            bb.box((-X + 2.27, 7.7 + sy, 4.2), (0.08, 0.12, 0.9), m("knob", "#d4a017", 0.3))
+        # nightstand at the bed's foot side with a glowing lamp and an alarm clock
+        bb.box((-10.3, 3.9, 1.2), (2.0, 1.8, 2.4), lwood)
+        bb.box((-10.3, 4.82, 1.6), (1.6, 0.05, 0.12), m("knob", "#d4a017", 0.3))
+        bb.cone((-10.6, 3.8, 2.4), 0.3, 0.2, 0.9, m("lamp_base", "#ffffff", 0.4), sides=10)
+        bb.cone((-10.6, 3.8, 3.3), 0.6, 0.35, 0.65, glow("nl_shade", "#ffd8a8", 0.3 if dark else 1.6), sides=12)
+        bb.box((-9.7, 4.2, 2.65), (0.55, 0.35, 0.5), m("clock", "#ef476f", 0.5))
+        bb.box((-9.7, 4.39, 2.65), (0.4, 0.02, 0.35), m("clock_face", "#ffffff", 0.5))
         return bb.build()
 
-    def right():                                 # x = +X: desk, shelf, lamp
+    def right():                                 # x = +X: desk, chair, bookshelf, corkboard, lamp
         out = [place("bookshelf", (X - 1.4, -6.5, 0.0), yaw=-90, scale=0.9)]
         db = Batch("desk")
-        wood = mat("desk_wood", "#e0a868", 0.5)
-        db.box((X - 1.8, 2.5, 3.0), (3.2, 6.0, 0.3), wood)
+        db.box((X - 1.8, 2.5, 3.0), (3.2, 6.0, 0.3), lwood)
         for dy in (-0.3, 5.3):
-            db.box((X - 1.8, dy, 1.45), (3.0, 0.3, 2.9), wood)
-        db.box((X - 1.6, 1.0, 3.9), (1.2, 1.6, 1.4), mat("monitor", "#202631", 0.4))
-        db.box((X - 2.0, 1.0, 3.9), (0.05, 1.4, 1.1), emit_mat("screen", "#5ec8ff", 1.2))
-        db.box((X - 1.8, 4.3, 3.5), (0.6, 0.6, 0.7), mat("lamp", "#ffcf4d", 0.5))
+            db.box((X - 1.8, dy, 1.45), (3.0, 0.3, 2.9), lwood)
+        db.box((X - 1.2, 3.9, 2.0), (1.8, 1.8, 1.6), lwood)                              # drawers
+        db.box((X - 2.13, 3.9, 2.0), (0.05, 0.6, 0.12), m("knob", "#d4a017", 0.3))
+        db.box((X - 1.4, 1.0, 3.95), (0.3, 1.8, 1.3), m("monitor", "#202631", 0.4))
+        db.box((X - 1.55, 1.0, 3.95), (0.02, 1.6, 1.1), glow("screen", "#5ec8ff", 1.2))
+        db.box((X - 1.3, 1.0, 3.25), (0.4, 0.4, 0.2), m("monitor", "#202631", 0.4))
+        db.box((X - 2.5, 1.0, 3.2), (0.6, 1.6, 0.08), m("keyboard", "#e9ecef", 0.5))
+        for k in range(4):                                                               # stack of books
+            db.box((X - 1.6, 2.9, 3.25 + k * 0.22), (1.0 - k * 0.05, 0.75, 0.2), book_cols[k])
+        db.cone((X - 2.4, 3.4, 3.15), 0.2, 0.2, 0.5, m("pen_cup", "#4361ee", 0.5), sides=10)
         for k in range(3):
-            db.box((X - 0.1, -1.0 + k * 3.0, 7.0), (0.08, 2.2, 2.8), rng.choice(pcols))
+            db.box((X - 2.4 + (k - 1) * 0.08, 3.4, 3.8), (0.05, 0.05, 0.5), pcols[k])
+        db.box((X - 1.8, 4.6, 3.5), (0.6, 0.6, 0.7), m("lamp", "#ffcf4d", 0.5))
+        db.cone((X - 1.8, 4.6, 3.85), 0.5, 0.25, 0.5, m("lamp", "#ffcf4d", 0.5), sides=10)
+        db.box((X - 0.15, 2.5, 6.6), (0.12, 4.6, 2.8), wood)                              # corkboard
+        db.box((X - 0.25, 2.5, 6.6), (0.1, 4.2, 2.4), m("cork", "#d29a5c", 0.85))
+        for k in range(6):                                                               # photos / notes
+            db.box((X - 0.32 - 0.02 * k, 0.9 + (k % 3) * 1.3 + rng.uniform(-0.15, 0.15),
+                    6.0 + (k // 3) * 1.1), (0.04, 0.9, 0.7), rng.choice(pcols))
+        dc = m("desk_chair", "#4361ee", 0.6)                                             # desk chair
+        cx = X - 4.4
+        db.box((cx, 2.5, 1.55), (1.6, 1.6, 0.3), dc)
+        db.box((cx - 0.75, 2.5, 2.9), (0.2, 1.5, 2.4), dc)
+        db.cone((cx, 2.5, 0.25), 0.15, 0.15, 1.2, m("metal", "#adb5bd", 0.45), sides=8)
+        db.box((cx, 2.5, 0.2), (1.5, 0.2, 0.15), m("metal", "#adb5bd", 0.45))
+        db.box((cx, 2.5, 0.2), (0.2, 1.5, 0.15), m("metal", "#adb5bd", 0.45))
         out += db.build()
-        point((X - 1.8, 4.3, 4.6), "#ffcf8a", 120.0, 0.4)
+        if not dark:
+            point((X - 1.8, 4.6, 4.6), "#ffcf8a", 120.0, 0.4)
         return out
 
     wall("room_back", (0, -Y - 0.25), (2 * X, 0.5), (0, -Y, 0), (0, 1, 0), back)
-    def front():                                 # y = +Y: bedroom door, posters, hamper (seen in the mirror POV)
+
+    def front():                                 # y = +Y: bedroom door, wardrobe, clock, hamper
         fb = Batch("room_front_dressing")
         fb.box((-6.0, Y - 0.15, 4.0), (4.6, 0.3, 8.2), trim)
-        fb.box((-6.0, Y - 0.3, 3.9), (3.8, 0.2, 7.8), mat("room_door", "#f2f2ee", 0.5))
-        fb.box((-4.7, Y - 0.45, 3.8), (0.25, 0.2, 0.25), mat("knob", "#d4a017", 0.3))
-        posters(fb, rng, -2.0, 10.5, Y - 0.1, 4.2, 8.8, -1, pcols, every=(3.2, 4.0))
-        fb.box((8.0, Y - 1.5, 1.2), (2.2, 2.2, 2.4), mat("hamper", "#7bdff2", 0.7))
+        fb.box((-6.0, Y - 0.3, 3.9), (3.8, 0.2, 7.8), m("room_door", "#f2f2ee", 0.5))
+        fb.box((-6.0, Y - 0.45, 5.6), (2.8, 0.1, 2.0), m("door_panel", "#e5e5df", 0.5))
+        fb.box((-6.0, Y - 0.45, 2.2), (2.8, 0.1, 2.0), m("door_panel", "#e5e5df", 0.5))
+        fb.box((-4.7, Y - 0.5, 3.8), (0.25, 0.2, 0.25), m("knob", "#d4a017", 0.3))
+        fb.cone((7.5, Y - 0.32, 7.2), 0.75, 0.75, 0.12, m("wclock", "#ffffff", 0.4), sides=20, rot=0)
+        framed(fb, 7.5, Y, 4.6, 2.6, 3.0, -1, pcols[1], "game")
+        fb.box((10.0, Y - 1.5, 1.2), (2.2, 2.2, 2.4), m("hamper", "#7bdff2", 0.7))
         return fb.build()
 
     wall("room_front", (0, Y + 0.25), (2 * X, 0.5), (0, Y, 0), (0, -1, 0), front)
     wall("room_left", (-X - 0.25, 0), (0.5, 2 * Y), (-X, 0, 0), (1, 0, 0), left)
     wall("room_right", (X + 0.25, 0), (0.5, 2 * Y), (X, 0, 0), (-1, 0, 0), right)
     rb = Batch("rug")
-    rb.cone((0.0, -2.0, 0.0), 4.6, 4.6, 0.06, mat("rug", "#ff8fab", 0.95), sides=28)
-    rb.cone((0.0, -2.0, 0.0), 3.0, 3.0, 0.08, mat("rug2", "#ffd6e0", 0.95), sides=28)
+    rb.cone((0.0, -2.0, 0.0), 4.6, 4.6, 0.06, m("rug", "#ff8fab", 0.95), sides=28)
+    rb.cone((0.0, -2.0, 0.0), 4.0, 4.0, 0.08, m("rug3", "#ffffff", 0.95), sides=28)
+    rb.cone((0.0, -2.0, 0.0), 3.6, 3.6, 0.1, m("rug2", "#ffd6e0", 0.95), sides=28)
     rb.build(shadows=False)
     bb = Batch("beanbag")                        # the beanbag Leo saves for his best friend (cold_turkey)
-    bb.cone((-5.2, 2.0, 0.0), 1.6, 1.3, 1.1, mat("beanbag", "#f2c230", 0.85), sides=14)
-    bb.cone((-5.2, 2.0, 1.1), 1.3, 0.5, 0.6, mat("beanbag", "#f2c230", 0.85), sides=14)
+    bb.cone((-5.2, 2.0, 0.0), 1.6, 1.3, 1.1, m("beanbag", "#f2c230", 0.85), sides=14)
+    bb.cone((-5.2, 2.0, 1.1), 1.3, 0.5, 0.6, m("beanbag", "#f2c230", 0.85), sides=14)
     bb.build()
     tb = Batch("toys")
-    tb.box((5.5, 6.5, 1.0), (3.0, 2.0, 2.0), mat("toybox", "#ef476f", 0.6))
-    tb.box((5.5, 6.5, 2.05), (3.1, 2.1, 0.15), mat("toybox_lid", "#ffd166", 0.6))
-    tb.cone((3.2, 6.8, 0.0), 0.8, 0.8, 1.6, mat("ball", "#06d6a0", 0.5), sides=12)
+    tb.box((5.5, 6.5, 1.0), (3.0, 2.0, 2.0), m("toybox", "#ef476f", 0.6))
+    tb.box((5.5, 6.5, 2.05), (3.1, 2.1, 0.15), m("toybox_lid", "#ffd166", 0.6))
+    tb.cone((3.2, 6.8, 0.0), 0.8, 0.8, 1.6, m("ball", "#06d6a0", 0.5), sides=12)
+    for k, (bx_, by_, bz_) in enumerate(((7.6, 5.6, 0.35), (8.4, 5.9, 0.35), (8.0, 5.7, 1.05))):   # toy blocks
+        tb.box((bx_, by_, bz_), (0.7, 0.7, 0.7), pcols[k], yaw=rng.uniform(-20, 20))
+    tb.box((7.9, 7.6, 0.35), (1.4, 0.7, 0.4), m("toycar", "#e63946", 0.5))                 # toy car
+    for wx in (7.4, 8.4):
+        tb.cone((wx, 7.6, 0.0), 0.2, 0.2, 0.05, m("tyre", "#222222", 0.7), sides=10)
     tb.build()
     C = Batch("room_ceiling")
-    C.box((0, 0, H + 0.2), (2 * X + 40, 2 * Y + 40, 0.4), mat("ceiling", "#fbfbfb", 0.8))
-    lights = lk.get("lights", 1.0)                 # look {"lights": 0.05}: lamp off, only moonlight from the window
-    C.cone((0.0, 0.0, H - 0.25), 1.6, 1.4, 0.25, emit_mat("ceil_lamp", "#fff7e8", 2.5 if lights > 0.5 else 0.05),
+    C.box((0, 0, H + 0.2), (2 * X + 40, 2 * Y + 40, 0.4), m("ceiling", "#fbfbfb", 0.8))
+    C.cone((0.0, 0.0, H - 0.4), 0.95, 0.4, 0.4, m("shade", "#f6d7a7", 0.7), sides=20)       # lamp shade
+    C.cone((0.0, 0.0, H - 0.42), 0.72, 0.72, 0.05, glow("ceil_lamp", "#ffe9c8", 0.7 if lights > 0.5 else 0.05),
            sides=20)
     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
     if lights > 0.02:
-        ca = area_light((0.0, 0.0, H - 0.4), (5.0, 5.0), 900.0 * lights, "#fff1e0", shadow=True, square=True)
+        ca = area_light((0.0, 0.0, H - 0.7), (5.0, 5.0), 900.0 * lights, "#fff1e0", shadow=True, square=True)
         ca.data.specular_factor = 0.0     # no glaring lamp square in the mirror behind people (2026-12-03)
     if lights > 0.5:
         area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 500.0, "#d9efff", shadow=False, rot=(math.radians(90), 0, 0))
+        point((-10.6, 3.8, 3.6), "#ffc078", 60.0, 0.3)                                    # night light glow
     else:                                          # cold moonlight through the window
-        area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 650.0, "#8fa8ff", shadow=False, rot=(math.radians(90), 0, 0))
-        area_light((0.0, Y - 1.0, 6.0), (8.0, 4.0), 160.0, "#6f86e8", shadow=False, rot=(math.radians(-90), 0, 0))
+        area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 300.0, "#8fa8ff", shadow=False, rot=(math.radians(90), 0, 0))
+        area_light((0.0, Y - 1.0, 6.0), (8.0, 4.0), 45.0, "#6f86e8", shadow=False, rot=(math.radians(-90), 0, 0))
 
 
 # ------------------------------------------------------------------ park

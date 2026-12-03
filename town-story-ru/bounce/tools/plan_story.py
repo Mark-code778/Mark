@@ -660,8 +660,12 @@ def build_beat(plan, i):
             A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
         elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
             on = d.get("on", "floor")
+            lib = [pr for pr in b.get("props", []) if pr.get("prop") and on in (pr.get("name"), pr.get("prop"))
+                   and pr.get("pos")]
             if on == "floor":
                 st_ = dict(h=0.0)
+            elif lib:                                # a chair placed by the beat: {"prop": "chair", "pos", "yaw"}
+                st_ = dict(x=lib[0]["pos"][0], y=lib[0]["pos"][1], yaw=lib[0].get("yaw", 0), h=1.55)
             else:
                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False

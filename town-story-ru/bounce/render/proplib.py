@@ -626,12 +626,24 @@ def cake(k):
         k.sphere(0.07, (x, y, 1.83), "#ffb347", scale=(1, 1, 1.7), emit=6.0)
 
 
+
+def chair(k):
+    """Plain wooden chair (2026-12-03, «Число»: Max sits in his dark room). Faces +y; seat top at 1.55."""
+    wood, dark = "#b7793f", "#8a5a2b"
+    for x in (-0.75, 0.75):
+        for y in (-0.7, 0.7):
+            k.box((0.18, 0.18, 1.45), (x, y, 0.72), dark, bevel=0.04)                     # legs
+        k.box((0.16, 0.16, 2.0), (x, -0.75, 2.45), dark, bevel=0.04)                     # back posts
+    k.box((1.8, 1.7, 0.2), (0, 0, 1.45), wood, bevel=0.05)                               # seat
+    k.box((1.6, 0.14, 0.9), (0, -0.75, 3.0), wood, bevel=0.05)                           # back rest
+    k.box((1.6, 0.12, 0.2), (0, -0.75, 2.1), wood, bevel=0.03)
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake chair").split()}
 
 
 def build(name, parent=None):

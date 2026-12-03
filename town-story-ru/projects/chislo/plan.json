@@ -2023,7 +2023,17 @@
   {
    "text": "Забыл, что он боится темноты.",
    "set": "bedroom",
-   "look": "night",
+   "look": {
+    "base": "night",
+    "lights": 0.05,
+    "sun": {
+     "energy": 0.8
+    },
+    "ambient": {
+     "color": "#4a56b8",
+     "strength": 0.3
+    }
+   },
    "place": {
     "maks": [
      0,

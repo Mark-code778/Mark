@@ -67,6 +67,7 @@ if FR:
     scene.frame_start, scene.frame_end = int(a), int(b)
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
+scene.render.filter_size = 2.0       # softer pixel filter: fine grass/asphalt detail stops shimmering (2026-12-03)
 final = QUALITY == "final"
 for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
                   ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),

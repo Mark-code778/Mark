@@ -62,6 +62,7 @@ BALL += _arc(2.55, HEAD, 3.06, HEAD, 6.1, 4)                                    
 BALL += _arc(3.06, HEAD, 3.6, (4.5, 1.6, 0.0), 5.6) + [[4.2, 6.5, 2.2, 0, 0.0]]          # off his head to the grass
 
 NIGHT = "night"
+DARK = {"base": "night", "lights": 0.05, "sun": {"energy": 0.8}, "ambient": {"color": "#4a56b8", "strength": 0.3}}  # lamp off
 beats = [
  # 0 hook: numbers pop over people; Zoe runs through the shot
  dict(n=9, set="school_front", place={"nora": [-3.6, 0.5, 15], "kai": [0.0, 0.0, 0], "rosa": [3.6, 0.5, -15], "zoe": [-12, -3.5, -90]},
@@ -195,7 +196,7 @@ beats = [
       props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": 0.0}],
       signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 0)], life=[0, 0]),
  # 23 forgot that he's afraid of the dark
- dict(n=5, set="bedroom", look=NIGHT, place={"maks": [0, 0, 0]},
+ dict(n=5, set="bedroom", look=DARK, place={"maks": [0, 0, 0]},
       do=[{"who": "maks", "do": "face", "face": "terror", "at": 0}, {"who": "maks", "do": "shock", "at": 0.3}],
       signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 0)], life=[0, 0]),
  # 24 and his one blinked more and more often

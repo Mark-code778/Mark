@@ -424,7 +424,9 @@ def bedroom(rng, lk):
         fr.box((0.0, -Y + 0.25, 4.6), (4.2, 0.3, 7.8), wood)
         out += fr.build()
         wb = Batch("window")
-        wb.box((7.0, -Y + 0.3, 5.6), (5.0, 0.1, 4.4), emit_mat("bedroom_sky", "#bfe6ff", 1.8))
+        dark = lk.get("lights", 1.0) <= 0.5
+        wb.box((7.0, -Y + 0.3, 5.6), (5.0, 0.1, 4.4), emit_mat("bedroom_sky", "#22346e" if dark else "#bfe6ff",
+                                                                 1.2 if dark else 1.8))
         wb.box((7.0, -Y + 0.35, 5.6), (5.4, 0.2, 0.25), trim)
         wb.box((7.0, -Y + 0.35, 5.6), (0.25, 0.2, 4.8), trim)
         wb.box((4.1, -Y + 0.5, 5.4), (1.0, 0.4, 6.0), mat("curtain", "#ff5d73", 0.8))
@@ -488,10 +490,17 @@ def bedroom(rng, lk):
     tb.build()
     C = Batch("room_ceiling")
     C.box((0, 0, H + 0.2), (2 * X + 40, 2 * Y + 40, 0.4), mat("ceiling", "#fbfbfb", 0.8))
-    C.cone((0.0, 0.0, H - 0.25), 1.6, 1.4, 0.25, emit_mat("ceil_lamp", "#fff7e8", 2.5), sides=20)
+    lights = lk.get("lights", 1.0)                 # look {"lights": 0.05}: lamp off, only moonlight from the window
+    C.cone((0.0, 0.0, H - 0.25), 1.6, 1.4, 0.25, emit_mat("ceil_lamp", "#fff7e8", 2.5 if lights > 0.5 else 0.05),
+           sides=20)
     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
-    area_light((0.0, 0.0, H - 0.4), (5.0, 5.0), 900.0, "#fff1e0", shadow=True, square=True)
-    area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 500.0, "#d9efff", shadow=False, rot=(math.radians(90), 0, 0))
+    if lights > 0.02:
+        area_light((0.0, 0.0, H - 0.4), (5.0, 5.0), 900.0 * lights, "#fff1e0", shadow=True, square=True)
+    if lights > 0.5:
+        area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 500.0, "#d9efff", shadow=False, rot=(math.radians(90), 0, 0))
+    else:                                          # cold moonlight through the window
+        area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 650.0, "#8fa8ff", shadow=False, rot=(math.radians(90), 0, 0))
+        area_light((0.0, Y - 1.0, 6.0), (8.0, 4.0), 160.0, "#6f86e8", shadow=False, rot=(math.radians(-90), 0, 0))
 
 
 # ------------------------------------------------------------------ park
@@ -608,7 +617,7 @@ def school_front(rng, lk):
     # entrance: pillars, canopy, glass doors, steps
     B.box((0, Y0 + 0.2, 4.8), (11.0, 0.4, 9.6), frame)
     for k in (-1, 1):
-        B.box((k * 2.4, Y0 + 0.3, 4.3), (4.4, 0.2, 8.6), glass)
+        B.box((k * 2.4, Y0 + 0.47, 4.3), (4.4, 0.12, 8.6), glass)   # in front of the frame (was coplanar: flickered)
         B.box((k * 6.6, Y0 + 5.0, 5.5), (1.2, 1.2, 11.0), trim)
     B.box((0, Y0 + 3.0, 11.2), (16.0, 7.0, 0.8), trim)
     for k in range(3):

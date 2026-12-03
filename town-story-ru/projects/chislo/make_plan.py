@@ -69,10 +69,10 @@ beats = [
       signs=[num("nora", "12", "w2", quiet=False), num("kai", "57", "w4", quiet=False), num("rosa", "8", "w6", quiet=False)],
       shots=[wide0(0, ["nora", "kai", "rosa"], "medium"), sh("w5", "kai", "medium", 0)], life=[2, 1]),
  # 1 it shows how many people love you: Kai hugs Rosa, her 8 becomes 9
- dict(n=6, set="school_front", place={"kai": [-1.3, 0.5, -60], "rosa": [1.3, 0.5, 60]},
+ dict(n=6, set="school_front", place={"kai": [-1.3, 0.5, -90], "rosa": [1.3, 0.5, 90]},
       do=[{"who": "kai", "do": "give", "to": "rosa", "item": "cookie", "at": "w1"}, {"who": "rosa", "do": "face", "face": "joy", "at": "w3"}],
       signs=[num("rosa", "8", 0, hide="w4"), num("rosa", "9", "w4", quiet=False)],
-      shots=[sh(0, "kai", "medium", 68), sh("w4", "rosa", "medium", -60)], life=[2, 1]),
+      shots=[sh(0, "kai", "medium", 70), sh("w4", "rosa", "medium", -45)], life=[2, 1]),
  # 2 the mayor: 3000 like a crown
  dict(n=11, set="town_hall", place={"mer": [0, -2.0, 0]},
       do=[{"who": "mer", "do": "face", "face": "smug", "at": 0}, {"who": "mer", "do": "wave", "at": "w3"},
@@ -115,10 +115,10 @@ beats = [
       signs=[num("maks", "1", "w7", quiet=False)],
       shots=[sh(0, "maks", "medium", 0), sh("w10", "maks", "close", 0)], life=[2, 1]),
  # 9 he eats lunch alone
- dict(n=3, set="cafeteria", place={"maks": [21.5, 7.3, 0]},
+ dict(n=3, set="cafeteria", place={"maks": [21.5, 8.3, 90]},
       do=[{"who": "maks", "do": "face", "face": "sad", "at": 0}],
       props=[{"prop": "tray", "name": "поднос", "on": "caf_table_r", "x": 21.5}],
-      signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 0, world_az=True)], life=[0, 1]),
+      signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 90, world_az=True)], life=[0, 1]),
  # 10 he sits alone at break
  dict(n=5, set="park", place={"maks": [-6.0, -4.0, 0]},
       do=[{"who": "maks", "do": "sit", "on": "bench2", "at": 0}, {"who": "maks", "do": "face", "face": "sad", "at": 0}],
@@ -222,7 +222,7 @@ beats = [
       do=[{"who": "maks", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "shock", "at": "w2"},
           {"who": "leo", "do": "pose", "pose": "hands_on_head", "face": "terror", "at": "w14"},
           {"who": "leo", "do": "face", "face": "cry", "at": "w20"}],
-      signs=[num("maks", "1", 0, z=4.7, blink=[0], period=0.5), num("leo", "200", 0)],
+      signs=[num("maks", "1", "w10", z=4.7, blink=[0], period=0.5, hide="w14"), num("leo", "200", 0)],
       shots=[sh(0, "leo", "close", 0), sh("w4", "leo", "medium", 15), sh("w10", "maks", "medium", -50), sh("w14", "leo", "medium", 0),
              sh("w20", "leo", "close", -10)], life=[0, 0]),
  # 28 I counted my two hundred.
@@ -247,8 +247,8 @@ beats = [
       do=[{"who": "maks", "do": "sit", "on": "bed", "at": 0}, {"who": "maks", "do": "face", "face": "sad", "at": 0}],
       signs=[num("maks", "1", 0, z=4.7, blink=[0], period=0.4)], shots=[sh(0, "maks", "medium", 0)], life=[0, 0]),
  # 34 I hugged him tighter than ever and said "I love you, brother"
- dict(n=19, set="bedroom", look=NIGHT, place={"leo": [-2.6, 0.5, -60], "maks": [-0.4, 0.5, 60]}, ghost={"maks": 0.55},
-      do=[{"who": "leo", "do": "walk", "to": [-2.0, 0.5], "at": 0}, {"who": "leo", "do": "hug", "to": "maks", "at": "w1+0.15", "until": "w18"}, {"who": "leo", "do": "face", "face": "cry", "at": "w2"},
+ dict(n=19, set="bedroom", look=NIGHT, place={"leo": [-2.0, 0.5, -90], "maks": [-0.4, 0.5, 30]}, ghost={"maks": 0.55},
+      do=[{"who": "leo", "do": "hug", "to": "maks", "at": "w1+0.15", "until": "w18"}, {"who": "leo", "do": "face", "face": "cry", "at": "w2"},
           {"who": "maks", "do": "face", "face": "teary", "at": "w3"}],
       signs=[num("maks", "1", 0, blink=[0], period=0.5)],
       shots=[sh(0, ["leo", "maks"], "medium", -18, world_az=True), sh("w6", "leo", "close", 0, world_az=True), sh("w12", "maks", "close", 0, world_az=True),
@@ -262,7 +262,7 @@ beats = [
  # 36 and over my head it lit up: two hundred and one
  dict(n=7, set="bedroom", look=NIGHT, place={"leo": [-2.6, 0.5, -60], "maks": [-0.4, 0.5, 60]},
       do=[{"who": "leo", "do": "look", "nod": -20, "at": "w2"}, {"who": "leo", "do": "face", "face": "joy", "at": "w5"}],
-      signs=[num("leo", "200", 0, hide="w5"), num("leo", "201", "w5", quiet=False), num("maks", "1", 0, size=1.6, fill="#ffcc33")],
+      signs=[num("leo", "200", 0, hide="w5"), num("leo", "201", "w5", quiet=False)],
       sfx=[["sparkle", "w5", 0.7]],
       shots=[sh(0, "leo", "medium", 50), sh("w5", "leo", "close", 50)], life=[0, 0]),
  # 37 in this town everyone has a number; now I know what it means

@@ -113,12 +113,12 @@
     "kai": [
      -1.3,
      0.5,
-     -60
+     -90
     ],
     "rosa": [
      1.3,
      0.5,
-     60
+     90
     ]
    },
    "do": [
@@ -158,13 +158,13 @@
      "at": 0,
      "on": "kai",
      "size": "medium",
-     "az": 68
+     "az": 70
     },
     {
      "at": "w4",
      "on": "rosa",
      "size": "medium",
-     "az": -60
+     "az": -45
     }
    ],
    "life": [
@@ -827,8 +827,8 @@
    "place": {
     "maks": [
      21.5,
-     7.3,
-     0
+     8.3,
+     90
     ]
    },
    "do": [
@@ -861,7 +861,7 @@
      "at": 0,
      "on": "maks",
      "size": "medium",
-     "az": 0,
+     "az": 90,
      "world_az": true
     }
    ],
@@ -2348,12 +2348,13 @@
      "text": "1",
      "over": "maks",
      "z": 4.7,
-     "show": 0,
+     "show": "w10",
      "quiet": true,
      "blink": [
       0
      ],
-     "period": 0.5
+     "period": 0.5,
+     "hide": "w14"
     },
     {
      "text": "200",
@@ -2644,29 +2645,20 @@
    "look": "night",
    "place": {
     "leo": [
-     -2.6,
+     -2.0,
      0.5,
-     -60
+     -90
     ],
     "maks": [
      -0.4,
      0.5,
-     60
+     30
     ]
    },
    "ghost": {
     "maks": 0.55
    },
    "do": [
-    {
-     "who": "leo",
-     "do": "walk",
-     "to": [
-      -2.0,
-      0.5
-     ],
-     "at": 0
-    },
     {
      "who": "leo",
      "do": "hug",
@@ -2865,15 +2857,6 @@
      "z": 6.25,
      "show": "w5",
      "quiet": false
-    },
-    {
-     "text": "1",
-     "over": "maks",
-     "z": 5.35,
-     "show": 0,
-     "quiet": true,
-     "size": 1.6,
-     "fill": "#ffcc33"
     }
    ],
    "sfx": [

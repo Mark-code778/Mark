@@ -594,9 +594,19 @@ def _sitting(st):
     return abs(lg[0]) > 0.6
 
 
-for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 and not _sitting(fr["actors"][aname])
-           for fr in frames if aname in fr["actors"]):
+HOLE_FRAMES = {}  # actor -> frame numbers (1-based) where a pit shows: only stretches >= 6 frames below the floor
+for aname in rigs:  # (2026-12-03: a one-frame dip when the ball bonked Max flashed a rubble pit for 1 frame)
+    run, keep = [], set()
+    for i, fr in enumerate(frames + [{"actors": {}}]):
+        st = fr["actors"].get(aname)
+        if st is not None and st.get("loc", (0, 0, 0))[2] < -0.08 and not _sitting(st):
+            run.append(i + 1)
+            continue
+        if len(run) >= 6:
+            keep.update(run)
+        run = []
+    if keep:
+        HOLE_FRAMES[aname] = keep
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -846,7 +856,7 @@ def _apply_frame(scn, *_):
         if name in HOLES:
             root, objs = HOLES[name]
             depth = -st["loc"][2]
-            show = vis and depth > 0.08 and not _sitting(st)
+            show = vis and depth > 0.08 and scn.frame_current in HOLE_FRAMES.get(name, ())
             for o in objs:
                 o.hide_render = not show
             if show:

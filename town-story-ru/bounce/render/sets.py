@@ -1197,8 +1197,16 @@ def occluder_blocks(g, cam_pos, target):
         return False          # the subject sits on / stands at this prop (2026-12-03: a bench vanished under Max)
     d = [target[i] - cam_pos[i] for i in range(3)]
     n = max(1e-6, sum(v * v for v in d) ** 0.5)
-    end = [target[i] - d[i] / n * 1.2 for i in range(3)]
-    return _seg_hits_box(cam_pos, end, g["lo"], g["hi"])
+    hn = max(1e-6, (d[0] ** 2 + d[1] ** 2) ** 0.5)
+    side = (-d[1] / hn, d[0] / hn)
+    # also the lines to points left/right of the target: a two-shot's people stand ~2 m off its centre
+    # (2026-12-03: a lamp post crossed Max in a follow two-shot because only the centre line was tested)
+    for off in (0.0, -1.8, 1.8):
+        tg = (target[0] + side[0] * off, target[1] + side[1] * off, target[2])
+        end = [tg[i] - d[i] / n * 1.2 for i in range(3)]
+        if _seg_hits_box(cam_pos, end, g["lo"], g["hi"]):
+            return True
+    return False
 
 
 def mover_blocks(m, t, cam_pos, target):

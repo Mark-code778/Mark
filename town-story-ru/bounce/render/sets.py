@@ -130,15 +130,15 @@ def _soften(lk):
         sun["angle"] = max(sun.get("angle", 2.0), 7.0)          # soft-edged shadows
         amb = lk.get("ambient") or {}
         amb["color"] = "#ffe6d6" if lk.get("name") in ("hall", "room", "interior") else "#9fb0ff"   # cool shadows
-        amb["strength"] = amb.get("strength", 0.6) * 1.18
-        lk["lift"] = (0.03, 0.018, 0.01)
-        lk["sat"] = lk.get("sat", 1.0) * 1.04
+        amb["strength"] = amb.get("strength", 0.6) * 1.05
+        lk["lift"] = (0.02, 0.012, 0.006)
+        lk["sat"] = lk.get("sat", 1.0) * 0.97
         lk["contrast"] = lk.get("contrast", 0.0) - 0.03
     else:
         amb = lk.get("ambient") or {}
         amb["strength"] = amb.get("strength", 0.5) * 1.25           # night stays blue but faces read
         lk["lift"] = (0.012, 0.012, 0.03)
-    lk["bloom"] = lk.get("bloom", 0.3) + 0.25
+    lk["bloom"] = lk.get("bloom", 0.3) + 0.15
     lk["bloom_threshold"] = min(lk.get("bloom_threshold", 0.9), 0.8)
     lk["bloom_size"] = max(lk.get("bloom_size", 0.5), 0.7)
 

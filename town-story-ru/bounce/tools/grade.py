@@ -25,9 +25,10 @@ PRESETS = {
                      sat=1.12, warm=0.05, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
     # "shader" (user 2026-12-03: "like Minecraft shaders"): vivid + golden highlights, cool blue shadows, a soft
     # glow bleeding from bright areas, light rays from the top, and a vignette.
-    "shader": dict(clarity=0.35, clarity_sigma=0.022, contrast=0.32, black=0.012, gamma=0.92, vibrance=0.7,
-                   sat=1.12, warm=0.07, shadow_cool=0.035, green_damp=0.2, green_warm=0.12,
-                   glow=0.45, glow_thr=0.62, gold=0.10, rays=0.10, vignette=0.32),
+    # v2 (user: "a bit less saturation and brightness")
+    "shader": dict(clarity=0.33, clarity_sigma=0.022, contrast=0.30, black=0.015, gamma=1.0, vibrance=0.45,
+                   sat=0.97, warm=0.06, shadow_cool=0.03, green_damp=0.25, green_warm=0.10,
+                   glow=0.32, glow_thr=0.66, gold=0.08, rays=0.08, vignette=0.32),
 }
 
 

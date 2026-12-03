@@ -41,13 +41,33 @@ for k in range(22):
     CATS.append({"id": "c%d" % k, "style": "cat:" + coats[k % 5], "at": [round(x, 1), round(y, 1), rnd.choice([-40, -15, 0, 20, 35])],
                  "scale": 0.5})
 
+
+
+def _arc(t0, p0, t1, p1, apex, n=6):
+    """Ball flight as a real parabola (user: the ball flew strangely): keys every (t1-t0)/n, bottom z."""
+    out = []
+    for i in range(1, n + 1):
+        u = i / n
+        x, y = p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u
+        z = p0[2] + (p1[2] - p0[2]) * u + 4 * (apex - max(p0[2], p1[2]) * 0.5 - min(p0[2], p1[2]) * 0.5) * u * (1 - u)
+        out.append([round(t0 + (t1 - t0) * u, 3), round(x, 2), round(y, 2), 0, round(z, 2), round(900 * (t0 + (t1 - t0) * u), 1)])
+    return out
+
+
+HEAD = (-0.15, 1.0, 4.45)          # top of Max's hat in the park (he stands at 0, 1)
+BALL = [[0, 8.0, 3.0, 0, 0.0], [1.15, -7.4, 1.6, 0, 0.0], [1.35, -7.6, 1.2, 0, 0.0]]       # rolls past him to Kai
+BALL += _arc(1.35, (-7.6, 1.2, 0.0), 2.0, HEAD, 6.0)                                      # Kai kicks: bonk 1
+BALL += _arc(2.0, HEAD, 2.55, HEAD, 6.4, 4)                                               # straight up and down: 2
+BALL += _arc(2.55, HEAD, 3.06, HEAD, 6.1, 4)                                              # 3
+BALL += _arc(3.06, HEAD, 3.6, (4.5, 1.6, 0.0), 5.6) + [[4.2, 6.5, 2.2, 0, 0.0]]          # off his head to the grass
+
 NIGHT = "night"
 beats = [
  # 0 hook: numbers pop over people; Zoe runs through the shot
- dict(n=9, set="school_front", place={"nora": [-4.5, 0.5, 15], "kai": [0.0, 0.0, 0], "rosa": [4.5, 0.5, -15], "zoe": [-12, -3.5, -90]},
+ dict(n=9, set="school_front", place={"nora": [-3.6, 0.5, 15], "kai": [0.0, 0.0, 0], "rosa": [3.6, 0.5, -15], "zoe": [-12, -3.5, -90]},
       do=[{"who": "zoe", "do": "run", "to": [12, -3.5], "at": 0}, {"who": "kai", "do": "face", "face": "happy", "at": "w3"}],
       signs=[num("nora", "12", "w2", quiet=False), num("kai", "57", "w4", quiet=False), num("rosa", "8", "w6", quiet=False)],
-      shots=[wide0(0, ["nora", "kai", "rosa"]), sh("w5", "kai", "medium", 0)], life=[2, 1]),
+      shots=[wide0(0, ["nora", "kai", "rosa"], "medium"), sh("w5", "kai", "medium", 0)], life=[2, 1]),
  # 1 it shows how many people love you: Kai hugs Rosa, her 8 becomes 9
  dict(n=6, set="school_front", place={"kai": [-1.3, 0.5, -60], "rosa": [1.3, 0.5, 60]},
       do=[{"who": "kai", "do": "hug", "to": "rosa", "at": "w1"}, {"who": "rosa", "do": "face", "face": "joy", "at": "w3"}],
@@ -61,15 +81,16 @@ beats = [
       shots=[sh(0, "mer", "wide", 0), sh("w5", "mer", "medium", 15), sh("w8", "mer", "close", -10)], life=[2, 1]),
  # 3 grandma from the fifth floor: 40, all cats
  dict(n=10, set="driveway", place={"babushka": [0, 1.2, 0]}, turkeys=CATS,
-      do=[{"who": "babushka", "do": "face", "face": "happy", "at": 0}, {"who": "babushka", "do": "wave", "at": "w6"}],
+      do=[{"who": "babushka", "do": "face", "face": "happy", "at": 0}, {"who": "babushka", "do": "wave", "at": "w5+0.1"}],
       signs=[num("babushka", "40", 0)],
-      shots=[sh(0, "babushka", "medium", 0), wide0("w5", "babushka"), sh("w8", "babushka", "medium", -25, height="ground")],
+      shots=[sh(0, "babushka", "medium", 0), sh("w5", "babushka", "wide", 0), sh("w8", "babushka", "medium", 25)],
       life=[0, 0]),
  # 4 the watchman on the building site: zero, nobody sees him, see-through like glass
- dict(n=15, set="stroyka", place={"storozh": [6.0, -1.5, -10]}, ghost={"storozh": 0.62},
-      do=[{"who": "storozh", "do": "face", "face": "sad", "at": 0}, {"who": "storozh", "do": "wave", "at": "w6"}],
+ dict(n=15, set="stroyka", place={"storozh": [6.0, -1.5, -10]},
+      do=[{"who": "storozh", "do": "face", "face": "sad", "at": 0}, {"who": "storozh", "do": "wave", "at": "w6"},
+          {"who": "storozh", "do": "ghost", "to": 0.62, "dur": 1.0, "at": "w12"}],
       signs=[num("storozh", "0", 0)],
-      shots=[sh(0, "storozh", "medium", 0), wide0("w6", "storozh"), sh("w10", "storozh", "close", 15)], life=[3, 1]),
+      shots=[sh(0, "storozh", "medium", 0), sh("w6", "storozh", "medium", 30), sh("w11", "storozh", "medium", -15)], life=[3, 1]),
  # 5 if your number goes out, you vanish
  dict(n=6, set="stroyka", place={"storozh": [6.0, -1.5, -10]}, ghost={"storozh": 0.62},
       do=[{"who": "storozh", "do": "ghost", "to": 1.0, "dur": 0.9, "at": "w4"}],
@@ -77,12 +98,12 @@ beats = [
       shots=[sh(0, "storozh", "medium", 0)], life=[0, 0]),
  # 6 I'm Leo and I have 200
  dict(n=7, set="school_front", place={"leo": [0, 0.5, 0]},
-      do=[{"who": "leo", "do": "wave", "at": "w1", "face": None}],
+      do=[{"who": "leo", "do": "face", "face": "happy", "at": 0}, {"who": "leo", "do": "wave", "at": "w1", "face": None}],
       signs=[num("leo", "200", "w5", quiet=False)],
       shots=[sh(0, "leo", "medium", 0), sh("w5", "leo", "close", 10)], life=[3, 1]),
  # 7 most popular at school, says hi to everyone
- dict(n=14, set="school_hall", place={"leo": [-9, 0.5, -90], "nora": [-3, -4.0, 20], "kai": [2, 3.6, 160], "rosa": [6, -4.0, -20],
-                                       "zoe": [10, 3.6, 200]},
+ dict(n=14, set="school_hall", place={"leo": [-9, 0.5, -90], "nora": [-3, -4.0, 20], "kai": [1.5, -4.5, -10], "rosa": [6, -4.0, -20],
+                                       "zoe": [12.0, -5.5, -25]},
       do=[{"who": "leo", "do": "walk", "to": [6, 0.5], "at": 0}, 
           {"who": "nora", "do": "wave", "at": "w5"}, {"who": "kai", "do": "wave", "at": "w7"},
           {"who": "rosa", "do": "wave", "at": "w9"}, {"who": "zoe", "do": "wave", "at": "w11"}],
@@ -111,21 +132,20 @@ beats = [
  dict(n=13, set="dining_room", place={"mama": [2.2, 2.0, 50], "leo": [-2.2, 2.0, -50]},
       do=[{"who": "mama", "do": "face", "face": "talk", "at": 0}, {"who": "mama", "do": "point", "xy": [-2.2, 2.0], "at": "w1"},
           {"who": "leo", "do": "pose", "pose": "hips", "at": "w10"}],
-      shots=[sh(0, "mama", "medium", 0), sh("w5", "mama", "close", 0), sh("w9", "leo", "medium", 0, world_az=True)], life=[0, 0]),
+      shots=[sh(0, ["mama", "leo"], "medium", 0, world_az=True), sh("w5", "mama", "close", 0), sh("w9", "leo", "medium", 0, world_az=True)], life=[0, 0]),
  # 13 I took him to Zoe's birthday
- dict(n=8, set="dining_room", place={"leo": [10, 3.0, 90], "maks": [12, 3.0, 90], "zoe": [0, 2.5, 0], "nora": [-4, 2.5, 20]},
-      do=[{"who": "leo", "do": "walk", "to": [4.5, 3.0], "at": 0}, {"who": "maks", "do": "walk", "to": [6.8, 3.0], "at": 0.3},
+ dict(n=8, set="dining_room", place={"leo": [8.0, -3.0, 30], "maks": [10.6, -1.2, 30], "zoe": [0, 2.5, 0], "nora": [-3.8, 2.5, 20]},
+      do=[{"who": "leo", "do": "walk", "to": [4.5, 3.0], "at": 0}, {"who": "maks", "do": "walk", "to": [7.6, 2.0], "at": 0.3},
           {"who": "zoe", "do": "wave", "at": "w3", "face": "joy"}, {"who": "nora", "do": "face", "face": "happy", "at": 0}],
-      props=[{"pos": [-1.0, -6.0, 3.55], "size": [1.6, 1.6, 1.1], "color": "#f9a8d4", "name": "торт"}],
-      shots=[sh(0, "leo", "medium", -60, follow=True), sh("w5", "zoe", "medium", 0)], life=[0, 0]),
+      props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": -1.0}],
+      shots=[sh(0, ["leo", "maks"], "medium", 0, follow=True, world_az=True), sh("w5", ["zoe", "nora"], "medium", 0, world_az=True)], life=[0, 0]),
  # 14 he sat the whole party under the table with the cake
  dict(n=8, set="dining_room", place={"maks": [0.0, -6.0, 0], "zoe": [-4, -1.2, 0], "nora": [3.5, -1.2, 0]},
       seated={"maks": "floor"},
       do=[
           {"who": "maks", "do": "face", "face": "blank", "at": 0},
           {"who": "zoe", "do": "face", "face": "joy", "at": 0}, {"who": "nora", "do": "face", "face": "happy", "at": 0}],
-      props=[{"pos": [1.4, -4.6, 0.0], "size": [1.4, 1.4, 1.0], "color": "#f9a8d4", "name": "торт"}],
-      signs=[num("maks", "1", 0, z=4.2)],
+      props=[{"prop": "cake", "name": "торт", "pos": [1.6, -4.6, 0.0]}],
       shots=[sh(0, ["maks", "prop:торт"], "medium", 0, height="ground"), sh("w4", "maks", "medium", 20, height="ground")], life=[0, 0]),
  # 15 I signed him up for football
  dict(n=5, set="park", place={"leo": [-2.0, 1.5, -30], "maks": [1.5, 1.5, 20]},
@@ -135,27 +155,24 @@ beats = [
  # 16 the ball never touched him... but he touched it three times with his head
  dict(n=12, set="park", place={"maks": [0.0, 1.0, 0], "kai": [-9.0, 1.0, -60]},
       do=[{"who": "maks", "do": "face", "face": "worried", "at": 0}, {"who": "kai", "do": "face", "face": "happy", "at": 0},
-          {"who": "maks", "do": "look", "nod": 25, "at": "w8+0.05"}, {"who": "maks", "do": "look", "nod": 25, "at": "w9+0.05"},
-          {"who": "maks", "do": "face", "face": "dizzy", "at": "w9+0.1"}, {"who": "maks", "do": "fall_back", "at": "w11+0.05"}],
-      props=[{"prop": "soccer_ball", "name": "мяч", "pos": [-8.0, 1.0, 0.0],
-              "path": [[0, -8.0, 1.0, 0, 0.0], ["w1", -2.0, 2.6, 0, 0.0], ["w3", 6.0, 3.6, 0, 0.0],            # rolls past him
-                       ["w7+0.2", -6.0, 1.0, 0, 0.0], ["w8", -0.3, 1.0, 0, 3.6], ["w8+0.35", -2.5, 1.0, 0, 5.0],   # bonk 1
-                       ["w9", -0.3, 1.0, 0, 3.6], ["w9+0.35", -2.6, 1.0, 0, 5.2],                                     # bonk 2
-                       ["w11", -0.3, 1.0, 0, 3.6], ["w11+0.5", -4.0, 0.0, 0, 0.0]]}],                                 # bonk 3
-      sfx=[["thud", "w8", 0.7], ["thud", "w9", 0.7], ["thud", "w11", 0.8]],
+          {"who": "kai", "do": "hop", "at": 1.2},
+          {"who": "maks", "do": "look", "nod": 25, "at": 2.0}, {"who": "maks", "do": "look", "nod": 25, "at": 2.55},
+          {"who": "maks", "do": "face", "face": "dizzy", "at": 2.6}, {"who": "maks", "do": "shock", "at": 3.08}],
+      props=[{"prop": "soccer_ball", "name": "мяч", "pos": [8.0, 3.0, 0.0], "path": BALL}],
+      sfx=[["thud", 1.35, 0.45], ["thud", 2.0, 0.7], ["thud", 2.55, 0.7], ["thud", 3.06, 0.8]],
       shots=[wide0(0, ["maks", "kai"]), sh("w7", "maks", "medium", -25), sh("w10", "maks", "medium", 30)], life=[2, 1]),
  # 17 I introduced him to the new girl; he hid behind me until evening
- dict(n=15, set="school_hall", place={"leo": [0, 0.5, -30], "maks": [3.4, 0.8, -20], "novaya": [-4.0, 1.5, 30]},
+ dict(n=15, set="school_hall", place={"leo": [0, 0.5, 40], "maks": [5.0, 1.2, -43], "novaya": [-4.0, 1.5, -40]},
       do=[{"who": "novaya", "do": "wave", "at": "w2"}, {"who": "leo", "do": "point", "xy": [-4.0, 1.5], "at": "w3"},
-          {"who": "maks", "do": "walk", "to": [1.8, -2.6], "at": "w6"}, {"who": "maks", "do": "face", "face": "worried", "at": "w6"},
+          {"who": "maks", "do": "backwards", "dist": 3.6, "dur": 1.4, "at": "w6"}, {"who": "maks", "do": "face", "face": "worried", "at": "w6"},
           {"who": "leo", "do": "face", "face": "worried", "at": "w10"}, {"who": "novaya", "do": "face", "face": "sus", "at": "w11"}],
-      shots=[wide0(0, ["leo", "novaya"]), sh("w6", "leo", "medium", -35), sh("w10", "leo", "medium", 0)], life=[0, 0]),
+      shots=[wide0(0, ["leo", "novaya"], "medium"), sh("w6", ["leo", "maks"], "medium", 0, world_az=True), sh("w10", "leo", "medium", 0, world_az=True)], life=[0, 0]),
  # 18 Jax, with 150 over his head, laughed loudest: "Your brother has one. Soon it'll be zero."
  dict(n=18, set="school_hall", place={"jeks": [3.0, 1.0, 40], "leo": [-2.4, 0.5, -30], "maks": [-5.2, 0.5, -20]},
       do=[{"who": "jeks", "do": "face", "face": "evil", "at": 0}, {"who": "jeks", "do": "point", "xy": [-4.4, 0.5], "face": "joy", "at": "w9"},
           {"who": "maks", "do": "face", "face": "sad", "at": "w12"}, {"who": "leo", "do": "face", "face": "angry", "at": "w15"}],
       signs=[num("jeks", "150", "w3"), num("maks", "1", 0)],
-      shots=[sh(0, "jeks", "medium", 0), sh("w6", "jeks", "close", 10), sh("w12", "maks", "medium", -45), sh("w15", "jeks", "medium", -15)],
+      shots=[sh(0, "jeks", "medium", 0), sh("w6", "jeks", "close", 10), sh("w12", ["maks", "leo"], "medium", 0, world_az=True), sh("w15", "jeks", "medium", -15)],
       life=[0, 1]),
  # 19 And I got scared. Because that evening Max's one began to blink.
  dict(n=11, set="bedroom", look=NIGHT, place={"leo": [-2.6, 1.0, -30], "maks": [2.0, 0.0, 20]},
@@ -163,22 +180,22 @@ beats = [
       signs=[num("maks", "1", 0, blink=["w6"], period=0.6), num("leo", "200", 0)],
       shots=[sh(0, "leo", "medium", 0), sh("w4", "maks", "medium", 0)], life=[0, 0]),
  # 20 I dragged him even more: clubs, parties, crowds
- dict(n=9, set="school_front", place={"leo": [-8, 0.5, -90], "maks": [-10, 2.6, -90]},
-      do=[{"who": "leo", "do": "walk", "to": [6, 0.5], "at": 0}, {"who": "maks", "do": "walk", "to": [4, 2.6], "at": 0.15},
+ dict(n=9, set="school_front", place={"leo": [-8, 1.5, -90], "maks": [-10.5, -1.5, -90]},
+      do=[{"who": "leo", "do": "walk", "to": [6, 1.5], "at": 0}, {"who": "maks", "do": "walk", "to": [3.5, -1.5], "at": 0.15},
           {"who": "maks", "do": "face", "face": "pain", "at": "w4"}],
-      shots=[sh(0, "leo", "medium", -55, follow=True), sh("w6", "maks", "medium", -50, follow=True)], life=[0, 0]),
+      shots=[sh(0, ["leo", "maks"], "medium", -35, follow=True), sh("w6", ["leo", "maks"], "medium", -45, follow=True)], life=[0, 0]),
  # 21 I forgot to pick him up from school
  dict(n=10, set="school_front", place={"maks": [0, 0.5, 0]},
       do=[{"who": "maks", "do": "face", "face": "sad", "at": 0}, {"who": "maks", "do": "look", "turn": 30, "at": "w5"}],
-      signs=[num("maks", "1", 0)], look="dusk", shots=[wide0(0, "maks"), sh("w6", "maks", "medium", 0)], life=[0, 0]),
+      signs=[num("maks", "1", 0)], look="dusk", shots=[sh(0, "maks", "wide", 0), sh("w6", "maks", "medium", 0)], life=[0, 0]),
  # 22 forgot his birthday
  dict(n=4, set="dining_room", place={"maks": [0, 1.5, 0]},
       do=[{"who": "maks", "do": "face", "face": "teary", "at": 0}],
-      props=[{"pos": [0.0, -6.0, 3.55], "size": [1.6, 1.6, 1.1], "color": "#f9a8d4", "name": "торт"}],
+      props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": 0.0}],
       signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 0)], life=[0, 0]),
  # 23 forgot that he's afraid of the dark
  dict(n=5, set="bedroom", look=NIGHT, place={"maks": [0, 0, 0]},
-      do=[{"who": "maks", "do": "pose", "pose": "hands_on_face", "face": "terror", "at": 0.1}],
+      do=[{"who": "maks", "do": "face", "face": "terror", "at": 0}, {"who": "maks", "do": "shock", "at": 0.3}],
       signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 0)], life=[0, 0]),
  # 24 and his one blinked more and more often
  dict(n=6, set="bedroom", look=NIGHT, place={"maks": [0, 0, 0]},
@@ -234,7 +251,7 @@ beats = [
       do=[{"who": "leo", "do": "hug", "to": "maks", "at": "w1", "until": "w18"}, {"who": "leo", "do": "face", "face": "cry", "at": "w2"},
           {"who": "maks", "do": "face", "face": "teary", "at": "w3"}],
       signs=[num("maks", "1", 0, blink=[0], period=0.5)],
-      shots=[wide0(0, ["leo", "maks"], "medium"), sh("w6", "leo", "close", 0), sh("w12", "maks", "close", 0),
+      shots=[wide0(0, ["leo", "maks"], "medium"), sh("w6", "leo", "close", 0, world_az=True), sh("w12", "maks", "close", 0, world_az=True),
              wide0("w15", ["leo", "maks"], "medium")], life=[0, 0]),
  # 35 his one flared brighter than the sun
  dict(n=5, set="bedroom", look=NIGHT, place={"leo": [-2.6, 0.5, -60], "maks": [-0.4, 0.5, 60]}, ghost={"maks": 0.55},
@@ -249,14 +266,14 @@ beats = [
       sfx=[["sparkle", "w5", 0.7]],
       shots=[sh(0, "leo", "medium", 50), sh("w5", "leo", "close", 50)], life=[0, 0]),
  # 37 in this town everyone has a number; now I know what it means
- dict(n=15, set="school_front", place={"leo": [-1.9, 0.5, 10], "maks": [1.9, 0.5, -10], "nora": [-7, 2.5, 20], "rosa": [7, 2.5, -20]},
-      do=[{"who": "maks", "do": "face", "face": "joy", "at": 0},
+ dict(n=15, set="school_front", place={"leo": [-1.9, 0.5, 10], "maks": [1.9, 0.5, -10], "nora": [-5.6, 1.5, 20], "rosa": [5.6, 1.5, -20]},
+      do=[{"who": "maks", "do": "face", "face": "joy", "at": 0}, {"who": "leo", "do": "face", "face": "happy", "at": 0},
           {"who": "maks", "do": "wave", "at": "w10"}],
       signs=[num("leo", "201", 0), num("maks", "1", 0), num("nora", "12", 0), num("rosa", "9", 0)],
-      shots=[wide0(0, ["leo", "maks", "nora", "rosa"]), sh("w5", "maks", "medium", 0), sh("w9", "leo", "medium", 0)], life=[1, 0]),
+      shots=[wide0(0, ["leo", "maks", "nora", "rosa"], "medium"), sh("w5", "maks", "medium", 0), sh("w9", "leo", "medium", 0)], life=[1, 0]),
  # 38 and how many burn over you? Write in the comments.
  dict(n=8, set="school_front", place={"leo": [0, 0.5, 0]},
-      do=[{"who": "leo", "do": "point", "xy": [0, 12], "at": "w1"}],
+      do=[{"who": "leo", "do": "face", "face": "happy", "at": 0}, {"who": "leo", "do": "point", "xy": [0, 12], "at": "w1", "face": "grin"}],
       signs=[num("leo", "201", 0)], shots=[sh(0, "leo", "medium", 0), sh("w4", "leo", "close", 0)], life=[1, 0]),
 ]
 

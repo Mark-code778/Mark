@@ -109,8 +109,11 @@ cam.rotation_mode = "QUATERNION"
 
 # ------------------------------------------------------------------ set
 SET = bsets.build(SET_NAME, scene, LOOK)
+FOLLOW_SIGNS = []                      # number pills that ride above someone's head (plan "signs" with "over")
 for p in data.get("props", []):
-    bsets.prop(p, data["fps"])
+    _r = bsets.prop(p, data["fps"])
+    if p.get("kind") == "sign" and p.get("over") and _r is not None:
+        FOLLOW_SIGNS.append((_r, p))
 bsets.finish(LOOK)
 
 # ------------------------------------------------------------------ actors
@@ -762,6 +765,11 @@ for i, fr in enumerate(frames):
         rig = rigs[name]
         r = rig["root"]
         r.location = st["loc"]
+        _k = r.scale[0]
+        if abs(_k - 1.0) > 0.01:              # scaled kids/grown-ups: the bake puts the hips at the full-size sitting
+            _lg = st["joints"].get("Left Leg") or st["joints"].get("LeftUpperLeg") or (0, 0, 0)   # height; legs out
+            _s = max(0.0, min(1.0, (abs(_lg[0]) - 0.3) / 0.9))                      # forward = sitting: lift/lower
+            r.location.z = st["loc"][2] + _s * 1.5 * (1.0 - _k)                       # so they rest on the seat
         r.rotation_euler = (0, 0, st["yaw"])
         r.keyframe_insert("location", frame=f)
         r.keyframe_insert("rotation_euler", frame=f)
@@ -772,6 +780,44 @@ for i, fr in enumerate(frames):
             j.rotation_mode = JOINT_ORDER.get(part, "XYZ")
             j.rotation_euler = e
             j.keyframe_insert("rotation_euler", frame=f)
+
+
+def _head_top(rig):
+    """World x, y of the head and the z of the top of the head with its hair / hats (2026-12-03: signs used to
+    hang at a fixed spot, so they sat on hair, hung in front of faces when someone sat or lay down, and showed
+    their edge to side cameras)."""
+    head = rig["parts"].get("Head")
+    if head is None:
+        return None
+    obs = [head] + [o for o in head.children if o.type == "MESH"]
+    zt = -1e9
+    for o in obs:
+        for c in o.bound_box:
+            zt = max(zt, (o.matrix_world @ Vector(c)).z)
+    hw = head.matrix_world.translation
+    return hw.x, hw.y, zt
+
+
+if FOLLOW_SIGNS:
+    for i in range(len(frames)):
+        scene.frame_set(i + 1)
+        cp = cam.matrix_world.translation
+        for r, p in FOLLOW_SIGNS:
+            rig = rigs.get(p["over"])
+            if rig is None:
+                continue
+            ht = _head_top(rig)
+            if ht is None:
+                continue
+            x, y, zt = ht
+            half = 0.66 * p.get("size", 1.0) + 0.12
+            r.location = (x, y, zt + 0.35 + half)
+            r.rotation_mode = "XYZ"
+            r.rotation_euler = (0, 0, math.atan2(-(cp.x - x), cp.y - y))
+            r.keyframe_insert("location", frame=i + 1)
+            r.keyframe_insert("rotation_euler", frame=i + 1)
+    scene.frame_set(1)
+
 if dof_log:
     print("DOF (frame, framed h, px, f-stop):", dof_log[:: max(1, len(dof_log) // 8)])
 

@@ -606,12 +606,32 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+def cake(k):
+    """Birthday cake (2026-12-03, «Число»): two pink tiers, white cream drips, cherries, five lit candles."""
+    k.cyl(0.95, 0.7, (0, 0, 0.35), "#f472b6", rough=0.55)
+    k.cyl(0.98, 0.1, (0, 0, 0.72), "#fdf2f8", rough=0.4)
+    for i in range(10):
+        a = 2 * math.pi * i / 10
+        k.box((0.18, 0.08, 0.32), (0.93 * math.cos(a), 0.93 * math.sin(a), 0.6), "#fdf2f8", rot=(0, 0, math.degrees(a) + 90),
+              rough=0.4, bevel=0.03)
+    k.cyl(0.65, 0.55, (0, 0, 1.03), "#f9a8d4", rough=0.55)
+    k.cyl(0.68, 0.08, (0, 0, 1.33), "#fdf2f8", rough=0.4)
+    for i in range(6):
+        a = 2 * math.pi * i / 6 + 0.3
+        k.sphere(0.1, (0.8 * math.cos(a), 0.8 * math.sin(a), 0.82), "#dc2626", rough=0.3)
+    for i in range(5):
+        a = 2 * math.pi * i / 5
+        x, y = 0.4 * math.cos(a), 0.4 * math.sin(a)
+        k.cyl(0.045, 0.4, (x, y, 1.57), "#60a5fa" if i % 2 else "#facc15", rough=0.5)
+        k.sphere(0.07, (x, y, 1.83), "#ffb347", scale=(1, 1, 1.7), emit=6.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake").split()}
 
 
 def build(name, parent=None):

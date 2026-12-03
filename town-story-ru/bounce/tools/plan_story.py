@@ -874,7 +874,8 @@ def build_beat(plan, i):
             vis.append([b1, True])
             vis.sort(key=lambda v: v[0])
         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
-                            size=sg.get("size", 1.0), name="sign"))
+                            size=sg.get("size", 1.0), name="sign", over=sg.get("over") if sg.get("over") in actors else None,
+                            fill=sg.get("fill")))
         if not sg.get("quiet"):
             S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
     for pr in b.get("props", []):

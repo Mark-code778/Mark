@@ -50,6 +50,7 @@ PROPS = {
     "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
     "microphone":   dict(size=(1.2, 1.2, 4.9)),
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
+    "cake":         dict(size=(2.0, 2.0, 1.95)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
     "rocking_chair": dict(size=(2.2, 2.8, 4.0)),

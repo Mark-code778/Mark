@@ -134,7 +134,7 @@ def posters(B, rng, x0, x1, y, z0, z1, facing, cols, every=(6, 10)):
         B.box((x, y + facing * 0.04, z), (w, 0.08, h), c)
         inner = rng.choice(cols)
         if inner is not c:
-            B.box((x, y + facing * 0.09, z + rng.uniform(-0.3, 0.3)), (w * 0.55, 0.05, h * 0.4), inner)
+            B.box((x, y + facing * 0.13, z + rng.uniform(-0.3, 0.3)), (w * 0.55, 0.06, h * 0.4), inner)  # clear gap: no flicker
         x += rng.uniform(*every)
 
 
@@ -155,9 +155,9 @@ def _lockers(B, x0, x1, y, facing, body, door_c, dark, metal, w=1.5, h=7.2, d=1.
         B.box((x, cy, 0.5 + (h - 0.5) / 2), (w - 0.06, d, h - 0.5), body)
         B.box((x, fy + facing * 0.04, 0.5 + (h - 0.5) / 2), (w - 0.22, 0.08, h - 0.8), door_c)
         for k in range(3):                                                         # vents
-            B.box((x, fy + facing * 0.09, h - 0.9 - k * 0.32), (w * 0.55, 0.04, 0.1), dark)
+            B.box((x, fy + facing * 0.12, h - 0.9 - k * 0.32), (w * 0.55, 0.04, 0.1), dark)
         B.box((x + 0.42 * (1 if i % 2 else -1) * 0.8, fy + facing * 0.12, 3.6), (0.16, 0.12, 0.7), metal)
-        B.box((x, fy + facing * 0.09, h - 2.1), (0.45, 0.04, 0.25), metal)       # number plate
+        B.box((x, fy + facing * 0.12, h - 2.1), (0.45, 0.04, 0.25), metal)       # number plate
 
 
 def _door(B, x, y, facing, wood, trim, glass, plate):
@@ -211,7 +211,8 @@ def school_hall(rng, lk):
                 B.box((mid, y + f * 0.1, 5.2), (g1 - g0 - 0.6, 0.2, 4.4), trim)
                 B.box((mid, y + f * 0.2, 5.2), (g1 - g0 - 1.0, 0.12, 4.0), cork)
                 for k in range(9):
-                    B.box((mid + rng.uniform(-2.4, 2.4), y + f * 0.3, 5.2 + rng.uniform(-1.4, 1.4)),
+                    # each note a bit further out: overlapping notes on one plane flickered (2026-12-03)
+                    B.box((mid + rng.uniform(-2.4, 2.4), y + f * (0.3 + 0.02 * k), 5.2 + rng.uniform(-1.4, 1.4)),
                           (rng.uniform(0.7, 1.2), 0.04, rng.uniform(0.8, 1.3)), rng.choice(paper))
                 posters(B, rng, g0, g1, y, 8.2, 11.4, f, pcols, every=(4, 5))
             elif kind == "fountain":

@@ -467,15 +467,15 @@ def tex_mat(name, kind, tile=10.0, tint="#ffffff", tint_mix=0.0, bright=1.0, rou
 
 
 def grass_mat(name="grass"):
-    return tex_mat(name, "grass", tile=16.0, tint="#7fd13b", tint_mix=0.5, bright=1.28, rough=0.95, normal=0.3)
+    return tex_mat(name, "grass", tile=9.0, tint="#7fd13b", tint_mix=0.5, bright=1.28, rough=0.95, normal=0.8)
 
 
 def concrete_mat(name="concrete", tint="#c9c5cf"):
-    return tex_mat(name, "concrete", tile=16.0, tint=tint, tint_mix=0.25, bright=1.0, rough=0.9, normal=0.25)
+    return tex_mat(name, "concrete", tile=12.0, tint=tint, tint_mix=0.25, bright=1.0, rough=0.9, normal=0.5)
 
 
 def asphalt_mat(name="asphalt"):
-    return tex_mat(name, "asphalt", tile=14.0, tint="#44444c", tint_mix=0.2, bright=1.0, rough=0.85, normal=0.25)
+    return tex_mat(name, "asphalt", tile=10.0, tint="#44444c", tint_mix=0.2, bright=1.0, rough=0.85, normal=0.5)
 
 
 def _brick_mat(name="brick", c1="#a66a5c", c2="#97604f", mortar="#d4c6c0", scale=1.7):
@@ -955,7 +955,7 @@ def _driveway_set(rng):
     concrete = concrete_mat("concrete", "#bdb6c0")
     asphalt = asphalt_mat("asphalt")
     sidewalk = concrete_mat("sidewalk", "#d0cdd4")
-    mulch = _noise_mat("mulch", "#6a3626", "#7d4430", scale=45.0, rough=0.95, bump=0.12, detail=2.0)
+    mulch = _noise_mat("mulch", "#6a3626", "#7d4430", scale=90.0, rough=0.95, bump=0.4)
     yellow = mat("yline", "#f2c230", 0.6)
     white = mat("white", "#f4f4f2", 0.55)
     plane("lawn", -900, -900, 900, 900, 0.0, lawn)
@@ -978,7 +978,7 @@ def _driveway_set(rng):
     # ---- the house: a garage block with a front-facing brick gable (groceries f91) + a living wing on screen-left
     brick = _brick_mat()
     trim = mat("trim", "#f2f0ec", 0.6)
-    roofm = _noise_mat("roof", "#4f4a52", "#5d5860", scale=60.0, rough=0.9, bump=0.1, detail=2.0)
+    roofm = _noise_mat("roof", "#4f4a52", "#5d5860", scale=120.0, rough=0.9, bump=0.3)
     door = mat("door", "#7a3a2a", 0.6)
     glass = mat("glass", "#9cc8e8", 0.12, emit=0.15, spec=0.8)
     y0 = -26.0

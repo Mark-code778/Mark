@@ -103,12 +103,22 @@ scene.collection.objects.link(cam)
 scene.camera = cam
 cam.data.sensor_fit = "VERTICAL"
 cam.data.sensor_height = 24.0
-cam.data.clip_start = 0.1
-cam.data.clip_end = 5000
+cam.data.clip_start = 0.5     # was 0.1: far coplanar faces (playground roof) flickered
+cam.data.clip_end = 2000
 cam.rotation_mode = "QUATERNION"
 
 # ------------------------------------------------------------------ set
 SET = bsets.build(SET_NAME, scene, LOOK)
+# shiny metal on set models (playground panels, lamp posts...) sparkled with new glints every frame at low
+# sample counts (2026-12-03, the playground "iron" at 0:45): a little roughness keeps it metal but calm
+for _m in bpy.data.materials:
+    if _m.name.startswith("mirror") or not _m.use_nodes:
+        continue
+    for _n in _m.node_tree.nodes:
+        if _n.type == "BSDF_PRINCIPLED":
+            _met, _rgh = _n.inputs["Metallic"], _n.inputs["Roughness"]
+            if not _met.is_linked and not _rgh.is_linked and _met.default_value > 0.3 and _rgh.default_value < 0.4:
+                _rgh.default_value = 0.4
 FOLLOW_SIGNS = []                      # number pills that ride above someone's head (plan "signs" with "over")
 for p in data.get("props", []):
     _r = bsets.prop(p, data["fps"])

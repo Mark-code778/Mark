@@ -166,9 +166,9 @@ beats = [
  # 17 I introduced him to the new girl; he hid behind me until evening
  dict(n=15, set="school_hall", place={"leo": [0, 0.5, 40], "maks": [5.0, 1.2, -43], "novaya": [-4.0, 1.5, -40]},
       do=[{"who": "novaya", "do": "wave", "at": "w2"}, {"who": "leo", "do": "point", "xy": [-4.0, 1.5], "at": "w3"},
-          {"who": "maks", "do": "backwards", "dist": 3.6, "dur": 1.4, "at": "w6"}, {"who": "maks", "do": "face", "face": "worried", "at": "w6"},
+          {"who": "maks", "do": "walk", "to": [3.4, -1.5], "at": "w6"}, {"who": "maks", "do": "turn", "yaw": -30, "at": "w6+1.0"}, {"who": "maks", "do": "face", "face": "worried", "at": "w6"},
           {"who": "leo", "do": "face", "face": "worried", "at": "w10"}, {"who": "novaya", "do": "face", "face": "sus", "at": "w11"}],
-      shots=[wide0(0, ["leo", "novaya"], "medium"), sh("w6", ["leo", "maks"], "medium", 0, world_az=True), sh("w10", "leo", "medium", 0, world_az=True)], life=[0, 0]),
+      shots=[wide0(0, ["leo", "novaya"], "medium"), sh("w6+1.3", ["leo", "maks"], "medium", 0, world_az=True), sh("w10", "leo", "medium", 0, world_az=True)], life=[0, 0]),
  # 18 Jax, with 150 over his head, laughed loudest: "Your brother has one. Soon it'll be zero."
  dict(n=18, set="school_hall", place={"jeks": [3.0, 1.0, 40], "leo": [-2.4, 0.5, -30], "maks": [-5.2, 0.5, -20]},
       do=[{"who": "jeks", "do": "face", "face": "evil", "at": 0}, {"who": "jeks", "do": "point", "xy": [-4.4, 0.5], "face": "joy", "at": "w9"},

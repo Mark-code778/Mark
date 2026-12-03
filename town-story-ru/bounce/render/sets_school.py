@@ -95,9 +95,9 @@ def mirror(loc, w, h, yaw=0.0):
     m = bpy.data.materials.new("mirror")
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.92, 0.95, 0.98, 1)
+    b.inputs["Base Color"].default_value = (0.78, 0.82, 0.86, 1)       # a touch dimmer: no hot spots behind heads
     b.inputs["Metallic"].default_value = 1.0
-    b.inputs["Roughness"].default_value = 0.0
+    b.inputs["Roughness"].default_value = 0.04
     ob = box("mirror", loc, (w, 0.05, h), m, yaw=yaw, bevel=0)
     try:
         pr = bpy.data.lightprobes.new("mirror_probe", "PLANE")
@@ -496,7 +496,8 @@ def bedroom(rng, lk):
            sides=20)
     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
     if lights > 0.02:
-        area_light((0.0, 0.0, H - 0.4), (5.0, 5.0), 900.0 * lights, "#fff1e0", shadow=True, square=True)
+        ca = area_light((0.0, 0.0, H - 0.4), (5.0, 5.0), 900.0 * lights, "#fff1e0", shadow=True, square=True)
+        ca.data.specular_factor = 0.0     # no glaring lamp square in the mirror behind people (2026-12-03)
     if lights > 0.5:
         area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 500.0, "#d9efff", shadow=False, rot=(math.radians(90), 0, 0))
     else:                                          # cold moonlight through the window

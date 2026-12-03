@@ -124,8 +124,9 @@
    "do": [
     {
      "who": "kai",
-     "do": "hug",
+     "do": "give",
      "to": "rosa",
+     "item": "cookie",
      "at": "w1"
     },
     {
@@ -155,19 +156,15 @@
    "shots": [
     {
      "at": 0,
-     "on": [
-      "kai",
-      "rosa"
-     ],
+     "on": "kai",
      "size": "medium",
-     "az": 0,
-     "world_az": true
+     "az": 68
     },
     {
      "at": "w4",
      "on": "rosa",
      "size": "medium",
-     "az": -20
+     "az": -60
     }
    ],
    "life": [
@@ -829,29 +826,25 @@
    "set": "cafeteria",
    "place": {
     "maks": [
-     0,
-     0.5,
+     21.5,
+     7.3,
      0
     ]
    },
    "do": [
     {
      "who": "maks",
-     "do": "hold",
-     "item": "pizza_slice",
-     "at": 0
-    },
-    {
-     "who": "maks",
-     "do": "eat",
-     "item": "pizza_slice",
-     "at": 0.1
-    },
-    {
-     "who": "maks",
      "do": "face",
      "face": "sad",
      "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "tray",
+     "name": "поднос",
+     "on": "caf_table_r",
+     "x": 21.5
     }
    ],
    "signs": [
@@ -868,7 +861,8 @@
      "at": 0,
      "on": "maks",
      "size": "medium",
-     "az": 15
+     "az": 0,
+     "world_az": true
     }
    ],
    "life": [
@@ -1146,13 +1140,13 @@
      0
     ],
     "zoe": [
-     -4,
-     -1.2,
+     -6.5,
+     0.5,
      0
     ],
     "nora": [
-     3.5,
-     -1.2,
+     6.0,
+     0.5,
      0
     ]
    },
@@ -2420,10 +2414,16 @@
    "do": [
     {
      "who": "leo",
-     "do": "pose",
-     "pose": "think",
+     "do": "face",
      "face": "worried",
      "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "nod": -15,
+     "turn": 20,
+     "at": 0.2
     }
    ],
    "signs": [
@@ -2660,9 +2660,18 @@
    "do": [
     {
      "who": "leo",
+     "do": "walk",
+     "to": [
+      -2.0,
+      0.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
      "do": "hug",
      "to": "maks",
-     "at": "w1",
+     "at": "w1+0.15",
      "until": "w18"
     },
     {
@@ -2699,7 +2708,7 @@
       "maks"
      ],
      "size": "medium",
-     "az": 0,
+     "az": -18,
      "world_az": true
     },
     {

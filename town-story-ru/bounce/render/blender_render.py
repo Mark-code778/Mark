@@ -587,8 +587,16 @@ def _make_hole(aname):
     HOLES[aname] = (root, objs)
 
 
+def _sitting(st):
+    """Legs swung forward = sitting on the floor (root below 0 is the hip pivot, not sinking: 2026-12-03 a pit
+    with rubble appeared under Max sitting under the table)."""
+    lg = st.get("joints", {}).get("Left Leg") or st.get("joints", {}).get("LeftUpperLeg") or (0, 0, 0)
+    return abs(lg[0]) > 0.6
+
+
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 and not _sitting(fr["actors"][aname])
+           for fr in frames if aname in fr["actors"]):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -811,7 +819,7 @@ if FOLLOW_SIGNS:
                 continue
             x, y, zt = ht
             half = 0.66 * p.get("size", 1.0) + 0.12
-            r.location = (x, y, zt + 0.35 + half)
+            r.location = (x, y, zt + 0.7 + half)
             r.rotation_mode = "XYZ"
             r.rotation_euler = (0, 0, math.atan2(-(cp.x - x), cp.y - y))
             r.keyframe_insert("location", frame=i + 1)
@@ -838,7 +846,7 @@ def _apply_frame(scn, *_):
         if name in HOLES:
             root, objs = HOLES[name]
             depth = -st["loc"][2]
-            show = vis and depth > 0.08
+            show = vis and depth > 0.08 and not _sitting(st)
             for o in objs:
                 o.hide_render = not show
             if show:

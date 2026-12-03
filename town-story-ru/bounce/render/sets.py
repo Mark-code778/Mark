@@ -112,7 +112,35 @@ def look_for(set_name, override=None):
             lk[k].update(v)
         else:
             lk[k] = v
+    if os.environ.get("SOFT_LIGHT"):
+        _soften(lk)
     return lk
+
+
+def _soften(lk):
+    """"Pleasant light" option (2026-12-03, SOFT_LIGHT=1): golden-hour warmth, soft wide shadows, a stronger warm
+    fill so faces are never dark, a gentle glow on highlights and slightly lifted, creamy shadows."""
+    night = lk.get("night") or lk.get("name") in ("night", "hall_night")
+    sun = lk.get("sun") or {}
+    if not night:
+        if sun.get("energy", 0) > 0:
+            sun["color"] = "#ffd9a8"
+            sun["elev"] = min(sun.get("elev", 50.0), 38.0)
+            sun["energy"] = sun.get("energy", 2.5) * 0.92
+        sun["angle"] = max(sun.get("angle", 2.0), 9.0)          # soft-edged shadows
+        amb = lk.get("ambient") or {}
+        amb["color"] = "#ffe6d6" if lk.get("name") in ("hall", "room", "interior") else "#c9c2f0"
+        amb["strength"] = amb.get("strength", 0.6) * 1.18
+        lk["lift"] = (0.03, 0.018, 0.01)
+        lk["sat"] = lk.get("sat", 1.0) * 1.04
+        lk["contrast"] = lk.get("contrast", 0.0) - 0.03
+    else:
+        amb = lk.get("ambient") or {}
+        amb["strength"] = amb.get("strength", 0.5) * 1.25           # night stays blue but faces read
+        lk["lift"] = (0.012, 0.012, 0.03)
+    lk["bloom"] = lk.get("bloom", 0.3) + 0.25
+    lk["bloom_threshold"] = min(lk.get("bloom_threshold", 0.9), 0.8)
+    lk["bloom_size"] = max(lk.get("bloom_size", 0.5), 0.7)
 
 
 # ------------------------------------------------------------------ basics
@@ -1164,6 +1192,9 @@ def update_movers(t, cam_pos, target):
 
 
 def occluder_blocks(g, cam_pos, target):
+    lo, hi = g["lo"], g["hi"]
+    if lo[0] - 1.0 <= target[0] <= hi[0] + 1.0 and lo[1] - 1.0 <= target[1] <= hi[1] + 1.0:
+        return False          # the subject sits on / stands at this prop (2026-12-03: a bench vanished under Max)
     d = [target[i] - cam_pos[i] for i in range(3)]
     n = max(1e-6, sum(v * v for v in d) ** 0.5)
     end = [target[i] - d[i] / n * 1.2 for i in range(3)]
@@ -1296,6 +1327,8 @@ def _sign(p, fps):
             o.parent = root
     root.location = (x, y, z)
     s0 = p.get("show", 0.0)
+    if s0 <= 0.0:              # already there when the scene starts: no pop-in at every cut (2026-12-03)
+        return root
     for (tt, sc) in ((max(0.0, s0 - 0.01), 0.001), (s0, 0.2), (s0 + 0.12, 1.2), (s0 + 0.22, 1.0)):
         root.scale = (sc, sc, sc)
         root.keyframe_insert("scale", frame=int(round(tt * fps)) + 1)

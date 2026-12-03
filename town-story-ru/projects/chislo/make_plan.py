@@ -70,9 +70,9 @@ beats = [
       shots=[wide0(0, ["nora", "kai", "rosa"], "medium"), sh("w5", "kai", "medium", 0)], life=[2, 1]),
  # 1 it shows how many people love you: Kai hugs Rosa, her 8 becomes 9
  dict(n=6, set="school_front", place={"kai": [-1.3, 0.5, -60], "rosa": [1.3, 0.5, 60]},
-      do=[{"who": "kai", "do": "hug", "to": "rosa", "at": "w1"}, {"who": "rosa", "do": "face", "face": "joy", "at": "w3"}],
+      do=[{"who": "kai", "do": "give", "to": "rosa", "item": "cookie", "at": "w1"}, {"who": "rosa", "do": "face", "face": "joy", "at": "w3"}],
       signs=[num("rosa", "8", 0, hide="w4"), num("rosa", "9", "w4", quiet=False)],
-      shots=[wide0(0, ["kai", "rosa"], "medium"), sh("w4", "rosa", "medium", -20)], life=[2, 1]),
+      shots=[sh(0, "kai", "medium", 68), sh("w4", "rosa", "medium", -60)], life=[2, 1]),
  # 2 the mayor: 3000 like a crown
  dict(n=11, set="town_hall", place={"mer": [0, -2.0, 0]},
       do=[{"who": "mer", "do": "face", "face": "smug", "at": 0}, {"who": "mer", "do": "wave", "at": "w3"},
@@ -115,10 +115,10 @@ beats = [
       signs=[num("maks", "1", "w7", quiet=False)],
       shots=[sh(0, "maks", "medium", 0), sh("w10", "maks", "close", 0)], life=[2, 1]),
  # 9 he eats lunch alone
- dict(n=3, set="cafeteria", place={"maks": [0, 0.5, 0]},
-      do=[{"who": "maks", "do": "hold", "item": "pizza_slice", "at": 0}, {"who": "maks", "do": "eat", "item": "pizza_slice", "at": 0.1},
-          {"who": "maks", "do": "face", "face": "sad", "at": 0}],
-      signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 15)], life=[0, 1]),
+ dict(n=3, set="cafeteria", place={"maks": [21.5, 7.3, 0]},
+      do=[{"who": "maks", "do": "face", "face": "sad", "at": 0}],
+      props=[{"prop": "tray", "name": "поднос", "on": "caf_table_r", "x": 21.5}],
+      signs=[num("maks", "1", 0)], shots=[sh(0, "maks", "medium", 0, world_az=True)], life=[0, 1]),
  # 10 he sits alone at break
  dict(n=5, set="park", place={"maks": [-6.0, -4.0, 0]},
       do=[{"who": "maks", "do": "sit", "on": "bench2", "at": 0}, {"who": "maks", "do": "face", "face": "sad", "at": 0}],
@@ -140,7 +140,7 @@ beats = [
       props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": -1.0}],
       shots=[sh(0, ["leo", "maks"], "medium", 0, follow=True, world_az=True), sh("w5", ["zoe", "nora"], "medium", 0, world_az=True)], life=[0, 0]),
  # 14 he sat the whole party under the table with the cake
- dict(n=8, set="dining_room", place={"maks": [0.0, -6.0, 0], "zoe": [-4, -1.2, 0], "nora": [3.5, -1.2, 0]},
+ dict(n=8, set="dining_room", place={"maks": [0.0, -6.0, 0], "zoe": [-6.5, 0.5, 0], "nora": [6.0, 0.5, 0]},
       seated={"maks": "floor"},
       do=[
           {"who": "maks", "do": "face", "face": "blank", "at": 0},
@@ -227,7 +227,7 @@ beats = [
              sh("w20", "leo", "close", -10)], life=[0, 0]),
  # 28 I counted my two hundred.
  dict(n=4, set="bedroom", look=NIGHT, place={"leo": [-3.4, -1.0, -60]},
-      do=[{"who": "leo", "do": "pose", "pose": "think", "face": "worried", "at": 0}],
+      do=[{"who": "leo", "do": "face", "face": "worried", "at": 0}, {"who": "leo", "do": "look", "nod": -15, "turn": 20, "at": 0.2}],
       signs=[num("leo", "200", 0)], shots=[sh(0, "leo", "medium", 0)], life=[0, 0]),
  # 29 friends
  dict(n=1, set="school_hall", place={"nora": [-2, 0.5, 20], "kai": [2, 0.5, -20]},
@@ -248,10 +248,10 @@ beats = [
       signs=[num("maks", "1", 0, z=4.7, blink=[0], period=0.4)], shots=[sh(0, "maks", "medium", 0)], life=[0, 0]),
  # 34 I hugged him tighter than ever and said "I love you, brother"
  dict(n=19, set="bedroom", look=NIGHT, place={"leo": [-2.6, 0.5, -60], "maks": [-0.4, 0.5, 60]}, ghost={"maks": 0.55},
-      do=[{"who": "leo", "do": "hug", "to": "maks", "at": "w1", "until": "w18"}, {"who": "leo", "do": "face", "face": "cry", "at": "w2"},
+      do=[{"who": "leo", "do": "walk", "to": [-2.0, 0.5], "at": 0}, {"who": "leo", "do": "hug", "to": "maks", "at": "w1+0.15", "until": "w18"}, {"who": "leo", "do": "face", "face": "cry", "at": "w2"},
           {"who": "maks", "do": "face", "face": "teary", "at": "w3"}],
       signs=[num("maks", "1", 0, blink=[0], period=0.5)],
-      shots=[wide0(0, ["leo", "maks"], "medium"), sh("w6", "leo", "close", 0, world_az=True), sh("w12", "maks", "close", 0, world_az=True),
+      shots=[sh(0, ["leo", "maks"], "medium", -18, world_az=True), sh("w6", "leo", "close", 0, world_az=True), sh("w12", "maks", "close", 0, world_az=True),
              wide0("w15", ["leo", "maks"], "medium")], life=[0, 0]),
  # 35 his one flared brighter than the sun
  dict(n=5, set="bedroom", look=NIGHT, place={"leo": [-2.6, 0.5, -60], "maks": [-0.4, 0.5, 60]}, ghost={"maks": 0.55},

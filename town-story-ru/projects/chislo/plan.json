@@ -559,15 +559,15 @@
     {
      "at": 0,
      "on": "storozh",
-     "size": "wide",
-     "az": 0,
-     "world_az": true
+     "size": "medium",
+     "az": 0
     },
     {
      "at": "w6",
      "on": "storozh",
-     "size": "medium",
-     "az": 0
+     "size": "wide",
+     "az": 0,
+     "world_az": true
     },
     {
      "at": "w10",
@@ -645,13 +645,8 @@
     {
      "who": "leo",
      "do": "wave",
-     "at": "w1"
-    },
-    {
-     "who": "leo",
-     "do": "face",
-     "face": "happy",
-     "at": 0
+     "at": "w1",
+     "face": null
     }
    ],
    "signs": [
@@ -720,12 +715,6 @@
       6,
       0.5
      ],
-     "at": 0
-    },
-    {
-     "who": "leo",
-     "do": "face",
-     "face": "smug",
      "at": 0
     },
     {
@@ -1012,12 +1001,6 @@
     },
     {
      "who": "leo",
-     "do": "face",
-     "face": "smug",
-     "at": "w7"
-    },
-    {
-     "who": "leo",
      "do": "pose",
      "pose": "hips",
      "at": "w10"
@@ -1257,7 +1240,6 @@
       8,
       6
      ],
-     "face": "happy",
      "at": "w1"
     },
     {
@@ -1509,7 +1491,6 @@
       -4.0,
       1.5
      ],
-     "face": "happy",
      "at": "w3"
     },
     {
@@ -1768,12 +1749,6 @@
       2.6
      ],
      "at": 0.15
-    },
-    {
-     "who": "leo",
-     "do": "face",
-     "face": "happy",
-     "at": 0
     },
     {
      "who": "maks",
@@ -2568,12 +2543,6 @@
      "do": "face",
      "face": "teary",
      "at": "w3"
-    },
-    {
-     "who": "leo",
-     "do": "face",
-     "face": "happy",
-     "at": "w15"
     }
    ],
    "signs": [
@@ -2816,12 +2785,6 @@
    },
    "do": [
     {
-     "who": "leo",
-     "do": "face",
-     "face": "happy",
-     "at": 0
-    },
-    {
      "who": "maks",
      "do": "face",
      "face": "joy",
@@ -2912,7 +2875,6 @@
       0,
       12
      ],
-     "face": "smug",
      "at": "w1"
     }
    ],

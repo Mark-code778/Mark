@@ -204,13 +204,13 @@ beats = [
       do=[{"who": "maks", "do": "face", "face": "sad", "at": 0}],
       signs=[num("maks", "1", 0, blink=[0], period=0.32)], shots=[sh(0, "maks", "close", 0)], life=[0, 0]),
  # 25 Friday: I found him in his room, in the dark, turning see-through; through his hand you could see the bed
- dict(n=22, set="bedroom", look=NIGHT, props=[{"prop": "chair", "name": "стул", "pos": [-3.5, -2.5, 0.0], "yaw": -45}], place={"leo": [5.0, 5.0, 120], "maks": [-3.5, -2.5, -45]}, ghost={"maks": 0.15},
+ dict(n=22, set="bedroom", look=NIGHT, props=[{"prop": "chair", "name": "стул", "pos": [-3.5, -2.5, 0.0], "yaw": -45}], place={"leo": [0.8, -0.3, 55], "maks": [-3.5, -2.5, -45]}, ghost={"maks": 0.15},
       overlay=[{"text": "ПЯТНИЦА", "style": "title", "to": 2.4}],
-      do=[{"who": "leo", "do": "walk", "to": [1.0, -0.2], "at": 0}, {"who": "maks", "do": "sit", "on": "стул", "at": 0},
+      do=[{"who": "maks", "do": "sit", "on": "стул", "at": 0},
           {"who": "maks", "do": "face", "face": "sad", "at": 0}, {"who": "maks", "do": "ghost", "to": 0.5, "dur": 2.0, "at": "w10"},
-          {"who": "leo", "do": "turn", "yaw": 55, "at": "w12"}, {"who": "leo", "do": "face", "face": "shock", "at": "w14"}],
+          {"who": "leo", "do": "face", "face": "shock", "at": "w14"}],
       signs=[num("maks", "1", 0, z=4.7, blink=[0], period=0.5)],
-      shots=[sh(0, "leo", "medium", -40, follow=True), sh("w7", "maks", "medium", 40), sh("w13", "leo", "close", 0),
+      shots=[sh(0, "leo", "medium", 0), sh("w7", "maks", "medium", 40), sh("w13", "leo", "close", 0),
              sh("w16", "maks", "close", -25)], life=[0, 0]),
  # 26 "Max, aren't you sad you only have one?" He looked at me and said quietly: "It was enough. While you were near."
  dict(n=22, set="bedroom", look=NIGHT, props=[{"prop": "chair", "name": "стул", "pos": [-3.5, -2.5, 0.0], "yaw": -45}], place={"leo": [0.8, -0.3, 55], "maks": [-3.5, -2.5, -45]}, ghost={"maks": 0.5},

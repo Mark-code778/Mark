@@ -484,7 +484,8 @@ def bedroom(rng, lk):
         wb.box((7.0, -Y + 0.75, 8.45), (7.6, 0.12, 0.12), m("rod", "#5c4033", 0.4))     # curtain rod
         for x0, sgn in ((4.1, -1), (9.9, 1)):                                            # pleated curtains
             for k in range(3):
-                wb.box((x0 + sgn * (k - 1) * 0.36, -Y + 0.75 + (k % 2) * 0.08, 5.6), (0.38, 0.3, 5.6),
+                wb.box((x0 + sgn * (k - 1) * 0.36, -Y + 0.75 + (k % 2) * 0.12, 5.6 + (k % 2) * 0.05),
+                       (0.42 if k % 2 else 0.34, 0.3, 5.6 - (k % 2) * 0.2),
                        m("curtain%d" % (k % 2), "#ff5d73" if k % 2 else "#ff7b8f", 0.85))
         wb.cone((8.6, -Y + 0.75, 3.48), 0.32, 0.4, 0.55, m("pot", "#d9734e", 0.7), sides=10)  # plant on the sill
         for k in range(4):
@@ -553,7 +554,7 @@ def bedroom(rng, lk):
         return bb.build()
 
     def right():                                 # x = +X: desk, chair, bookshelf, corkboard, lamp
-        out = [place("bookshelf", (X - 1.4, -6.5, 0.0), yaw=-90, scale=0.9)]
+        out = [place("bookshelf", (X - 1.4, -5.9, 0.0), yaw=-90, scale=0.9)]
         db = Batch("desk")
         db.box((X - 1.8, 2.5, 3.0), (3.2, 6.0, 0.3), lwood)
         for dy in (-0.3, 5.3):
@@ -574,7 +575,7 @@ def bedroom(rng, lk):
         db.box((X - 0.15, 2.5, 6.6), (0.12, 4.6, 2.8), wood)                              # corkboard
         db.box((X - 0.25, 2.5, 6.6), (0.1, 4.2, 2.4), m("cork", "#d29a5c", 0.85))
         for k in range(6):                                                               # photos / notes
-            db.box((X - 0.32 - 0.02 * k, 0.9 + (k % 3) * 1.3 + rng.uniform(-0.15, 0.15),
+            db.box((X - 0.38 - 0.03 * k, 0.9 + (k % 3) * 1.3 + rng.uniform(-0.15, 0.15),
                     6.0 + (k // 3) * 1.1), (0.04, 0.9, 0.7), rng.choice(pcols))
         dc = m("desk_chair", "#4361ee", 0.6)                                             # desk chair
         cx = X - 4.4

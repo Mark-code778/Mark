@@ -929,6 +929,8 @@ for ob in list(bpy.data.objects) + [cam.data]:
 os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
+if os.environ.get("NO_OVERWRITE"):          # resumable renders: keep frames already on disk (story_resume)
+    scene.render.use_overwrite = False
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
 bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

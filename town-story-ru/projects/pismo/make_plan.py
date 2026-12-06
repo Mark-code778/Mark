@@ -246,7 +246,7 @@ beats = [
       props=[{"kind": "city_bus", "name": "автобус", "pos": [-70.0, -9.6], "yaw": 0, "path": BUS_IN, "doors": [[1.4, None]]}],
       do=[{"who": "maks", "do": "face", "face": "happy", "at": 0}, {"who": "leo", "do": "face", "face": "terror", "at": 1.4}],
       sfx=[["bus_pass", 0.0, 0.7], ["whoosh", 1.4, 0.4]],
-      shots=[sh(0, ["leo", "maks"], "wide", -25, world_az=True)], life=[1, 0]),
+      shots=[sh(0, ["leo", "maks"], "wide", 25, world_az=True)], life=[1, 0]),
  # 36 Max stepped forward (to the open door)
  dict(n=3, set="ostanovka", place={"maks": [5.0, -2.0, 110], "leo": [8.0, 0.4, -20]},
       props=[{"kind": "city_bus", "name": "автобус", "pos": [0.0, -9.6], "yaw": 0, "doors": [[-1.0, None]]}],

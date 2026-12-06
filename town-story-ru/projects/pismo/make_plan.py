@@ -173,7 +173,7 @@ beats = [
  dict(n=10, set="bedroom", look=NIGHT, place={"leo": [-8.6, -3.6, 0]},
       do=[{"who": "leo", "do": "lie", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "worried", "at": 0},
           {"who": "leo", "do": "face", "face": "terror", "at": "w6"}],
-      shots=[sh(0, "leo", "medium", 0, world_az=True, height="top"), sh("w6", "leo", "medium", 180, world_az=True, height="top")], life=[0, 0]),
+      shots=[sh(0, "leo", "medium", 0, world_az=True, height="top"), sh("w6", "leo", "close", -60, world_az=True, height="top")], life=[0, 0]),
  # 22 a week later: my little brother Max's birthday
  dict(n=10, set="dining_room", place={"maks": [0, 0.2, 0], "mama": [2.8, -1.7, -20], "leo": [-2.8, -1.7, 20]},
       props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": 0.0}],
@@ -285,13 +285,13 @@ beats = [
       do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "leo", "do": "face", "face": "sad", "at": 0},
           {"who": "maks", "do": "walk", "to": [-4.2, 1.6], "at": 0}, {"who": "maks", "do": "sit", "on": "bed2", "at": "w8"},
           {"who": "maks", "do": "face", "face": "teary", "at": 0}],
-      shots=[sh(0, "maks", "medium", 0, world_az=True, follow=True), sh("w8", ["leo", "maks"], "medium", -20)], life=[0, 0]),
+      shots=[sh(0, "maks", "medium", 0, world_az=True, follow=True), sh("w8", ["leo", "maks"], "medium", -96, world_az=True)], life=[0, 0]),
  # 42 we didn't sleep until morning
  dict(n=5, set="bedroom", look=NIGHT, place={"leo": [-5.9, -3.0, -90], "maks": [-5.9, 1.6, -90]},
       do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "maks", "do": "sit", "on": "bed2", "at": 0, "seated": True},
           {"who": "leo", "do": "face", "face": "sad", "at": 0}, {"who": "maks", "do": "face", "face": "teary", "at": 0},
           {"who": "maks", "do": "look", "turn": -25, "at": 0.8}],
-      shots=[sh(0, ["leo", "maks"], "medium", -20)], life=[0, 0]),
+      shots=[sh(0, ["leo", "maks"], "medium", -96, world_az=True)], life=[0, 0]),
  # 43 a year later. I opened the envelope again
  dict(n=6, set="bedroom", place={"leo": [0, 0, 0]},
       do=[{"who": "leo", "do": "hold", "item": "pismo", "at": 0}, {"who": "leo", "do": "face", "face": "worried", "at": 0}],

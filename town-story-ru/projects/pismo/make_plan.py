@@ -46,8 +46,11 @@ ONE_CAT = [{"id": "c0", "style": "cat:ginger", "at": [3.4, 3.2, -20], "scale": 0
 
 NIGHT = "night"
 # the envelope flies in from the sky, spinning, into Zoe's hands (hook): [t, x, y, yaw, z, pitch]
-ENV_PATH = [[0.0, -7.0, 4.0, 0, 11.0, 30], [0.35, -5.0, 3.6, 120, 8.6, -20], [0.7, -2.8, 3.1, 240, 6.2, 25],
-            [1.05, -0.6, 2.6, 330, 4.2, -10], [1.3, 0.6, 2.4, 360, 3.1, 0]]
+ENV_PATH = [[0.0, -5.0, 0.6, 0, 7.6, 30], [0.35, -3.8, 0.5, 120, 6.8, -20], [0.7, -2.4, 0.5, 240, 5.6, 25],
+            [1.05, -0.8, 0.8, 330, 4.3, -10], [1.3, 0.6, 1.2, 360, 3.1, 0]]
+# magic: a burst of light under the ceiling where the envelope appears, then a trail of sparkles behind it
+ENV_SPARKS = [[0.0, -5.0, 0.6, 7.6, 7, 1.2, 1.1], [0.25, -4.3, 0.55, 7.2, 2, 0.4, 0.7], [0.5, -3.3, 0.5, 6.4, 2, 0.4, 0.7],
+              [0.75, -2.2, 0.5, 5.5, 2, 0.4, 0.7], [1.0, -1.0, 0.75, 4.5, 2, 0.4, 0.7], [1.3, 0.6, 1.2, 3.4, 5, 0.9, 0.8]]
 FLIP = [[0.0, 0.0, -1.0, 0, 2.5], [0.55, 0.0, -1.0, 180, 2.5], [1.1, 0.0, -1.0, 360, 2.5]]
 BUS_IN = [[0.0, -70.0, -9.6, 0], [1.3, 0.0, -9.6, 0]]                 # drives in from the left, stops at the stop
 BUS_OUT = [[0.0, 0.0, -9.6, 0], [0.5, 0.0, -9.6, 0], [1.7, 60.0, -9.6, 0]]
@@ -56,13 +59,14 @@ beats = [
  # 0 HOOK: Zoe's birthday, a glowing envelope swoops out of the sky into her hands; the kids cheer
  dict(n=15, set="dining_room", place={"zoe": [0.0, -0.2, 0], "nora": [-3.8, -1.8, 25], "kai": [3.8, -1.8, -25]},
       props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": 0.0},
-             {"prop": "pismo", "name": "письмо", "pos": [-7.0, 2.8, 11.0], "path": [[t, x, y - 1.2, yw, z, p] for t, x, y, yw, z, p in ENV_PATH], "hide": 1.32}],
+             {"prop": "pismo", "name": "письмо", "pos": [-5.0, 0.6, 7.6], "path": ENV_PATH, "hide": 1.32}],
+      sparkles=ENV_SPARKS,
       do=[{"who": "zoe", "do": "face", "face": "shock", "at": 0}, {"who": "zoe", "do": "hold", "item": "pismo", "at": 1.32},
           {"who": "zoe", "do": "face", "face": "joy", "at": 1.4}, {"who": "zoe", "do": "hop", "at": 1.5},
           {"who": "nora", "do": "wave", "at": 0.2, "face": "joy"}, {"who": "kai", "do": "wave", "at": 0.5, "face": "happy"},
           {"who": "nora", "do": "shock", "at": "w8"}],
-      sfx=[["whoosh", 0.1, 0.6], ["sparkle", 1.3, 0.8]],
-      shots=[sh(0, "zoe", "medium", 0, world_az=True), sh("w6", "zoe", "close", 15), sh("w11", ["nora", "zoe", "kai"], "wide", 0, world_az=True)],
+      sfx=[["sparkle", 0.0, 0.7], ["whoosh", 0.15, 0.6], ["sparkle", 1.3, 0.8]],
+      shots=[sh(0, ["nora", "zoe", "kai"], "wide", 0, world_az=True), sh("w6", "zoe", "close", 15), sh("w11", ["nora", "zoe", "kai"], "wide", 0, world_az=True)],
       life=[0, 0]),
  # 1 just one sentence: insert of Zoe's letter
  dict(n=3, set="dining_room", place={"zoe": [-6.0, 1.5, 0]},

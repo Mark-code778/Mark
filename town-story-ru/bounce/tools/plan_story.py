@@ -937,6 +937,10 @@ def build_beat(plan, i):
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
+    for sp in b.get("sparkles", []):            # [t, x, y, z, n, area, size]: star sparkles (magic trail, burst)
+        tt, x, y, z = sp[:4]
+        S.effect(at(tt), "sparkle", pos=(x, y, z), n=sp[4] if len(sp) > 4 else 1,
+                 area=sp[5] if len(sp) > 5 else 0.0, size=sp[6] if len(sp) > 6 else 0.8)
     # shots
     group = list(actors.values())
     if b.get("shots"):

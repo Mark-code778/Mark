@@ -180,7 +180,7 @@ beats = [
  # 23 he burst into my room with his letter and shouted: "Leo, look!"
  dict(n=10, set="bedroom", place={"leo": [-5.9, -3.0, -90], "maks": [4.0, -7.0, 40]},
       do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "sad", "at": 0},
-          {"who": "maks", "do": "run", "to": [-2.0, 0.5], "at": 0}, {"who": "maks", "do": "hold", "item": "pismo_maksa", "at": 0},
+          {"who": "maks", "do": "run", "to": [-2.0, 0.5], "at": 0}, {"who": "maks", "do": "hold", "item": "pismo_maksa", "at": "w3"},
           {"who": "maks", "do": "turn", "yaw": 40, "at": "w5"}, {"who": "maks", "do": "face", "face": "joy", "at": "w6"},
           {"who": "leo", "do": "look", "turn": 30, "at": "w4"}],
       shots=[sh(0, "maks", "medium", 0, world_az=True, follow=True), sh("w6", "maks", "medium", 10, world_az=True)], life=[0, 0]),

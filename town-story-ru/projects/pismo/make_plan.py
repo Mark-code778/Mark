@@ -172,7 +172,6 @@ beats = [
       shots=[sh(0, "leo", "medium", 0, world_az=True, height="top"), sh("w6", "leo", "medium", 180, world_az=True, height="top")], life=[0, 0]),
  # 22 a week later: my little brother Max's birthday
  dict(n=10, set="dining_room", place={"maks": [0, -1.6, 0], "mama": [3.3, 0.8, -30], "leo": [-3.3, 0.8, 30]},
-      overlay=[{"text": "ЧЕРЕЗ НЕДЕЛЮ", "style": "title", "to": 2.2}],
       props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": 0.0}],
       do=[{"who": "maks", "do": "face", "face": "joy", "at": 0}, {"who": "mama", "do": "wave", "at": 0.3, "face": "happy"},
           {"who": "maks", "do": "hop", "at": "w8"}],
@@ -237,7 +236,6 @@ beats = [
       shots=[sh(0, "leo", "close", 20)], life=[0, 0]),
  # 34 FRIDAY: Max stood at the stop and laughed: "It's just someone's joke!"
  dict(n=13, set="ostanovka", place={"maks": [1.2, -1.0, 0], "leo": [-2.0, 0.0, 20]},
-      overlay=[{"text": "ПЯТНИЦА", "style": "title", "to": 2.2}],
       do=[{"who": "maks", "do": "face", "face": "joy", "at": 0}, {"who": "maks", "do": "hold", "item": "pismo_maksa", "at": 0, "until": "w8"},
           {"who": "leo", "do": "face", "face": "worried", "at": 0}, {"who": "maks", "do": "pose", "pose": "hips", "at": "w8", "face": "grin"}],
       shots=[wide0(0, ["leo", "maks"], "medium"), sh("w7", "maks", "medium", 15), sh("w10", "leo", "close", 0)], life=[2, 1]),
@@ -270,13 +268,11 @@ beats = [
  # 39 and in the evening the news said the old bridge collapsed
  dict(n=9, set="most", place={"reporter": [4.0, 1.0, 0]},
       frames=[{"name": "мост", "pos": [-26.0, -38.0, 0.0], "size": [12.0, 44.0, 12.0]}],
-      overlay=[{"text": "НОВОСТИ", "style": "title"}, {"text": "МОСТ ОБРУШИЛСЯ", "style": "sub", "from": 1.2}],
       do=[{"who": "reporter", "do": "hold", "item": "mikrofon", "at": 0}, {"who": "reporter", "do": "face", "face": "talk", "at": 0}],
       shots=[sh(0, "reporter", "medium", -20), sh("w5", "prop:мост", "wide", -60, world_az=True)], life=[0, 0]),
  # 40 right under the blue bus
  dict(n=4, set="most", place={"reporter": [4.0, 1.0, 0]},
       frames=[{"name": "автобус", "pos": [-26.0, -30.0, 2.0], "size": [10.0, 16.0, 10.0]}],
-      overlay=[{"text": "НОВОСТИ", "style": "title"}],
       do=[{"who": "reporter", "do": "hold", "item": "mikrofon", "at": 0}],
       sfx=[["metal_heavy", 0.2, 0.6]],
       shots=[sh(0, "prop:автобус", "medium", -70, world_az=True)], life=[0, 0]),
@@ -294,7 +290,6 @@ beats = [
       shots=[sh(0, ["leo", "maks"], "medium", -20)], life=[0, 0]),
  # 43 a year later. I opened the envelope again
  dict(n=6, set="bedroom", place={"leo": [0, 0, 0]},
-      overlay=[{"text": "ЧЕРЕЗ ГОД", "style": "title", "to": 1.6}],
       do=[{"who": "leo", "do": "hold", "item": "pismo", "at": 0}, {"who": "leo", "do": "face", "face": "worried", "at": 0}],
       sfx=[["cloth", "w3", 0.6]],
       shots=[sh(0, "leo", "medium", 0)], life=[0, 0]),

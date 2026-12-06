@@ -64,7 +64,7 @@ def build(rng, lk):
             B.box((X0 + 0.3, y, 6.4), (0.2, 6.0, 5.2), trim)
             B.box((X0 + 0.42, y, 6.4), (0.1, 5.4, 4.6), sky)
             B.box((X0 + 0.5, y, 6.4), (0.1, 0.2, 4.6), trim)
-            B.box((X0 + 0.5, y, 6.4), (0.1, 5.4, 0.2), trim)
+            B.box((X0 + 0.54, y, 6.4), (0.1, 5.4, 0.2), trim)                  # cross bar a layer in front of the upright
             B.box((X0 + 0.9, y, 3.75), (1.0, 6.4, 0.25), trim)                 # sill
             B.box((X0 + 0.9, y + 1.8, 4.3), (0.7, 0.7, 0.8), mat("cl_pot", "#b45309", 0.6))      # flower pot
             B.cone((X0 + 0.9, y + 1.8, 4.6), 0.55, 0.0, 1.3, mat("cl_plant", "#2f8f46", 0.7), sides=8)
@@ -115,7 +115,7 @@ def build(rng, lk):
     T = Batch("cl_tdesk")
     tw = mat("cl_tdesk", "#7c4a24", 0.5)
     T.box((13.0, 5.5, 2.75), (6.0, 3.0, 0.25), tw)
-    T.box((13.0, 4.1, 1.4), (6.0, 0.2, 2.6), tw)
+    T.box((13.0, 4.25, 1.4), (5.8, 0.2, 2.6), tw)                 # front panel set back from the top's edge
     T.box((10.2, 5.5, 1.4), (0.3, 2.8, 2.6), tw)
     T.box((15.8, 5.5, 1.4), (0.3, 2.8, 2.6), tw)
     T.build()

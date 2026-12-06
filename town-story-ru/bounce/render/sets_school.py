@@ -275,9 +275,8 @@ def school_hall(rng, lk):
     # ceiling + light panels
     C = Batch("ceiling")
     C.box((0, 0, HH + 0.2), (2 * HX + 60, 2 * WY + 80, 0.4), mat("ceiling", "#f4f4f6", 0.8))
-    for gx in range(-10, 11, 2):
-        for gy in (-6.0, -3.0, 0.0, 3.0, 6.0):
-            C.box((gx * 6.0 + 3.0, gy, HH - 0.02), (0.08, 18.0, 0.04), mat("grid", "#d9dbe2", 0.8))
+    for gx in range(-10, 11, 2):                     # one grid line per x (5 stacked copies used to overlap)
+        C.box((gx * 6.0 + 3.0, 0.0, HH - 0.02), (0.08, 2 * WY, 0.04), mat("grid", "#d9dbe2", 0.8))
     panel = emit_mat("panel", "#fffaf0", 3.5 * lights if lights > 0.2 else 0.25)
     for k in range(-5, 6):
         C.box((k * 11.5, 0.0, HH - 0.05), (7.0, 2.2, 0.1), panel)
@@ -453,14 +452,15 @@ def bedroom(rng, lk):
         if motif == "rocket":
             B.box((x, f, z + 0.2), (0.6, 0.08, 1.8), m("rk_body", "#f1faee", 0.5))
             B.cone((x, f - facing * 0.04, z + 1.1), 0.32, 0.0, 0.7, m("rk_nose", "#e63946", 0.5), sides=4)
-            B.box((x, f, z - 0.75), (1.2, 0.08, 0.4), m("rk_fin", "#e63946", 0.5))
-            B.box((x, f, z - 1.15), (0.4, 0.08, 0.5), glow("rk_fire", "#ffb703", 2.0))
+            B.box((x, f + facing * 0.03, z - 0.75), (1.2, 0.08, 0.4), m("rk_fin", "#e63946", 0.5))     # in front
+            B.box((x, f - facing * 0.02, z - 1.2), (0.4, 0.06, 0.5), glow("rk_fire", "#ffb703", 2.0))  # behind
             for k in range(5):
                 B.box((x + rng.uniform(-w / 2.6, w / 2.6), f, z + rng.uniform(-h / 2.6, h / 2.6)),
                       (0.12, 0.06, 0.12), m("rk_star", "#ffd166", 0.5))
         elif motif == "game":
             for k in range(4):
-                B.box((x - w / 3 + k * w / 4.5, f, z - h / 4 + (k % 2) * 0.5), (0.7, 0.08, 0.7), pcols[k])
+                B.box((x - w / 3 + k * w / 4.5, f + facing * 0.03 * k, z - h / 4 + (k % 2) * 0.5), (0.7, 0.08, 0.7),
+                      pcols[k])                                      # overlapping tiles: each a layer in front
             B.box((x, f, z + h / 4), (w * 0.7, 0.08, 0.35), m("gm_title", "#ffffff", 0.5))
 
     def back():                                  # y = -Y: mirror (centre), window (right), posters, garland
@@ -478,7 +478,7 @@ def bedroom(rng, lk):
                        glow("win_star", "#fff6d5", 4.0))
             wb.cone((8.4, -Y + 0.38, 6.9), 0.45, 0.45, 0.02, glow("win_moon", "#fff3c4", 3.0), sides=16)
         wb.box((7.0, -Y + 0.4, 5.6), (5.4, 0.2, 0.25), trim)
-        wb.box((7.0, -Y + 0.4, 5.6), (0.25, 0.2, 4.8), trim)
+        wb.box((7.0, -Y + 0.44, 5.6), (0.25, 0.2, 4.8), trim)                           # upright in front of the cross bar
         wb.box((7.0, -Y + 0.4, 7.9), (5.6, 0.25, 0.3), trim)
         wb.box((7.0, -Y + 0.65, 3.35), (6.0, 0.9, 0.25), trim)                          # sill
         wb.box((7.0, -Y + 0.75, 8.45), (7.6, 0.12, 0.12), m("rod", "#5c4033", 0.4))     # curtain rod
@@ -512,8 +512,8 @@ def bedroom(rng, lk):
                 bb.box((xx, yy, 0.35), (0.4, 0.4, 0.7), wood)
         bb.box((bx, -3.0, 1.0), (6.4, 10.5, 0.7), wood)                                   # frame
         bb.box((bx, -3.0, 1.75), (6.0, 10.0, 0.8), m("mattress", "#ffffff", 0.7))
-        bb.box((bx, 2.35, 2.0), (6.4, 0.35, 2.6), wood)                                   # footboard
-        bb.box((bx, -8.3, 2.9), (6.4, 0.35, 4.4), wood)                                   # headboard
+        bb.box((bx, 2.35, 2.0), (6.6, 0.35, 2.6), wood)                                   # footboard (wider than the frame: no shared side face)
+        bb.box((bx, -8.3, 2.9), (6.6, 0.35, 4.4), wood)                                   # headboard
         q = (m("quilt_a", "#3f7be0", 0.8), m("quilt_b", "#74c0fc", 0.8))
         for i in range(4):                                                               # checked quilt
             for j in range(5):
@@ -583,7 +583,7 @@ def bedroom(rng, lk):
         db.box((cx - 0.75, 2.5, 2.9), (0.2, 1.5, 2.4), dc)
         db.cone((cx, 2.5, 0.25), 0.15, 0.15, 1.2, m("metal", "#adb5bd", 0.45), sides=8)
         db.box((cx, 2.5, 0.2), (1.5, 0.2, 0.15), m("metal", "#adb5bd", 0.45))
-        db.box((cx, 2.5, 0.2), (0.2, 1.5, 0.15), m("metal", "#adb5bd", 0.45))
+        db.box((cx, 2.5, 0.22), (0.2, 1.5, 0.15), m("metal", "#adb5bd", 0.45))        # crossed feet: lifted a hair
         out += db.build()
         if not dark:
             point((X - 1.8, 4.6, 4.6), "#ffcf8a", 120.0, 0.4)
@@ -854,6 +854,75 @@ def school_bus(loc=(0, 0, 0), yaw=0.0):
             h.data.materials.append(chrome)
             h.parent = root
     t = text("ДЕТИ", (14.2, 0, z0 + H - 0.4), 1.0, "#111111", rot=(math.radians(90), 0, math.radians(90)))
+    t.parent = root
+    root.location = loc
+    root.rotation_euler = (0, 0, math.radians(yaw))
+    return root
+
+
+def city_bus(loc=(0, 0, 0), yaw=0.0, color="#1d5fd1", route="12"):
+    """Blocky blue city bus, front toward +x at yaw 0, doors on the +y side, 30 x 8.6 x 11 studs. Returns the root.
+    No two faces share a plane (that flickers): every detail sits a clear layer out from the one under it.
+    Layers from the body surface: 0.06 windows / doors / belt / displays, 0.14 door edges and frames, text 0.22."""
+    root = bpy.data.objects.new("city_bus", None)
+    bpy.context.scene.collection.objects.link(root)
+    body, stripe = mat("cbus_body", color, 0.4), mat("cbus_stripe", "#f8fafc", 0.5)
+    blk, glass = mat("cbus_black", "#1b1b1f", 0.5), mat("cbus_glass", "#1c2f47", 0.08, emit=0.04, spec=0.9)
+    door_g = mat("cbus_doorglass", "#2a4566", 0.08, emit=0.03, spec=0.9)
+    chrome, light = mat("cbus_chrome", "#d6dbe2", 0.2), emit_mat("cbus_light", "#fff2c0", 3.0)
+    sign = emit_mat("cbus_sign", "#ffb020", 2.2)
+    B = Batch("cbus_body")
+    L, W, H, z0 = 30.0, 8.6, 9.0, 1.4
+    FX, SY = L / 2, W / 2                                                       # front face x, side face y
+    B.box((0, 0, z0 + H / 2), (L, W, H), body)
+    B.box((0, 0, z0 + H + 0.35), (L - 1.0, W - 0.8, 0.7), stripe)               # roof (sits ON the body: no shared face)
+    B.box((0, 0, 0.9), (L - 1.0, W - 1.0, 1.0), blk)                            # chassis under the body
+    doors = (12.6, 0.0)                                                         # front door ahead of the front wheel
+    # side +y and -y: windows, white belt (broken at the doors), doors with chrome edges
+    for side in (-1, 1):
+        y1, y2 = side * (SY + 0.06), side * (SY + 0.14)
+        dset = doors if side > 0 else ()
+        for k in range(7):
+            x = -12.5 + k * 3.9
+            if any(abs(x - d) < 3.8 for d in dset):            # window half 1.7 + door half 1.9: never overlap
+                continue
+            B.box((x, y1 - side * 0.03, z0 + 6.0), (3.4, 0.06, 3.8), glass)
+        cuts = sorted([(d - 2.0, d + 2.0) for d in dset])
+        x = -FX + 0.2
+        for c0, c1 in cuts + [(FX - 0.2, FX - 0.2)]:                         # belt pieces between the doors
+            if c0 > x:
+                B.box(((x + c0) / 2, y1 - side * 0.03, z0 + 1.6), (c0 - x, 0.06, 0.5), stripe)
+            x = c1
+        for d in dset:
+            B.box((d, y1 - side * 0.03, z0 + 3.8), (3.8, 0.06, 7.2), door_g)    # both leaves, one pane
+            for ex in (d - 1.95, d, d + 1.95):                                  # edges + the gap between leaves
+                B.box((ex, y2 - side * 0.04, z0 + 3.8), (0.16, 0.08, 7.3), chrome)
+        if side > 0:
+            B.box((-8.0, y1 - side * 0.03, z0 + 8.4), (8.0, 0.06, 0.9), sign)   # side route display
+    # front: windshield, route display above it (no overlap), headlights, bumper
+    B.box((FX + 0.03, 0, z0 + 5.3), (0.06, W - 1.0, 4.8), glass)               # z 4.3 .. 9.1
+    B.box((FX + 0.03, 0, z0 + 8.45), (0.06, W - 2.0, 0.9), sign)               # z 9.4 .. 10.3
+    for sd in (-1, 1):
+        B.box((FX + 0.06, sd * 3.2, z0 + 1.6), (0.12, 1.1, 0.7), light)
+    B.box((FX + 0.25, 0, z0 + 0.4), (0.5, W - 0.2, 0.9), blk)                  # bumpers (in front of the face)
+    B.box((-FX - 0.25, 0, z0 + 0.4), (0.5, W - 0.2, 0.9), blk)
+    B.box((-FX - 0.03, 0, z0 + 6.2), (0.06, W - 2.0, 3.0), glass)              # back window
+    for o in B.build():
+        o.parent = root
+    for wx in (8.0, -9.5):                                                    # wheels: tyre + hub stand clear
+        for sd in (-1, 1):
+            for r, d, m in ((1.6, 1.2, blk), (0.75, 1.5, chrome)):
+                bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=r, depth=d,
+                                                    location=(wx, sd * (SY - 0.2), 1.6),
+                                                    rotation=(math.radians(90), 0, 0))
+                w = bpy.context.active_object
+                w.data.materials.append(m)
+                w.parent = root
+    t = text(route, (FX + 0.22, 0, z0 + 8.45), 0.8, "#1b1b1f", rot=(math.radians(90), 0, math.radians(90)),
+             extrude=0.03)
+    t.parent = root
+    t = text("№ " + route, (-8.0, SY + 0.22, z0 + 8.4), 0.75, "#1b1b1f",
+             rot=(math.radians(90), 0, math.radians(180)), extrude=0.03)
     t.parent = root
     root.location = loc
     root.rotation_euler = (0, 0, math.radians(yaw))

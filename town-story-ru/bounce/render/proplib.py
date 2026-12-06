@@ -638,12 +638,87 @@ def chair(k):
     k.box((1.6, 0.14, 0.9), (0, -0.75, 3.0), wood, bevel=0.05)                           # back rest
     k.box((1.6, 0.12, 0.2), (0, -0.75, 2.1), wood, bevel=0.03)
 
+# ------------------------------------------------------------------ letters from the future (clip "pismo")
+
+def _hand_text(k, body, loc, size, color="#1e3a8a", font="Caveat-700.ttf", rot=(90, 0, 180)):
+    """Upright handwritten text on a sheet, readable from +y (font: assets/fonts)."""
+    import os
+    cu = bpy.data.curves.new("letter_txt", "FONT")
+    cu.body = body
+    cu.size = size
+    cu.extrude = 0.0
+    cu.align_x = "CENTER"
+    cu.align_y = "CENTER"
+    cu.space_line = 0.9
+    try:
+        cu.font = bpy.data.fonts.load(os.path.join(S.ROOT, "assets", "fonts", font), check_existing=True)
+    except Exception:
+        pass
+    ob = bpy.data.objects.new("letter_txt", cu)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent = k.root
+    ob.location = loc
+    ob.rotation_euler = tuple(math.radians(a) for a in rot)
+    ob.data.materials.append(_m(color, 0.6))
+    return ob
+
+
+def _drawn_star(k, cx, cz, r, color, tilt=12.0):
+    """A hand-drawn five-pointed star (one pen stroke: a pentagram), slightly crooked, on the sheet's front."""
+    pts = []
+    for i in range(5):
+        a = math.radians(90 + tilt + i * 144)
+        rr = r * (1.0 + 0.08 * ((i * 7) % 3 - 1))
+        pts.append((cx + rr * math.cos(a), cz + rr * math.sin(a)))
+    for i in range(5):
+        (x0, z0), (x1, z1) = pts[i], pts[(i + 1) % 5]
+        ln = math.hypot(x1 - x0, z1 - z0)
+        ang = -math.degrees(math.atan2(z1 - z0, x1 - x0))
+        k.box((ln + 0.03, 0.006, 0.035), ((x0 + x1) / 2, 0.022, (z0 + z1) / 2), color, rot=(0, ang, 0), bevel=0.0)
+
+
+def _sheet(k):
+    k.box((1.8, 0.03, 2.3), (0, 0, 1.15), "#fbf8ef", rough=0.85, bevel=0.0)
+    for i in range(9):                                                     # faint ruled lines
+        k.box((1.6, 0.005, 0.012), (0, 0.018, 1.95 - i * 0.2), "#c7d6ea", bevel=0.0)
+
+
+def pismo(k):
+    """Closed envelope with a red wax seal, held up, front toward +y."""
+    k.box((1.9, 0.06, 1.25), (0, 0, 0.62), "#f3e7cf", rough=0.8, bevel=0.0)
+    for sx in (-1, 1):                                                     # flap lines (a V)
+        k.box((1.12, 0.01, 0.03), (sx * 0.47, 0.035, 0.92), "#cdb894", rot=(0, sx * 33, 0), bevel=0.0)
+    k.cyl(0.16, 0.04, (0, 0.05, 0.62), "#b91c1c", rot=(90, 0, 0), bevel=0.01)
+
+
+def pismo_pustoe(k):
+    """The empty letter: a blank sheet (Leo's birthday)."""
+    _sheet(k)
+
+
+def pismo_maksa(k):
+    """Max's letter: two sentences, the second one in Leo's handwriting with his crooked star."""
+    _sheet(k)
+    _hand_text(k, "Учи английский,\nпригодится.", (0, 0.03, 1.8), 0.2, color="#1e3a8a")
+    _hand_text(k, "Макс, в пятницу\nне садись в синий\nавтобус.", (-0.05, 0.03, 0.95), 0.2,
+               color="#b91c1c", font="Caveat-700.ttf")
+    _drawn_star(k, 0.55, 0.45, 0.12, "#b91c1c")
+
+
+def pismo_pravilno(k):
+    """A year later: «Ты всё сделал правильно» in Leo's handwriting."""
+    _sheet(k)
+    _hand_text(k, "Ты всё сделал\nправильно.", (0, 0.03, 1.4), 0.26, color="#b91c1c")
+    _drawn_star(k, 0.5, 0.95, 0.12, "#b91c1c")
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake chair").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake chair "
+    "pismo pismo_pustoe pismo_maksa pismo_pravilno").split()}
 
 
 def build(name, parent=None):

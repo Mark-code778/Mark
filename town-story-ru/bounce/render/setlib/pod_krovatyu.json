@@ -1,0 +1,10 @@
+{
+  "use": "the world under the bed (под кроватью): mountains of lost socks, rivers of dust, monsters' eyes in the dark",
+  "look": "under_bed",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-8, -6, 8, 10],
+  "lanes": [],
+  "spots": [[0, -24, 0]],
+  "solid": [[-6, -32, 6, -16, 0, 8], [-25.5, -19.5, -14.5, -8.5, 0, 1.3], [-50, -18, -42, -10, 0, 7]]
+}

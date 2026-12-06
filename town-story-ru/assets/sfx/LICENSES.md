@@ -4,3 +4,6 @@
 - `bodyfall_*`, `whoosh_*`, `bird_*`, `fire_alarm`, `bus_pass`, `amb_*`: BigSoundBank.com (Joseph Sardin), royalty-free, free for commercial use. Do not resell the raw sounds.
 
 Rebuild with `python bounce/tools/build_sfx_lib.py <kenney_extract_dir> <bigsoundbank_mp3_dir>`.
+
+## Synthesised in code («Монстр под кроватью», 2026-12-06)
+alarm_clock_0..2.wav, growl_0..2.wav, screech_0.wav: generated with numpy (no samples), free to use.

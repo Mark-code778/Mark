@@ -757,6 +757,104 @@ def mikrofon(k):
     k.box((0.36, 0.36, 0.3), (0, 0, 0.95), "#dc2626", bevel=0.03)
 
 
+# ------------------------------------------------------------------ «Монстр под кроватью» (2026-12-06)
+
+def budilnik(k):
+    """Classic twin-bell alarm clock, face toward +y: red body, white dial with hands, two bells and a hammer."""
+    k.cyl(0.5, 0.42, (0, 0, 0.62), "#dc2626", rot=(90, 0, 0), sides=24, bevel=0.04)          # body
+    k.cyl(0.42, 0.04, (0, 0.22, 0.62), "#fff8e7", rot=(90, 0, 0), sides=24, bevel=0.0)       # dial
+    for i in range(12):
+        a = i * math.pi / 6
+        k.box((0.05, 0.02, 0.08), (0.34 * math.sin(a), 0.245, 0.62 + 0.34 * math.cos(a)), "#1f2937", rot=(0, -math.degrees(a), 0), bevel=0.0)
+    k.box((0.05, 0.02, 0.26), (0.0, 0.25, 0.73), "#111827", bevel=0.0)                       # hands
+    k.box((0.2, 0.02, 0.04), (0.08, 0.25, 0.62), "#111827", bevel=0.0)
+    for sx in (-1, 1):
+        k.sphere(0.24, (sx * 0.3, 0, 1.12), "#e5e7eb", scale=(1, 1, 0.75), rough=0.25)      # bells
+        k.cyl(0.04, 0.3, (sx * 0.32, 0, 0.2), "#374151", rot=(0, sx * 25, 0), sides=8)       # legs
+    k.box((0.06, 0.06, 0.32), (0, 0, 1.18), "#374151", bevel=0.01)                           # hammer
+    k.box((0.7, 0.05, 0.05), (0, -0.05, 1.25), "#374151", bevel=0.01)
+
+
+def kastrulya(k):
+    """Saucepan held by its long handle (pan out in front, toward +y), silver with a black handle."""
+    k.cyl(0.55, 0.6, (0, 1.0, 0.0), "#c0c6cf", sides=24, rough=0.25, bevel=0.03)
+    k.cyl(0.5, 0.02, (0, 1.0, 0.31), "#6b7280", sides=24, bevel=0.0)
+    k.box((0.16, 1.0, 0.1), (0, 0.15, 0.1), "#111827", bevel=0.03)
+
+
+def lozhka(k):
+    """A spoon held upright."""
+    k.box((0.07, 0.03, 0.8), (0, 0, 0.4), "#d1d5db", rough=0.25, bevel=0.01)
+    k.sphere(0.13, (0, 0, 0.88), "#d1d5db", scale=(1, 0.35, 1.4), rough=0.25)
+
+
+def vilka(k):
+    """A fork held upright."""
+    k.box((0.07, 0.03, 0.8), (0, 0, 0.4), "#d1d5db", rough=0.25, bevel=0.01)
+    k.box((0.24, 0.03, 0.08), (0, 0, 0.82), "#d1d5db", rough=0.25, bevel=0.01)
+    for dx in (-0.1, -0.035, 0.035, 0.1):
+        k.box((0.04, 0.03, 0.28), (dx, 0, 0.98), "#d1d5db", rough=0.25, bevel=0.0)
+
+
+def myach(k):
+    """A red rubber gym ball with one bite out of it (the PE teacher chews them)."""
+    k.sphere(0.6, (0, 0, 0.6), "#e23b3b", rough=0.45)
+    k.box((1.24, 0.05, 0.05), (0, 0, 0.6), "#f8fafc", rot=(0, 0, 0), bevel=0.0)
+    k.sphere(0.28, (0.38, 0.38, 0.95), "#5b1414", rough=0.8)                                 # the bite
+    for i in range(4):
+        k.box((0.06, 0.06, 0.1), (0.3 + 0.05 * i, 0.47, 0.82 + 0.08 * i), "#f8fafc", bevel=0.01)
+
+
+def korobka_hlopya(k):
+    """Cereal box «ХЛОПЬЯ», front toward +y."""
+    k.box((1.0, 0.4, 1.4), (0, 0, 0.7), "#f59e0b", bevel=0.03)
+    k.box((0.8, 0.02, 0.35), (0, 0.21, 1.1), "#dc2626", bevel=0.0)
+    k.cyl(0.25, 0.02, (0, 0.21, 0.5), "#fef3c7", rot=(90, 0, 0), sides=16, bevel=0.0)
+    try:
+        import bpy
+        cu = bpy.data.curves.new("hl_txt", "FONT")
+        cu.body = "ХЛОПЬЯ"
+        cu.size = 0.17
+        cu.align_x = "CENTER"
+        import os
+        f = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "fonts", "Montserrat-900.ttf")
+        if os.path.exists(f):
+            cu.font = bpy.data.fonts.load(f, check_existing=True)
+        ob = bpy.data.objects.new("hl_txt", cu)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = k.root
+        ob.location = (0, 0.225, 1.04)
+        ob.rotation_euler = (math.radians(90), 0, math.radians(180))
+        m = bpy.data.materials.new("hl_txt_white")
+        m.use_nodes = True
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (1, 1, 1, 1)
+        ob.data.materials.append(m)
+    except Exception:
+        pass
+
+
+def botinok(k):
+    """A sneaker full of cereal (Mia poured it in), toe toward +y."""
+    k.box((0.9, 1.9, 0.5), (0, 0.1, 0.25), "#f8fafc", bevel=0.12)                            # sole
+    k.box((0.86, 1.3, 0.8), (0, -0.25, 0.75), "#3b82f6", bevel=0.15)                         # upper
+    k.box((0.86, 0.7, 0.45), (0, 0.75, 0.6), "#3b82f6", bevel=0.15)                          # toe
+    k.box((0.6, 0.7, 0.12), (0, -0.3, 1.18), "#4b2e1a", bevel=0.03)                          # opening
+    for i in range(10):
+        a = i * 1.7
+        k.torus(0.09, 0.035, (0.18 * math.cos(a) * (i % 3) / 2, -0.3 + 0.2 * math.sin(a) * (i % 3) / 2, 1.27 + 0.04 * (i % 2)),
+                ("#f59e0b", "#ef4444", "#22c55e")[i % 3], seg=10, ring=6)
+    for z in (0.75, 0.95):
+        k.box((0.5, 0.04, 0.05), (0, 0.2, z), "#f8fafc", bevel=0.0)                          # laces
+
+
+def pismo_pozhevannoe(k):
+    """A chewed letter: the envelope with bite marks and a wet stain."""
+    pismo(k)
+    for x, z in ((0.95, 1.0), (-0.95, 0.25), (0.5, 1.25)):
+        k.sphere(0.2, (x, 0.0, z), "#2a1d14", scale=(1, 0.5, 1), rough=0.9)                   # bites (dark)
+    k.sphere(0.3, (-0.4, 0.04, 0.9), "#c9b48a", scale=(1, 0.15, 0.7), rough=0.3)            # wet stain
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -764,7 +862,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake chair "
     "pismo pismo_pustoe pismo_maksa pismo_pravilno pismo_zoe pismo_mer pismo_babushka morozhenoe morozhenoe3 "
-    "mikrofon").split()}
+    "mikrofon budilnik kastrulya lozhka vilka myach korobka_hlopya botinok pismo_pozhevannoe").split()}
 
 
 def build(name, parent=None):

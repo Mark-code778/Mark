@@ -80,6 +80,15 @@ PROPS = {
     "morozhenoe3":  dict(size=(2.4, 0.9, 1.95)),
     "mikrofon":     dict(size=(0.4, 0.4, 1.5), hand=True),
     "map_stack":    dict(size=(2.6, 2.0, 9.8)),
+    # «Монстр под кроватью» (2026-12-06)
+    "budilnik":     dict(size=(1.0, 0.5, 1.4), hand=True),
+    "kastrulya":    dict(size=(1.1, 1.6, 0.6), hand=True, grip=(0.0, 0.1, -1.55), hold_rot=(0.0, 0.0, 0.0)),
+    "lozhka":       dict(size=(0.3, 0.1, 1.0), hand=True),
+    "vilka":        dict(size=(0.3, 0.1, 1.1), hand=True),
+    "myach":        dict(size=(1.2, 1.2, 1.2), hand=True),
+    "korobka_hlopya": dict(size=(1.0, 0.4, 1.4), hand=True),
+    "botinok":      dict(size=(0.9, 1.9, 1.3)),
+    "pismo_pozhevannoe": dict(size=(1.9, 0.08, 1.25), hand=True),
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
@@ -107,6 +116,7 @@ SEATS = {
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5), "bed2": (-5.9, 1.6, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "pod_krovatyu": {"mountain_top": (0.0, -24.0, 0.0, 10.6), "mountain_top2": (2.4, -22.4, 0.0, 9.0)},
     "classroom": {"seat%d" % (k + 1): (x + sx, y - 2.0, 0.0, 1.55)
                   for k, (y, x, sx) in enumerate((y, x, sx) for y in (-2.5, -7.5) for x in (-9.0, 0.0, 9.0)
                                                   for sx in (-1.25, 1.25))},

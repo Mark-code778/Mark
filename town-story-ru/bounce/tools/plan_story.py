@@ -658,7 +658,7 @@ def build_beat(plan, i):
             reactions.append((t, a))
         elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
             A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
-        elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
+        elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h", "seated": true = already sitting at 0}
             on = d.get("on", "floor")
             lib = [pr for pr in b.get("props", []) if pr.get("prop") and on in (pr.get("name"), pr.get("prop"))
                    and pr.get("pos")]
@@ -669,7 +669,11 @@ def build_beat(plan, i):
             else:
                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False
-            done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
+            if d.get("seated"):                      # already sitting when the beat starts (no sit-down replay
+                done = SI.sit(a, -2.0, seat=st_, scene=S, face=d.get("face"))   # on every cut; user 2026-12-06)
+                done = max(done, 0.0)
+            else:
+                done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
             if on.startswith("swing"):
                 done = U.hold_ropes(a, done)
             SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
@@ -764,9 +768,20 @@ def build_beat(plan, i):
             tg = actors[d["to"]]
             busy.add(d["to"])
             t_end = at(d["until"]) if "until" in d else min(dur, t + 1.6)
-            hug = {"arms.swing": (88, 88), "arms.raise": (-30, -30), "arms.twist": (0, 0), "head.tilt": 8}
+            # arms never cross (user 2026-12-06): the hugger steps in to 2.0 studs and wraps high, over the other's
+            # shoulders; the other wraps low, around the back. Arms stay parallel just outside the other's torso.
+            hug_hi = {"arms.swing": (112, 112), "arms.raise": (4, 4), "arms.twist": (0, 0), "head.tilt": 8}
+            hug_lo = {"arms.swing": (62, 62), "arms.raise": (4, 4), "arms.twist": (0, 0), "head.tilt": -6}
             _contact(S, a, tg, t - 0.4, t_end + 0.4)
-            for p_, q_ in ((a, tg), (tg, a)):
+            ax, ay = a.value("root.x", t), a.value("root.y", t)
+            bx, by = tg.value("root.x", t), tg.value("root.y", t)
+            dd = math.hypot(bx - ax, by - ay)
+            if dd > 2.1:
+                k = (dd - 2.0) / dd
+                a.move(max(0.0, t - 0.3), 0.3, {"root.x": ax + (bx - ax) * k, "root.y": ay + (by - ay) * k})
+                if t_end < dur - 0.2:
+                    a.move(t_end + 0.1, 0.3, {"root.x": ax, "root.y": ay})
+            for p_, q_, hug in ((a, tg, hug_hi), (tg, a, hug_lo)):
                 W.face(p_, t - 0.2, q_.value("root.x", t), q_.value("root.y", t) + CHEAT, scene=S)
                 A.pose(p_, t, hug, face=d.get("face", "happy"))
                 if t_end < dur - 0.2:

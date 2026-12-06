@@ -182,7 +182,7 @@ beats = [
       shots=[wide0(0, ["leo", "maks", "mama"], "wide"), sh("w8", "maks", "medium", 0)], life=[0, 0]),
  # 23 he burst into my room with his letter and shouted: "Leo, look!"
  dict(n=10, set="bedroom", place={"leo": [-5.9, -3.0, -90], "maks": [4.0, -7.0, 40]},
-      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "sad", "at": 0},
+      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "leo", "do": "face", "face": "sad", "at": 0},
           {"who": "maks", "do": "run", "to": [-2.0, 0.5], "at": 0}, {"who": "maks", "do": "hold", "item": "pismo_maksa", "at": "w3"},
           {"who": "maks", "do": "turn", "yaw": 40, "at": "w5"}, {"who": "maks", "do": "face", "face": "joy", "at": "w6"},
           {"who": "leo", "do": "look", "turn": 30, "at": "w4"}],
@@ -204,7 +204,7 @@ beats = [
       shots=[insert(0, "письмо Макса", 2.0, size=0.85, face_y=0.12)], life=[0, 0]),
  # 27 but the second was written in my handwriting (Leo, shocked)
  dict(n=6, set="bedroom", place={"leo": [-5.9, -3.0, -90]},
-      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "shock", "at": 0},
+      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "leo", "do": "face", "face": "shock", "at": 0},
           {"who": "leo", "do": "shock", "at": "w4"}],
       shots=[sh(0, "leo", "medium", 20), sh("w4", "leo", "close", 10)], life=[0, 0]),
  # 28 with my crooked star at the end: "Max, on Friday don't get on the blue bus."
@@ -215,16 +215,16 @@ beats = [
       shots=[insert(0, "письмо Макса", 2.0, size=0.85, face_y=0.12), insert("w7", "письмо Макса", 2.0, size=0.95, face_y=0.08)], life=[0, 0]),
  # 29 and then I understood
  dict(n=4, set="bedroom", place={"leo": [-5.9, -3.0, -90]},
-      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "shock", "at": 0}],
+      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "leo", "do": "face", "face": "shock", "at": 0}],
       shots=[sh(0, "leo", "close", 0)], life=[0, 0]),
  # 30 my letter wasn't empty
  dict(n=5, set="bedroom", place={"leo": [-5.9, -3.0, -90]},
       props=[letter("лист", "pismo_pustoe", [8.0, -6.0, 2.0])],
-      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "teary", "at": 0}],
+      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "leo", "do": "face", "face": "teary", "at": 0}],
       shots=[insert(0, "лист", 2.0)], life=[0, 0]),
  # 31 the future me gave my only sentence to my brother (Leo looks at happy Max)
  dict(n=8, set="bedroom", place={"leo": [-5.9, -3.0, -90], "maks": [-2.0, 0.5, -40]},
-      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "teary", "at": 0},
+      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "leo", "do": "face", "face": "teary", "at": 0},
           {"who": "maks", "do": "hold", "item": "pismo_maksa", "at": 0}, {"who": "maks", "do": "face", "face": "joy", "at": 0},
           {"who": "leo", "do": "look", "turn": 30, "at": "w3"}],
       shots=[sh(0, "leo", "medium", 10), sh("w5", "maks", "medium", 40)], life=[0, 0]),
@@ -235,7 +235,7 @@ beats = [
       shots=[sh(0, "prop:автобусом", "medium", 20), sh("w6", "leo", "medium", -20)], life=[1, 0]),
  # 33 and I didn't mind being left without a hint (soft smile at Max)
  dict(n=8, set="bedroom", place={"leo": [-5.9, -3.0, -90], "maks": [-2.0, 0.5, -40]},
-      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "happy", "at": 0},
+      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "leo", "do": "face", "face": "happy", "at": 0},
           {"who": "maks", "do": "hold", "item": "pismo_maksa", "at": 0}, {"who": "maks", "do": "face", "face": "happy", "at": 0}],
       shots=[sh(0, "leo", "close", 20)], life=[0, 0]),
  # 34 FRIDAY: Max stood at the stop and laughed: "It's just someone's joke!"
@@ -282,13 +282,13 @@ beats = [
       shots=[sh(0, "prop:автобус", "medium", -70, world_az=True)], life=[0, 0]),
  # 41 Max silently came to my room and sat next to me
  dict(n=10, set="bedroom", look=NIGHT, place={"leo": [-5.9, -3.0, -90], "maks": [4.0, -7.0, 45]},
-      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "sad", "at": 0},
+      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "leo", "do": "face", "face": "sad", "at": 0},
           {"who": "maks", "do": "walk", "to": [-4.2, 1.6], "at": 0}, {"who": "maks", "do": "sit", "on": "bed2", "at": "w8"},
           {"who": "maks", "do": "face", "face": "teary", "at": 0}],
       shots=[sh(0, "maks", "medium", 0, world_az=True, follow=True), sh("w8", ["leo", "maks"], "medium", -20)], life=[0, 0]),
  # 42 we didn't sleep until morning
  dict(n=5, set="bedroom", look=NIGHT, place={"leo": [-5.9, -3.0, -90], "maks": [-5.9, 1.6, -90]},
-      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "maks", "do": "sit", "on": "bed2", "at": 0},
+      do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0, "seated": True}, {"who": "maks", "do": "sit", "on": "bed2", "at": 0, "seated": True},
           {"who": "leo", "do": "face", "face": "sad", "at": 0}, {"who": "maks", "do": "face", "face": "teary", "at": 0},
           {"who": "maks", "do": "look", "turn": -25, "at": 0.8}],
       shots=[sh(0, ["leo", "maks"], "medium", -20)], life=[0, 0]),

@@ -878,6 +878,7 @@ def city_bus(loc=(0, 0, 0), yaw=0.0, color="#1d5fd1", route="12"):
     B.box((0, 0, z0 + H + 0.35), (L - 1.0, W - 0.8, 0.7), stripe)               # roof (sits ON the body: no shared face)
     B.box((0, 0, 0.9), (L - 1.0, W - 1.0, 1.0), blk)                            # chassis under the body
     doors = (12.6, 0.0)                                                         # front door ahead of the front wheel
+    leaves = []
     # side +y and -y: windows, white belt (broken at the doors), doors with chrome edges
     for side in (-1, 1):
         y1, y2 = side * (SY + 0.06), side * (SY + 0.14)
@@ -894,9 +895,10 @@ def city_bus(loc=(0, 0, 0), yaw=0.0, color="#1d5fd1", route="12"):
                 B.box(((x + c0) / 2, y1 - side * 0.03, z0 + 1.6), (c0 - x, 0.06, 0.5), stripe)
             x = c1
         for d in dset:
-            B.box((d, y1 - side * 0.03, z0 + 3.8), (3.8, 0.06, 7.2), door_g)    # both leaves, one pane
-            for ex in (d - 1.95, d, d + 1.95):                                  # edges + the gap between leaves
-                B.box((ex, y2 - side * 0.04, z0 + 3.8), (0.16, 0.08, 7.3), chrome)
+            B.box((d, y1 - side * 0.03, z0 + 3.8), (3.8, 0.06, 7.2), mat("cbus_doorway", "#0b1220", 0.6))  # dark doorway
+            for ex in (d - 1.95, d + 1.95):                                     # fixed door frame (front layer)
+                B.box((ex, side * (SY + 0.24), z0 + 3.8), (0.2, 0.08, 7.3), chrome)
+            leaves.append(d)
         if side > 0:
             B.box((-8.0, y1 - side * 0.03, z0 + 8.4), (8.0, 0.06, 0.9), sign)   # side route display
     # front: windshield, route display above it (no overlap), headlights, bumper
@@ -909,6 +911,16 @@ def city_bus(loc=(0, 0, 0), yaw=0.0, color="#1d5fd1", route="12"):
     B.box((-FX - 0.03, 0, z0 + 6.2), (0.06, W - 2.0, 3.0), glass)              # back window
     for o in B.build():
         o.parent = root
+    for d in leaves:                         # sliding door leaves (own objects: city_bus doors open / close)
+        for sgn in (-1, 1):
+            Lf = Batch("cbus_leaf")
+            cx = d + sgn * 0.96
+            Lf.box((cx, SY + 0.11, z0 + 3.8), (1.86, 0.06, 7.1), door_g)                 # pane, layer 0.08..0.14
+            Lf.box((d + sgn * 0.08, SY + 0.17, z0 + 3.8), (0.14, 0.06, 7.1), chrome)       # rubber edge, 0.14..0.20
+            Lf.box((cx, SY + 0.17, z0 + 4.2), (1.2, 0.06, 0.12), chrome)                  # handle bar
+            for o in Lf.build():
+                o.parent = root
+                o["slide"] = sgn
     for wx in (8.0, -9.5):                                                    # wheels: tyre + hub stand clear
         for sd in (-1, 1):
             for r, d, m in ((1.6, 1.2, blk), (0.75, 1.5, chrome)):

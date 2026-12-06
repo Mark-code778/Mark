@@ -73,6 +73,12 @@ PROPS = {
     "pismo_pustoe": dict(size=(1.8, 0.04, 2.3), hand=True),
     "pismo_maksa":  dict(size=(1.8, 0.04, 2.3), hand=True),
     "pismo_pravilno": dict(size=(1.8, 0.04, 2.3), hand=True),
+    "pismo_zoe":    dict(size=(1.8, 0.04, 2.3), hand=True),
+    "pismo_mer":    dict(size=(1.8, 0.04, 2.3), hand=True),
+    "pismo_babushka": dict(size=(1.8, 0.04, 2.3), hand=True),
+    "morozhenoe":   dict(size=(0.8, 0.8, 2.1), hand=True),
+    "morozhenoe3":  dict(size=(2.4, 0.9, 1.95)),
+    "mikrofon":     dict(size=(0.4, 0.4, 1.5), hand=True),
     "map_stack":    dict(size=(2.6, 2.0, 9.8)),
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
@@ -99,7 +105,7 @@ SEATS = {
     "dining_room": {"chair%d" % (i + 1): (x, -10.0, 0.0, 1.55) for i, x in enumerate((-8, -4, 0, 4, 8))},
     "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
-    "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
+    "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5), "bed2": (-5.9, 1.6, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
     "classroom": {"seat%d" % (k + 1): (x + sx, y - 2.0, 0.0, 1.55)
                   for k, (y, x, sx) in enumerate((y, x, sx) for y in (-2.5, -7.5) for x in (-9.0, 0.0, 9.0)

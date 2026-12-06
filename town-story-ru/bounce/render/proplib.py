@@ -712,13 +712,59 @@ def pismo_pravilno(k):
     _drawn_star(k, 0.5, 0.95, 0.12, "#b91c1c")
 
 
+def _one_line(k, text, size=0.24):
+    _sheet(k)
+    _hand_text(k, text, (0, 0.03, 1.45), size, color="#1e3a8a")
+
+
+def pismo_zoe(k):
+    """Zoe's birthday letter (the hook): «Не ешь весь торт сразу.»"""
+    _one_line(k, "Не ешь весь торт\nсразу.")
+
+
+def pismo_mer(k):
+    """The mayor's letter: «Не женись на ней.»"""
+    _one_line(k, "Не женись\nна ней.", 0.3)
+
+
+def pismo_babushka(k):
+    """Grandma's letter: «Заведи кота.»"""
+    _one_line(k, "Заведи кота.", 0.3)
+
+
+def morozhenoe(k):
+    """Ice cream cone with two scoops (held upright)."""
+    k.cyl(0.32, 1.1, (0, 0, 0.55), "#d9a05b", r2=0.05, rot=(180, 0, 0), sides=12, bevel=0.02)   # waffle cone
+    k.sphere(0.36, (0, 0, 1.2), "#fbcfe8")
+    k.sphere(0.32, (0.05, 0, 1.68), "#fef3c7")
+    k.sphere(0.07, (0.1, 0.18, 1.98), "#dc2626")                                                 # cherry
+
+
+def morozhenoe3(k):
+    """Three ice creams standing in a cup holder (on a table)."""
+    k.box((2.4, 0.9, 0.3), (0, 0, 0.15), "#f8fafc", bevel=0.05)
+    for i, (a, b) in enumerate((("#fbcfe8", "#fef3c7"), ("#bbf7d0", "#fde68a"), ("#bfdbfe", "#fbcfe8"))):
+        x = -0.8 + i * 0.8
+        k.cyl(0.26, 0.9, (x, 0, 0.75), "#d9a05b", r2=0.05, rot=(180, 0, 0), sides=12, bevel=0.02)
+        k.sphere(0.3, (x, 0, 1.28), a)
+        k.sphere(0.26, (x, 0, 1.66), b)
+
+
+def mikrofon(k):
+    """Reporter's hand microphone with a news cube."""
+    k.cyl(0.09, 1.2, (0, 0, 0.6), "#1f2937", sides=12)
+    k.sphere(0.2, (0, 0, 1.3), "#4b5563")
+    k.box((0.36, 0.36, 0.3), (0, 0, 0.95), "#dc2626", bevel=0.03)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake chair "
-    "pismo pismo_pustoe pismo_maksa pismo_pravilno").split()}
+    "pismo pismo_pustoe pismo_maksa pismo_pravilno pismo_zoe pismo_mer pismo_babushka morozhenoe morozhenoe3 "
+    "mikrofon").split()}
 
 
 def build(name, parent=None):

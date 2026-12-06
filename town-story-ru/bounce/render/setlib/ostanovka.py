@@ -3,7 +3,7 @@
 Actors stand on the sidewalk near the origin. Behind them (-y) the road, the blue bus parked at the curb with its
 doors toward the sidewalk, and a row of apartment blocks across the street. To the right (+x) the glass bus shelter
 with a bench and the stop sign «ОСТАНОВКА». Behind the camera (+y) shops: «ПРОДУКТЫ», «АПТЕКА».
-Env BUS=0 leaves the bus out (empty stop); the bus is sets_school.city_bus (also a prop: kind city_bus) for arriving / leaving.
+Env BUS=1 parks the bus in the set (previews); stories add it as a plan prop; the bus is sets_school.city_bus (also a prop: kind city_bus) for arriving / leaving.
 """
 import math
 import os
@@ -67,7 +67,7 @@ def build(rng, lk):
     K.text("А", (9.0, -3.42, 8.3), 0.6, "#1d4ed8", rot=(math.radians(90), 0, math.radians(180)))
     K.text("12  24", (9.0, -3.5, 6.3), 0.55, "#111111", rot=(math.radians(90), 0, math.radians(180)))
     # the blue bus at the curb, doors toward the sidewalk; middle door right behind the actors
-    if os.environ.get("BUS", "1") != "0":
+    if os.environ.get("BUS") == "1":                       # in stories the bus is a plan prop ("city_bus")
         K.city_bus((0.0, -9.6, 0.06), yaw=0)
     # apartment blocks across the street
     for k, c in enumerate(("#f4c7a1", "#c7d7f0", "#f2e3a0", "#d9c2e8", "#b9e2c8", "#f4b6b6", "#cfd8dc")):

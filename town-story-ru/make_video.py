@@ -224,8 +224,11 @@ def cmd_check(a):
                 print("beat %2d picture waiver %r: %s   <- show the user" % (i, word, why))
             for x in warn:
                 print("beat %2d picture warning: %s" % (i, x))
+    only = [int(x) for x in os.environ.get("BEATS", "").split(",") if x.strip()]   # BEATS=3,7: check only these
     for i, seg in enumerate(st.SEGMENTS):
         name, t0, t1, set_name = seg[:4]
+        if only and i not in only:
+            continue
         os.environ["SEG"] = str(i)
         S = st.build(i)
         msgs = []

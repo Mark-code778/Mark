@@ -1357,7 +1357,7 @@ def prop(p, fps=24):
                 o.hide_render = not v
                 o.keyframe_insert("hide_render", frame=int(round(t * fps)) + 1)
         return r
-    if p.get("kind") in ("model", "bus", "turkey", "lib"):
+    if p.get("kind") in ("model", "bus", "city_bus", "turkey", "lib"):
         x, y, z = p.get("pos", (0, 0, 0))
         if p.get("kind") == "lib":                    # prop library (render/proplib.py, core/propinfo.py)
             import proplib
@@ -1369,6 +1369,20 @@ def prop(p, fps=24):
         elif p.get("kind") == "bus":
             import sets_school
             r = sets_school.school_bus((x, y, z), p.get("yaw", 0))
+        elif p.get("kind") == "city_bus":            # blue city bus (sets_school.city_bus); "doors": [[t_open, t_close]]
+            import sets_school
+            r = sets_school.city_bus((x, y, z), p.get("yaw", 0))
+            leaves = [o for o in _all_children(r) if "slide" in o.keys()]
+            for o in leaves:
+                o.location.x = 0.0
+                o.keyframe_insert("location", index=0, frame=0)
+            for t_open, t_close in p.get("doors", []):
+                for o in leaves:
+                    for t, v in ((t_open, 0.0), (t_open + 0.45, 1.85), (t_close, 1.85), (t_close + 0.45, 0.0)):
+                        if t is None:
+                            continue
+                        o.location.x = v * o["slide"]
+                        o.keyframe_insert("location", index=0, frame=int(round(t * fps)) + 1)
         elif p.get("kind") == "turkey":
             import creatures
             if creatures.is_bug(p.get("style", "turkey")):        # cooties bugs (render/creatures.py)

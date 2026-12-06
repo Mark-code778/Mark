@@ -883,6 +883,16 @@ def build_beat(plan, i):
         if not sg.get("quiet"):
             S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
     for pr in b.get("props", []):
+        if pr.get("kind") == "city_bus":             # {"kind": "city_bus", "pos": [x, y], "yaw", "path", "doors": [[o, c]]}
+            px, py = pr["pos"][:2]
+            cb = dict(kind="city_bus", name=pr.get("name", "автобус"), said=True, pos=(px, py, 0.06),
+                      yaw=pr.get("yaw", 0), size=(30.0, 8.6, 11.0),
+                      doors=[[at(o) if o is not None else None, at(c) if c is not None else None]
+                             for o, c in pr.get("doors", [])])
+            if pr.get("path"):                       # [[t, x, y, yaw], ...]
+                cb["path"] = [tuple([at(k[0])] + [float(v) for v in k[1:4]] + [0.06]) for k in pr["path"]]
+            S.props.append(cb)
+            continue
         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
             if pr.get("on"):
                 px, py, pz = propinfo.place_on(b.get("set", "baseplate"), pr["on"], pr.get("x"), pr.get("y"))
@@ -961,7 +971,7 @@ def build_beat(plan, i):
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
-                           world_az=sh.get("world_az", False))
+                           world_az=sh.get("world_az", False), face_y=sh.get("face_y"), fov=sh.get("fov"))
                 if not others or not _blocked(S, t, others):
                     break
                 S.cuts.pop()
@@ -969,7 +979,8 @@ def build_beat(plan, i):
             if c is None:
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
-                           follow=sh.get("follow", False), world_az=sh.get("world_az", False))
+                           follow=sh.get("follow", False), world_az=sh.get("world_az", False),
+                           face_y=sh.get("face_y"), fov=sh.get("fov"))
             if "kick" in sh:
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:

@@ -108,7 +108,7 @@ def check_beat(b):
         if d.get("do") == "hold" and d.get("item", "phone") not in RENDERABLE_HELD:
             warn.append("held item %r is not built in the renderer yet (only %s)" % (d.get("item"), sorted(RENDERABLE_HELD)))
     for p in b.get("props", []):
-        if p.get("name") and not (p.get("prop") or p.get("kind") == "model" or p.get("model")):
+        if p.get("name") and not (p.get("prop") or p.get("kind") in ("model", "city_bus") or p.get("model")):
             warn.append("prop %r is a plain box (looks like a placeholder)" % p["name"])
     return missing, waived, warn
 

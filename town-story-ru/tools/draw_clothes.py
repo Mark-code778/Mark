@@ -179,6 +179,63 @@ def kid_girl():
     return im, grain(pm, 5, 32)
 
 
+def fizruk():
+    """PE teacher («Монстр», 2026-12-06): blue tracksuit, white stripes down the sleeves and legs, zip, a silver
+    whistle on a red cord, "ФИЗРА" on the back."""
+    blue, white = (36, 82, 190, 255), (245, 245, 245, 255)
+    im, d = new()
+    torso_all(d, blue)
+    sleeves(d, blue, hand=22, cuff=white)
+    for limb in (RLIMB, LLIMB):
+        for s in ("L", "R"):
+            x, y, w, h = limb[s]
+            d.rectangle([x + w // 2 - 5, y, x + w // 2 + 4, y + h - 31], fill=white)        # sleeve stripe
+    x, y, w, h = TORSO["F"]
+    cx = x + w // 2
+    d.rectangle([x, y, x + w - 1, y + 10], fill=white)                                        # collar
+    d.line([(cx, y + 10), (cx, y + h)], fill=(200, 200, 210, 255), width=3)                   # zip
+    d.line([(cx - 24, y + 2), (cx, y + 58)], fill=(210, 30, 40, 255), width=3)                # whistle cord
+    d.line([(cx + 24, y + 2), (cx, y + 58)], fill=(210, 30, 40, 255), width=3)
+    d.rounded_rectangle([cx - 12, y + 56, cx + 14, y + 70], radius=6, fill=(205, 210, 220, 255), outline=(120, 125, 135, 255))
+    d.ellipse([cx + 2, y + 59, cx + 10, y + 67], fill=(120, 125, 135, 255))                   # whistle
+    bx, by, bw, bh = TORSO["B"]
+    d.text((bx + 10, by + 40), "ФИЗРА", fill=white, font=_font(24))
+    im = grain(im, 4, 51)
+    pm, pd = new()
+    pants(pd, blue, shoe=(245, 245, 245, 255), belt=blue, buckle=blue)
+    for limb in (RLIMB, LLIMB):
+        for s in ("L", "R"):
+            x, y, w, h = limb[s]
+            pd.rectangle([x + w // 2 - 5, y, x + w // 2 + 4, y + h - 17], fill=white)       # leg stripe
+    return im, grain(pm, 4, 52)
+
+
+def pochtalyon():
+    """Postman («Монстр», 2026-12-06): dark-blue uniform jacket with brass buttons, yellow badge "ПОЧТА" with an
+    envelope, a brown bag strap across the chest, dark-blue trousers."""
+    navy, brass = (28, 58, 120, 255), (222, 180, 60, 255)
+    im, d = new()
+    torso_all(d, navy)
+    sleeves(d, navy, hand=22, cuff=shade(navy, -0.3))
+    x, y, w, h = TORSO["F"]
+    cx = x + w // 2
+    d.polygon([(cx - 22, y), (cx + 22, y), (cx, y + 26)], fill=(235, 240, 248, 255))           # shirt collar
+    for by in (y + 40, y + 64, y + 88, y + 112):
+        d.ellipse([cx - 5, by - 5, cx + 5, by + 5], fill=brass)                                 # buttons
+    d.line([(x + 4, y + 2), (x + w - 6, y + h - 8)], fill=(120, 72, 36, 255), width=12)        # bag strap
+    d.rounded_rectangle([x + 70, y + 20, x + 122, y + 46], radius=4, fill=(250, 205, 40, 255))  # badge
+    d.rectangle([x + 76, y + 24, x + 92, y + 36], fill=(255, 255, 255, 255))
+    d.line([(x + 76, y + 24), (x + 84, y + 31), (x + 92, y + 24)], fill=navy, width=2)       # envelope
+    d.text((x + 94, y + 25), "ПОЧТА", fill=navy, font=_font(9))
+    bx, by, bw, bh = TORSO["B"]
+    d.text((bx + 12, by + 44), "ПОЧТА", fill=(250, 205, 40, 255), font=_font(26))
+    d.line([(bx + 4, by + h - 8), (bx + bw - 6, by + 2)], fill=(120, 72, 36, 255), width=12)
+    im = grain(im, 4, 61)
+    pm, pd = new()
+    pants(pd, shade(navy, -0.15), shoe=(30, 24, 20, 255))
+    return im, grain(pm, 4, 62)
+
+
 def _font(size):
     from PIL import ImageFont
     return ImageFont.truetype(os.path.join(ROOT, "assets", "fonts", "Montserrat-900.ttf"), size)
@@ -187,7 +244,7 @@ def _font(size):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     made = dict(mayor_ru=mayor(), pomoshnik1=guard(41), pomoshnik2=guard(42), pomoshnik3=guard(43),
-                klass_boy=kid_boy(), klass_girl=kid_girl())
+                klass_boy=kid_boy(), klass_girl=kid_girl(), fizruk=fizruk(), pochtalyon=pochtalyon())
     for n, (s, p) in made.items():
         s.save(os.path.join(OUT, n + "_shirt.png"))
         p.save(os.path.join(OUT, n + "_pants.png"))

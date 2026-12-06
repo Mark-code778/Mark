@@ -128,13 +128,14 @@ beats = [
       props=[clock("будильник%d" % i, -4.4, y, 0.0, 90, ringing=[0.0, 3.0]) for i, y in enumerate((-6.0, -4.0, -2.0, 0.0))],
       do=[{"who": "leo", "do": "sleep", "on": "bed", "at": 0}],
       sfx=[["alarm_clock", 0.0, 0.7], ["alarm_clock", 0.9, 0.6], ["alarm_clock", 1.8, 0.6]],
-      shots=[sh(0, "leo", "medium", 0, world_az=True, height="top")], life=[0, 0]),
+      frames=[{"name": "кровать", "pos": [-6.4, -3.0, 0], "size": [5.5, 9.0, 3.5]}],
+      shots=[sh(0, "prop:кровать", "medium", -60, world_az=True, height="high")], life=[0, 0]),
  # 13 every morning mom wakes me with a saucepan
- dict(n=6, set="bedroom", place={"leo": [-8.6, -3.6, 0], "mama": [-2.8, -1.0, 100]},
+ dict(n=6, set="bedroom", place={"leo": [-8.6, -3.6, 0], "mama": [-2.6, 1.6, 25]},
       do=[{"who": "leo", "do": "sleep", "on": "bed", "at": 0}, {"who": "mama", "do": "hold", "item": "kastrulya", "at": 0},
           {"who": "mama", "do": "face", "face": "angry", "at": 0}, {"who": "mama", "do": "loop", "at": "w3", "until": "w5+0.5"}],
       sfx=[["metal", "w3", 0.6], ["metal", "w3+0.35", 0.6], ["metal", "w4", 0.7], ["metal", "w5", 0.7]],
-      shots=[sh(0, "mama", "medium", 15), sh("w4", "leo", "medium", 0, world_az=True, height="top")], life=[0, 0]),
+      shots=[sh(0, "mama", "medium", 0), sh("w4", "leo", "medium", -60, world_az=True, height="high")], life=[0, 0]),
  # 14 and my little sister Mia gets up before the roosters (sunrise, Mia stretching, joyful)
  dict(n=8, set="bedroom", place={"mia": [0, 0, 0]},
       do=[{"who": "mia", "do": "face", "face": "joy", "at": 0}, {"who": "mia", "do": "pose", "pose": "both_arms_up", "at": "w5", "face": "joy"},
@@ -223,7 +224,7 @@ beats = [
       do=[{"who": "leo", "do": "face", "face": "worried", "at": 0}, {"who": "leo", "do": "sink", "by": 6.0, "at": "w2", "slam": False}],
       sfx=[["whoosh", "w2", 0.5]],
       frames=[{"name": "у кровати", "pos": [-3.0, -2.0, 0], "size": [4.0, 3.0, 5.5]}],
-      shots=[sh(0, "prop:у кровати", "medium", 20)], life=[0, 0]),
+      shots=[sh(0, "prop:у кровати", "medium", -30, world_az=True)], life=[0, 0]),
  # 32 there was a whole world (Leo arrives, awe)
  dict(n=4, set="pod_krovatyu", look=UNDER, place={"leo": [0.0, 4.0, 0]},
       do=[{"who": "leo", "do": "sink", "to": 6.0, "dur": 0.01, "at": 0}, {"who": "leo", "do": "pop", "at": 0.25},

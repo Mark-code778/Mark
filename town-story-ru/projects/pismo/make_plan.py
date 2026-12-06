@@ -175,7 +175,7 @@ beats = [
           {"who": "leo", "do": "face", "face": "terror", "at": "w6"}],
       shots=[sh(0, "leo", "medium", 0, world_az=True, height="top"), sh("w6", "leo", "medium", 180, world_az=True, height="top")], life=[0, 0]),
  # 22 a week later: my little brother Max's birthday
- dict(n=10, set="dining_room", place={"maks": [0, -1.6, 0], "mama": [3.3, 0.8, -30], "leo": [-3.3, 0.8, 30]},
+ dict(n=10, set="dining_room", place={"maks": [0, 0.2, 0], "mama": [2.8, -1.7, -20], "leo": [-2.8, -1.7, 20]},
       props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": 0.0}],
       do=[{"who": "maks", "do": "face", "face": "joy", "at": 0}, {"who": "mama", "do": "wave", "at": 0.3, "face": "happy"},
           {"who": "maks", "do": "hop", "at": "w8"}],

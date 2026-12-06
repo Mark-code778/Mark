@@ -1378,9 +1378,10 @@ def prop(p, fps=24):
                 o.keyframe_insert("location", index=0, frame=0)
             for t_open, t_close in p.get("doors", []):
                 for o in leaves:
-                    for t, v in ((t_open, 0.0), (t_open + 0.45, 1.85), (t_close, 1.85), (t_close + 0.45, 0.0)):
-                        if t is None:
-                            continue
+                    keys = [(t_open, 0.0), (t_open + 0.45, 1.85)]          # t_close None: stays open
+                    if t_close is not None:
+                        keys += [(t_close, 1.85), (t_close + 0.45, 0.0)]
+                    for t, v in keys:
                         o.location.x = v * o["slide"]
                         o.keyframe_insert("location", index=0, frame=int(round(t * fps)) + 1)
         elif p.get("kind") == "turkey":

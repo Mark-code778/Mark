@@ -80,7 +80,7 @@ beats = [
           {"who": "mer", "do": "hold", "item": "pismo_mer", "at": 0}, {"who": "mer", "do": "face", "face": "sad", "at": 0},
           {"who": "mer", "do": "look", "nod": -15, "at": "w5"}, {"who": "zhena", "do": "point", "xy": [-2.2, -2.0], "at": "w2"},
           {"who": "mer", "do": "look", "nod": -25, "at": "w10"}],
-      shots=[sh(0, ["mer", "zhena"], "medium", 0, world_az=True), sh("w5", "mer", "close", 10), sh("w10", "zhena", "medium", -10)],
+      shots=[sh(0, ["mer", "zhena"], "medium", 0, world_az=True), sh("w5", "mer", "close", 10), sh("w10", "mer", "medium", -15)],
       life=[0, 0]),
  # 4 grandma from the 5th floor got "Get a cat." (one cat at her feet)
  dict(n=7, set="driveway", place={"babushka": [0, 1.2, 0]}, turkeys=ONE_CAT,
@@ -169,9 +169,9 @@ beats = [
  dict(n=10, set="bedroom", look=NIGHT, place={"leo": [-8.6, -3.6, 0]},
       do=[{"who": "leo", "do": "lie", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "worried", "at": 0},
           {"who": "leo", "do": "face", "face": "terror", "at": "w6"}],
-      shots=[sh(0, "leo", "medium", 0, world_az=True, height="top"), sh("w6", "leo", "medium", 0, world_az=True, height="top")], life=[0, 0]),
+      shots=[sh(0, "leo", "medium", 0, world_az=True, height="top"), sh("w6", "leo", "medium", 180, world_az=True, height="top")], life=[0, 0]),
  # 22 a week later: my little brother Max's birthday
- dict(n=10, set="dining_room", place={"maks": [0, -1.6, 0], "mama": [4.0, -0.8, -30], "leo": [-4.0, -0.8, 30]},
+ dict(n=10, set="dining_room", place={"maks": [0, -1.6, 0], "mama": [3.3, 0.8, -30], "leo": [-3.3, 0.8, 30]},
       overlay=[{"text": "ЧЕРЕЗ НЕДЕЛЮ", "style": "title", "to": 2.2}],
       props=[{"prop": "cake", "name": "торт", "on": "dining_table", "x": 0.0}],
       do=[{"who": "maks", "do": "face", "face": "joy", "at": 0}, {"who": "mama", "do": "wave", "at": 0.3, "face": "happy"},
@@ -198,7 +198,7 @@ beats = [
  dict(n=6, set="bedroom", place={"maks": [-6.0, 4.0, 0]},
       props=[letter("письмо Макса", "pismo_maksa", [3.0, -1.0, 2.0])],
       do=[{"who": "maks", "do": "face", "face": "happy", "at": 0}],
-      shots=[insert(0, "письмо Макса", 2.0, size=0.85)], life=[0, 0]),
+      shots=[insert(0, "письмо Макса", 2.0, size=0.85, face_y=0.12)], life=[0, 0]),
  # 27 but the second was written in my handwriting (Leo, shocked)
  dict(n=6, set="bedroom", place={"leo": [-5.9, -3.0, -90]},
       do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "shock", "at": 0},
@@ -209,7 +209,7 @@ beats = [
       props=[letter("письмо Макса", "pismo_maksa", [3.0, -1.0, 2.0])],
       do=[{"who": "maks", "do": "face", "face": "happy", "at": 0}],
       sfx=[["ding", "w2", 0.4]],
-      shots=[insert(0, "письмо Макса", 2.0, size=1.25, face_y=0.55), insert("w7", "письмо Макса", 2.0, size=0.85)], life=[0, 0]),
+      shots=[insert(0, "письмо Макса", 2.0, size=0.85, face_y=0.12), insert("w7", "письмо Макса", 2.0, size=0.95, face_y=0.08)], life=[0, 0]),
  # 29 and then I understood
  dict(n=4, set="bedroom", place={"leo": [-5.9, -3.0, -90]},
       do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "shock", "at": 0}],
@@ -269,23 +269,23 @@ beats = [
       shots=[sh(0, "maks", "medium", 0)], life=[1, 0]),
  # 39 and in the evening the news said the old bridge collapsed
  dict(n=9, set="most", place={"reporter": [4.0, 1.0, 0]},
-      frames=[{"name": "мост", "pos": [-26.0, -36.0, 0.0], "size": [12.0, 30.0, 10.0]}],
+      frames=[{"name": "мост", "pos": [-26.0, -38.0, 0.0], "size": [12.0, 44.0, 12.0]}],
       overlay=[{"text": "НОВОСТИ", "style": "title"}, {"text": "МОСТ ОБРУШИЛСЯ", "style": "sub", "from": 1.2}],
       do=[{"who": "reporter", "do": "hold", "item": "mikrofon", "at": 0}, {"who": "reporter", "do": "face", "face": "talk", "at": 0}],
-      shots=[sh(0, "reporter", "medium", -20), sh("w5", "prop:мост", "medium", 30)], life=[0, 0]),
+      shots=[sh(0, "reporter", "medium", -20), sh("w5", "prop:мост", "wide", -60, world_az=True)], life=[0, 0]),
  # 40 right under the blue bus
  dict(n=4, set="most", place={"reporter": [4.0, 1.0, 0]},
       frames=[{"name": "автобус", "pos": [-26.0, -30.0, 2.0], "size": [10.0, 16.0, 10.0]}],
       overlay=[{"text": "НОВОСТИ", "style": "title"}],
       do=[{"who": "reporter", "do": "hold", "item": "mikrofon", "at": 0}],
       sfx=[["metal_heavy", 0.2, 0.6]],
-      shots=[sh(0, "prop:автобус", "medium", 30)], life=[0, 0]),
+      shots=[sh(0, "prop:автобус", "medium", -70, world_az=True)], life=[0, 0]),
  # 41 Max silently came to my room and sat next to me
  dict(n=10, set="bedroom", look=NIGHT, place={"leo": [-5.9, -3.0, -90], "maks": [4.0, -7.0, 45]},
       do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "leo", "do": "face", "face": "sad", "at": 0},
           {"who": "maks", "do": "walk", "to": [-4.2, 1.6], "at": 0}, {"who": "maks", "do": "sit", "on": "bed2", "at": "w8"},
           {"who": "maks", "do": "face", "face": "teary", "at": 0}],
-      shots=[sh(0, "maks", "medium", 0, world_az=True, follow=True), sh("w8", ["leo", "maks"], "medium", 25)], life=[0, 0]),
+      shots=[sh(0, "maks", "medium", 0, world_az=True, follow=True), sh("w8", ["leo", "maks"], "medium", -20)], life=[0, 0]),
  # 42 we didn't sleep until morning
  dict(n=5, set="bedroom", look=NIGHT, place={"leo": [-5.9, -3.0, -90], "maks": [-5.9, 1.6, -90]},
       do=[{"who": "leo", "do": "sit", "on": "bed", "at": 0}, {"who": "maks", "do": "sit", "on": "bed2", "at": 0},

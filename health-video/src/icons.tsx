@@ -17,3 +17,7 @@ export const IMoon = (p: P) => <S {...p}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0
 export const IDrop = (p: P) => <S {...p}><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></S>;
 export const IHeartS = (p: P) => <S {...p}><path d="M12 20s-7-4.4-9-9C1.6 7.6 4 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8C20 4.5 22.4 7.6 21 11c-2 4.6-9 9-9 9z"/></S>;
 export const IMed = (p: P) => <S {...p}><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></S>;
+export const ICarrot = (p: P) => <S {...p}><path d="M16 8c-1.5-1.5-4-1.2-5.5.4L3 20.5l.5.5 11.5-7.3c1.6-1.5 2.4-4.1 1-5.7z"/><path d="M16 8l4-4M16 8c1.2-1.8 3.2-2.4 5-2M16 8c1.8-1.2 2.4-3.2 2-5"/><path d="M8 14l1.5 1.5M11 12l1.2 1.2"/></S>;
+export const IMilk = (p: P) => <S {...p}><path d="M8 2h8v3l2 3v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V8l2-3z"/><path d="M6 12h12"/></S>;
+export const IWheat = (p: P) => <S {...p}><path d="M12 22V8"/><path d="M12 8c-2-1-3-3-3-5 2 0 3 2 3 5zM12 8c2-1 3-3 3-5-2 0-3 2-3 5zM12 13c-2.5-.5-4-2-4.5-4 2.5 0 4 1.5 4.5 4zM12 13c2.5-.5 4-2 4.5-4-2.5 0-4 1.5-4.5 4zM12 18c-2.5-.5-4-2-4.5-4 2.5 0 4 1.5 4.5 4zM12 18c2.5-.5 4-2 4.5-4-2.5 0-4 1.5-4.5 4z"/></S>;
+export const IClock = (p: P) => <S {...p}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></S>;

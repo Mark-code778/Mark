@@ -6,6 +6,7 @@ import {S02Question} from './scenes/S02Question';
 import {S03You} from './scenes/S03You';
 import {S04Rules} from './scenes/S04Rules';
 import {S05Food} from './scenes/S05Food';
+import {S06Activity} from './scenes/S06Activity';
 
 const h = delayRender('fonts');
 fontsReady.then(() => continueRender(h));
@@ -18,6 +19,7 @@ export const Video: React.FC = () => (
     <Sequence from={356} durationInFrames={308}><S03You/></Sequence>
     <Sequence from={662} durationInFrames={126}><S04Rules/></Sequence>
     <Sequence from={786} durationInFrames={342}><S05Food/></Sequence>
+    <Sequence from={1128} durationInFrames={370}><S06Activity/></Sequence>
     <Audio src={staticFile('voice.mp3')}/>
   </>
 );
@@ -29,6 +31,7 @@ export const Root: React.FC = () => (
     <Composition id="S03" component={S03You} durationInFrames={308} fps={FPS} width={1280} height={720}/>
     <Composition id="S04" component={S04Rules} durationInFrames={126} fps={FPS} width={1280} height={720}/>
     <Composition id="S05" component={S05Food} durationInFrames={342} fps={FPS} width={1280} height={720}/>
+    <Composition id="S06" component={S06Activity} durationInFrames={370} fps={FPS} width={1280} height={720}/>
     <Composition id="S01" component={S01Intro} durationInFrames={262} fps={FPS} width={1280} height={720}/>
   </>
 );

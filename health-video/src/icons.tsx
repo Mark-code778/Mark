@@ -21,3 +21,7 @@ export const ICarrot = (p: P) => <S {...p}><path d="M16 8c-1.5-1.5-4-1.2-5.5.4L3
 export const IMilk = (p: P) => <S {...p}><path d="M8 2h8v3l2 3v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V8l2-3z"/><path d="M6 12h12"/></S>;
 export const IWheat = (p: P) => <S {...p}><path d="M12 22V8"/><path d="M12 8c-2-1-3-3-3-5 2 0 3 2 3 5zM12 8c2-1 3-3 3-5-2 0-3 2-3 5zM12 13c-2.5-.5-4-2-4.5-4 2.5 0 4 1.5 4.5 4zM12 13c2.5-.5 4-2 4.5-4-2.5 0-4 1.5-4.5 4zM12 18c-2.5-.5-4-2-4.5-4 2.5 0 4 1.5 4.5 4zM12 18c2.5-.5 4-2 4.5-4-2.5 0-4 1.5-4.5 4z"/></S>;
 export const IClock = (p: P) => <S {...p}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></S>;
+export const IShoe = (p: P) => <S {...p}><path d="M3 16v-5l4-1 2-4 3 1-1 3c2 1 4 1.5 6 1.5 2.5 0 4 1.5 4 3.5v1z"/><path d="M3 16h19v2H3z"/></S>;
+export const IDumbbell = (p: P) => <S {...p}><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></S>;
+export const IBall = (p: P) => <S {...p}><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4L8.5 10zM12 7.5V3.2M15.5 10l4-1.5M14.2 14l2.5 3.5M9.8 14l-2.5 3.5M8.5 10l-4-1.5"/></S>;
+export const IShield = (p: P) => <S {...p}><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></S>;

@@ -11,6 +11,7 @@ import {S07Sleep} from './scenes/S07Sleep';
 import {S08Hygiene} from './scenes/S08Hygiene';
 import {S09Emotions} from './scenes/S09Emotions';
 import {S10Checkup} from './scenes/S10Checkup';
+import {S11Factors} from './scenes/S11Factors';
 
 const h = delayRender('fonts');
 fontsReady.then(() => continueRender(h));
@@ -28,6 +29,7 @@ export const Video: React.FC = () => (
     <Sequence from={1812} durationInFrames={345}><S08Hygiene/></Sequence>
     <Sequence from={2157} durationInFrames={411}><S09Emotions/></Sequence>
     <Sequence from={2568} durationInFrames={236}><S10Checkup/></Sequence>
+    <Sequence from={2804} durationInFrames={346}><S11Factors/></Sequence>
     <Audio src={staticFile('voice.mp3')}/>
   </>
 );
@@ -44,6 +46,7 @@ export const Root: React.FC = () => (
     <Composition id="S08" component={S08Hygiene} durationInFrames={345} fps={FPS} width={1280} height={720}/>
     <Composition id="S09" component={S09Emotions} durationInFrames={411} fps={FPS} width={1280} height={720}/>
     <Composition id="S10" component={S10Checkup} durationInFrames={236} fps={FPS} width={1280} height={720}/>
+    <Composition id="S11" component={S11Factors} durationInFrames={346} fps={FPS} width={1280} height={720}/>
     <Composition id="S01" component={S01Intro} durationInFrames={262} fps={FPS} width={1280} height={720}/>
   </>
 );

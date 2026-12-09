@@ -35,3 +35,6 @@ export const IHeadphones = (p: P) => <S {...p}><path d="M4 15v-3a8 8 0 0 1 16 0v
 export const IChat = (p: P) => <S {...p}><path d="M20 12.5c0 4-3.6 7-8 7-1.2 0-2.3-.2-3.3-.6L4 20l1.2-3.6C4.4 15.2 4 13.9 4 12.5c0-4 3.6-7 8-7s8 3 8 7z"/></S>;
 export const IGuitar = (p: P) => <S {...p}><path d="M14 10l6-6M18.5 2.5l3 3"/><path d="M11.5 8.5c-1.5-.3-3 .1-4 1.1-.8.8-.9 1.8-1.5 2.4-.7.6-2 .5-3 1.5-1.5 1.5-.8 4.3.9 6s4.5 2.4 6 .9c1-1 .9-2.3 1.5-3 .6-.6 1.6-.7 2.4-1.5 1-1 1.4-2.5 1.1-4z"/><circle cx="9.5" cy="14.5" r="1.3"/></S>;
 export const IPeople = (p: P) => <S {...p}><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16.5 14.2c2.9-.3 5 1.6 5 4.8"/></S>;
+export const IDna = (p: P) => <S {...p}><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12"/><path d="M8.5 6h7M9.5 9.5h5M9.5 14.5h5M8.5 18h7"/></S>;
+export const IGlobe = (p: P) => <S {...p}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></S>;
+export const IDots = (p: P) => <S {...p}><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></S>;

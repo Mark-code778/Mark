@@ -93,7 +93,7 @@ export const S07Sleep: React.FC = () => {
       {/* phone with dimming screen */}
       <div style={{position: 'absolute', left: 1010, top: 410 + (1 - ph) * 120, width: 175,
         transform: `translate(-50%,-50%) scale(${0.6 + 0.4 * ph}) rotate(${6 + Math.sin(f / 40) * 2}deg)`, opacity: Math.min(1, ph * 1.3)}}>
-        <div style={{position: 'absolute', inset: '-20%', borderRadius: '30%', background: 'radial-gradient(closest-side, rgba(140,170,255,0.55), transparent)',
+        <div style={{position: 'absolute', inset: '-20%', borderRadius: '30%', background: 'radial-gradient(closest-side, rgba(255,140,60,0.40), transparent)',
           opacity: 1 - dim, filter: 'blur(10px)'}}/>
         <Img src={staticFile('img/phone.png')} style={{position: 'relative', width: '100%',
           filter: `brightness(${1.15 - dim * 0.85}) drop-shadow(0 26px 26px rgba(0,0,0,0.7))`}}/>

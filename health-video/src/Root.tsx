@@ -14,6 +14,7 @@ import {S10Checkup} from './scenes/S10Checkup';
 import {S11Factors} from './scenes/S11Factors';
 import {S12Finale} from './scenes/S12Finale';
 import {S13Credits} from './scenes/S13Credits';
+import {S12bSchool} from './scenes/S12bSchool';
 import {Sfx} from './Sfx';
 
 const h = delayRender('fonts');
@@ -34,7 +35,8 @@ export const Video: React.FC = () => (
     <Sequence from={2568} durationInFrames={236}><S10Checkup/></Sequence>
     <Sequence from={2804} durationInFrames={346}><S11Factors/></Sequence>
     <Sequence from={3150} durationInFrames={345}><S12Finale/></Sequence>
-    <Sequence from={3495} durationInFrames={150}><S13Credits/></Sequence>
+    <Sequence from={3495} durationInFrames={120}><S12bSchool/></Sequence>
+    <Sequence from={3615} durationInFrames={150}><S13Credits/></Sequence>
     <Sfx/>
     <Audio src={staticFile('voice.mp3')}/>
   </>
@@ -42,7 +44,7 @@ export const Video: React.FC = () => (
 
 export const Root: React.FC = () => (
   <>
-    <Composition id="Health" component={Video} durationInFrames={3645} fps={FPS} width={1280} height={720}/>
+    <Composition id="Health" component={Video} durationInFrames={3765} fps={FPS} width={1280} height={720}/>
     <Composition id="S02" component={S02Question} durationInFrames={104} fps={FPS} width={1280} height={720}/>
     <Composition id="S03" component={S03You} durationInFrames={308} fps={FPS} width={1280} height={720}/>
     <Composition id="S04" component={S04Rules} durationInFrames={126} fps={FPS} width={1280} height={720}/>
@@ -55,6 +57,7 @@ export const Root: React.FC = () => (
     <Composition id="S11" component={S11Factors} durationInFrames={346} fps={FPS} width={1280} height={720}/>
     <Composition id="S12" component={S12Finale} durationInFrames={345} fps={FPS} width={1280} height={720}/>
     <Composition id="S13" component={S13Credits} durationInFrames={150} fps={FPS} width={1280} height={720}/>
+    <Composition id="S12b" component={S12bSchool} durationInFrames={120} fps={FPS} width={1280} height={720}/>
     <Composition id="S01" component={S01Intro} durationInFrames={262} fps={FPS} width={1280} height={720}/>
   </>
 );

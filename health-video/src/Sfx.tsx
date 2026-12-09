@@ -7,7 +7,7 @@ const at = (base: number, fr: number[], k: Ev[1]): Ev[] => fr.map((x) => [base +
 
 const EVENTS: Ev[] = [
   // scene transitions
-  ...[256, 356, 662, 786, 1128, 1498, 1812, 2157, 2568, 2804, 3150, 3495].map((x) => [x - 10, 'whoosh'] as Ev),
+  ...[256, 356, 662, 786, 1128, 1498, 1812, 2157, 2568, 2804, 3150, 3495, 3615].map((x) => [x - 10, 'whoosh'] as Ev),
   // card / element appearances
   ...at(S.s01, [124, 146, 168, 205], 'pop'),
   ...at(S.s03, [180, 201, 229], 'pop'),

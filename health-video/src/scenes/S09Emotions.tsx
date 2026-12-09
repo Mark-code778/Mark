@@ -9,7 +9,7 @@ const DEEP = '#FF2D55';
 
 type Obj = {src: string; x: number; y: number; w: number; at: number; rot: number; depth: number; dir: [number, number]};
 const OBJS: Obj[] = [
-  {src: 'headphones', x: 870, y: 215, w: 235, at: 146, rot: -8, depth: 0.8, dir: [-0.5, -1]},
+  {src: 'headphones', x: 1000, y: 225, w: 235, at: 146, rot: -8, depth: 0.8, dir: [-0.5, -1]},
   {src: 'guitar', x: 1185, y: 375, w: 165, at: 219, rot: 10, depth: 0.6, dir: [1, 0.2]},
 ];
 

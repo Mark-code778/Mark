@@ -14,6 +14,7 @@ import {S10Checkup} from './scenes/S10Checkup';
 import {S11Factors} from './scenes/S11Factors';
 import {S12Finale} from './scenes/S12Finale';
 import {S13Credits} from './scenes/S13Credits';
+import {Sfx} from './Sfx';
 
 const h = delayRender('fonts');
 fontsReady.then(() => continueRender(h));
@@ -34,6 +35,7 @@ export const Video: React.FC = () => (
     <Sequence from={2804} durationInFrames={346}><S11Factors/></Sequence>
     <Sequence from={3150} durationInFrames={345}><S12Finale/></Sequence>
     <Sequence from={3495} durationInFrames={150}><S13Credits/></Sequence>
+    <Sfx/>
     <Audio src={staticFile('voice.mp3')}/>
   </>
 );

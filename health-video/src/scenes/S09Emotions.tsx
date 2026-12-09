@@ -9,8 +9,8 @@ const DEEP = '#FF2D55';
 
 type Obj = {src: string; x: number; y: number; w: number; at: number; rot: number; depth: number; dir: [number, number]};
 const OBJS: Obj[] = [
-  {src: 'headphones', x: 890, y: 250, w: 290, at: 146, rot: -8, depth: 0.8, dir: [-0.5, -1]},
-  {src: 'guitar', x: 1175, y: 370, w: 170, at: 219, rot: 10, depth: 0.6, dir: [1, 0.2]},
+  {src: 'headphones', x: 870, y: 215, w: 235, at: 146, rot: -8, depth: 0.8, dir: [-0.5, -1]},
+  {src: 'guitar', x: 1185, y: 375, w: 165, at: 219, rot: 10, depth: 0.6, dir: [1, 0.2]},
 ];
 
 const FloatObj: React.FC<{o: Obj}> = ({o}) => {
@@ -37,16 +37,16 @@ const MSGS = [
 const Chat: React.FC<{f: number}> = ({f}) => {
   const out = interpolate(f, [248, 272], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
   return (
-    <div style={{position: 'absolute', left: 745, top: 460, width: 255, display: 'flex', flexDirection: 'column', gap: 10,
+    <div style={{position: 'absolute', left: 660, top: 400, width: 310, display: 'flex', flexDirection: 'column', gap: 14,
       transform: `translate(${-f * 0.08 - out * 200}px, ${Math.sin(f / 30) * 5 + out * 80}px)`, opacity: 1 - out, filter: `blur(${out * 10}px)`}}>
       {MSGS.map((m, i) => {
         const p = interpolate(f, [m.at, m.at + 14], [0, 1], {...clamp, easing: ease});
         return (
-          <div key={i} style={{alignSelf: m.me ? 'flex-end' : 'flex-start', padding: '11px 18px', borderRadius: 22,
-            borderBottomRightRadius: m.me ? 6 : 22, borderBottomLeftRadius: m.me ? 22 : 6,
+          <div key={i} style={{alignSelf: m.me ? 'flex-end' : 'flex-start', padding: '14px 22px', borderRadius: 26,
+            borderBottomRightRadius: m.me ? 7 : 26, borderBottomLeftRadius: m.me ? 26 : 7,
             background: m.me ? 'linear-gradient(180deg, #3D9BFF, #0A84FF)' : 'rgba(255,255,255,0.12)',
             border: m.me ? 'none' : '1px solid rgba(255,255,255,0.12)', backdropFilter: 'blur(20px)',
-            color: '#fff', fontSize: 22, fontWeight: 500, whiteSpace: 'nowrap', boxShadow: '0 12px 30px rgba(0,0,0,0.45)',
+            color: '#fff', fontSize: 28, fontWeight: 500, whiteSpace: 'nowrap', boxShadow: '0 12px 30px rgba(0,0,0,0.45)',
             opacity: p, transform: `translateY(${(1 - p) * 24}px) scale(${0.85 + 0.15 * p})`, transformOrigin: m.me ? '100% 100%' : '0 100%'}}>
             {m.t}
           </div>

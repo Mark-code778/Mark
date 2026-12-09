@@ -55,9 +55,6 @@ export const S07Sleep: React.FC = () => {
   const mx = track(f, [[0, 940], [160, 940], [196, 1150]]);
   const my = track(f, [[0, 360], [160, 330], [196, 130]]) + (1 - moonIn) * 120;
   const mw = track(f, [[0, 380], [160, 400], [196, 190]]);
-  // mask: in at "отдыхает", out at "режим дня"
-  const maskIn = interpolate(f, [80, 108], [0, 1], {...clamp, easing: ease});
-  const maskOut = interpolate(f, [158, 180], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
   // alarm clock
   const clk = useSpring(184, 14);
   const cx = track(f, [[0, 900], [212, 900], [240, 760]]);
@@ -84,9 +81,6 @@ export const S07Sleep: React.FC = () => {
       {/* moon */}
       <Obj src="moon" x={mx - f * 0.05} y={my + Math.sin(f / 40) * 5} w={mw} op={moonIn} blur={(1 - moonIn) * 14}
         rot={f * 0.08} glow="rgba(200,210,255,0.35)"/>
-      {/* sleep mask */}
-      <Obj src="mask" x={790 - maskOut * 200} y={545 + Math.sin(f / 26) * 8 + (1 - maskIn) * 80} w={250} op={maskIn * (1 - maskOut)}
-        blur={(1 - maskIn) * 12 + maskOut * 10} rot={-8 + Math.sin(f / 50) * 4}/>
       {/* alarm clock */}
       <Obj src="alarm" x={cx} y={400 + (1 - clk) * 90 + Math.sin(f / 30) * 5} w={cw} op={Math.min(1, clk * 1.3)}
         rot={ring} blur={(1 - Math.min(1, clk)) * 10} style={{transform: `translate(-50%,-50%) rotate(${ring}deg) scale(${0.6 + 0.4 * clk})`}}/>

@@ -9,5 +9,4 @@ Sketchfab, лицензия CC Attribution (CC BY 4.0), автора указы�
 - «Soccer Ball» — typhomnt
 - «The Moon» — SebastianSosnowski
 - «Alarm Clock» — davidbroutian
-- «Silk Sleep Mask» — suparioamateur
 - «Phone 17 Pro Max» — Ranguel

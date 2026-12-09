@@ -15,3 +15,5 @@ Sketchfab, лицензия CC Attribution (CC BY 4.0), автора указы�
 - «White Towel» — anezka
 - «Headphones Free Model by Oscar Creative» — oscar_creativo
 - «Acoustic Guitar» — Tnkii
+- «Rigged Stethoscope» — simonpasi96
+- «Magnifying Glass» — re1monsen

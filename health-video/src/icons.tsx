@@ -25,3 +25,6 @@ export const IShoe = (p: P) => <S {...p}><path d="M3 16v-5l4-1 2-4 3 1-1 3c2 1 4
 export const IDumbbell = (p: P) => <S {...p}><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></S>;
 export const IBall = (p: P) => <S {...p}><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4L8.5 10zM12 7.5V3.2M15.5 10l4-1.5M14.2 14l2.5 3.5M9.8 14l-2.5 3.5M8.5 10l-4-1.5"/></S>;
 export const IShield = (p: P) => <S {...p}><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></S>;
+export const IBattery = (p: P) => <S {...p}><rect x="2.5" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3"/><path d="M6 10v4M9.5 10v4" strokeWidth={2.4}/></S>;
+export const IPhone = (p: P) => <S {...p}><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></S>;
+export const ILaptop = (p: P) => <S {...p}><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></S>;

@@ -12,6 +12,7 @@ import {S08Hygiene} from './scenes/S08Hygiene';
 import {S09Emotions} from './scenes/S09Emotions';
 import {S10Checkup} from './scenes/S10Checkup';
 import {S11Factors} from './scenes/S11Factors';
+import {S12Finale} from './scenes/S12Finale';
 
 const h = delayRender('fonts');
 fontsReady.then(() => continueRender(h));
@@ -30,13 +31,14 @@ export const Video: React.FC = () => (
     <Sequence from={2157} durationInFrames={411}><S09Emotions/></Sequence>
     <Sequence from={2568} durationInFrames={236}><S10Checkup/></Sequence>
     <Sequence from={2804} durationInFrames={346}><S11Factors/></Sequence>
+    <Sequence from={3150} durationInFrames={345}><S12Finale/></Sequence>
     <Audio src={staticFile('voice.mp3')}/>
   </>
 );
 
 export const Root: React.FC = () => (
   <>
-    <Composition id="Health" component={Video} durationInFrames={Math.ceil(116 * FPS)} fps={FPS} width={1280} height={720}/>
+    <Composition id="Health" component={Video} durationInFrames={3495} fps={FPS} width={1280} height={720}/>
     <Composition id="S02" component={S02Question} durationInFrames={104} fps={FPS} width={1280} height={720}/>
     <Composition id="S03" component={S03You} durationInFrames={308} fps={FPS} width={1280} height={720}/>
     <Composition id="S04" component={S04Rules} durationInFrames={126} fps={FPS} width={1280} height={720}/>
@@ -47,6 +49,7 @@ export const Root: React.FC = () => (
     <Composition id="S09" component={S09Emotions} durationInFrames={411} fps={FPS} width={1280} height={720}/>
     <Composition id="S10" component={S10Checkup} durationInFrames={236} fps={FPS} width={1280} height={720}/>
     <Composition id="S11" component={S11Factors} durationInFrames={346} fps={FPS} width={1280} height={720}/>
+    <Composition id="S12" component={S12Finale} durationInFrames={345} fps={FPS} width={1280} height={720}/>
     <Composition id="S01" component={S01Intro} durationInFrames={262} fps={FPS} width={1280} height={720}/>
   </>
 );

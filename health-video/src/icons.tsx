@@ -28,3 +28,6 @@ export const IShield = (p: P) => <S {...p}><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-
 export const IBattery = (p: P) => <S {...p}><rect x="2.5" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3"/><path d="M6 10v4M9.5 10v4" strokeWidth={2.4}/></S>;
 export const IPhone = (p: P) => <S {...p}><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></S>;
 export const ILaptop = (p: P) => <S {...p}><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></S>;
+export const IHand = (p: P) => <S {...p}><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V13c0 4.5-2.5 8-7 8-3 0-4.5-1.5-6-4.5l-1.3-2.6a1.4 1.4 0 0 1 2.4-1.4L8 15"/></S>;
+export const ITooth = (p: P) => <S {...p}><path d="M12 5.5C10.5 4 8.6 3.5 7 4 4.5 4.8 4 7.5 4.6 10c.5 2 1.2 3.5 1.6 6 .3 2 .8 4.5 2.2 4.5 1.6 0 1.6-4.5 3.6-4.5s2 4.5 3.6 4.5c1.4 0 1.9-2.5 2.2-4.5.4-2.5 1.1-4 1.6-6 .6-2.5.1-5.2-2.4-6-1.6-.5-3.5 0-5 1.5z"/></S>;
+export const IShirt = (p: P) => <S {...p}><path d="M8.5 3L4 5.5 2.5 10l3 1V21h13V11l3-1L20 5.5 15.5 3c-.5 1.5-2 2.5-3.5 2.5S9 4.5 8.5 3z"/></S>;

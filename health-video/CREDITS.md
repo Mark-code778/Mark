@@ -10,3 +10,6 @@ Sketchfab, лицензия CC Attribution (CC BY 4.0), автора указы�
 - «The Moon» — SebastianSosnowski
 - «Alarm Clock» — davidbroutian
 - «Phone 17 Pro Max» — Ranguel
+- «BAR OF SOAP» — c.m.a
+- «Toothbrush» — charlesmconard
+- «White Towel» — anezka

@@ -3,3 +3,4 @@ out/
 review/*.mp4
 public/voice.mp3
 transcript.json
+review/*.mp3

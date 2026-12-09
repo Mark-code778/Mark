@@ -13,3 +13,5 @@ Sketchfab, лицензия CC Attribution (CC BY 4.0), автора указы�
 - «BAR OF SOAP» — c.m.a
 - «Toothbrush» — charlesmconard
 - «White Towel» — anezka
+- «Headphones Free Model by Oscar Creative» — oscar_creativo
+- «Acoustic Guitar» — Tnkii

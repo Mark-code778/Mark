@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Rubik:wght@600;800;900&display=block" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222}
+  .f{position:relative;overflow:hidden;font-family:Rubik,sans-serif;color:#111}
+  .v{width:1080px;height:1920px}.h{width:1920px;height:1080px}
+  .abs{position:absolute}
+  .tag{position:absolute;font-family:Unbounded,sans-serif;font-weight:900;text-transform:uppercase;
+       padding:.28em .6em;border-radius:14px;white-space:nowrap;line-height:1.05;border:6px solid #111;box-shadow:8px 8px 0 #111}
+  .t-black{background:#111;color:#FFD83D;border-color:#111}
+  .t-yellow{background:#FFD83D;color:#111}
+  .t-red{background:#E5294A;color:#fff}
+  .t-white{background:#fff;color:#111}
+  .big{font-family:Unbounded,sans-serif;font-weight:900;text-transform:uppercase;text-align:center;line-height:1}
+  .sub{position:absolute;left:60px;right:60px;bottom:150px;text-align:center;font-family:Rubik;font-weight:800;
+       font-size:58px;color:#fff;-webkit-text-stroke:10px #111;paint-order:stroke fill;line-height:1.3;letter-spacing:2px;word-spacing:6px}
+  .sub b{color:#FFD83D}
+  .prog{position:absolute;top:60px;left:60px;right:60px;display:flex;gap:10px}
+  .prog i{flex:1;height:12px;border-radius:6px;background:rgba(0,0,0,.18)}
+  .prog i.on{background:#111}
+  .dark .prog i{background:rgba(255,255,255,.2)}.dark .prog i.on{background:#FFD83D}
+  svg{position:absolute;overflow:visible}
+</style></head><body>
+<div id="root"></div>
+<script>
+const K='#111', SW=7;
+// Плоский персонаж с чёрной обводкой. Локальные координаты: 0..200 по x, 0..330 по y (ноги внизу).
+function guy(o){
+  const {shirt='#2F6FE4',pants='#2B2B3A',skin='#FFD9B8',hair='#6B3E1F',style='spiky',mouth='shock',arms='down',
+         letter='',capc='#E5294A',brows='',sweat=false,glasses=false,tie=false,label=''}=o;
+  let s='';
+  // ноги
+  s+=`<rect x="68" y="262" width="26" height="52" rx="6" fill="${pants}" stroke="${K}" stroke-width="${SW}"/>
+      <rect x="106" y="262" width="26" height="52" rx="6" fill="${pants}" stroke="${K}" stroke-width="${SW}"/>
+      <path d="M58 314h40v14h-46z M102 314h40l6 14h-46z" fill="#fff" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"/>`;
+  // руки
+  const arm=(d)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="22" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${shirt}" stroke-width="10" stroke-linecap="round"/>`;
+  const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="${skin}" stroke="${K}" stroke-width="${SW}"/>`;
+  if(arms==='up'){s+=arm('M52 185 L22 120')+arm('M148 185 L178 120')+hand(18,110)+hand(182,110);}
+  else if(arms==='phone'){s+=arm('M52 185 L30 250')+hand(28,258)+arm('M148 185 L160 150');}
+  else if(arms==='point'){s+=arm('M52 185 L30 250')+hand(28,258)+arm('M148 185 L205 160')+hand(212,157);}
+  else {s+=arm('M52 185 L34 252')+arm('M148 185 L166 252')+hand(32,260)+hand(168,260);}
+  // тело
+  s+=`<path d="M50 170 Q50 158 62 158 H138 Q150 158 150 170 V270 H50 Z" fill="${shirt}" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"/>`;
+  if(tie) s+=`<path d="M92 160 L108 160 L104 175 L112 225 L100 238 L88 225 L96 175Z" fill="#E5294A" stroke="${K}" stroke-width="5"/>`;
+  if(label) s+=`<rect x="56" y="190" width="88" height="40" rx="6" fill="#fff" stroke="${K}" stroke-width="5"/><text x="100" y="217" font-family="Unbounded" font-weight="900" font-size="12" text-anchor="middle">${label}</text>`;
+  // волосы сзади (косички/пучок)
+  if(style==='braids') s+=`<path d="M38 100 Q20 170 40 200" stroke="${K}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M38 100 Q20 170 40 200" stroke="${hair}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M162 100 Q180 170 160 200" stroke="${K}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M162 100 Q180 170 160 200" stroke="${hair}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  if(style==='bun') s+=`<circle cx="100" cy="22" r="26" fill="${hair}" stroke="${K}" stroke-width="${SW}"/>`;
+  // голова
+  s+=`<circle cx="100" cy="92" r="70" fill="${skin}" stroke="${K}" stroke-width="${SW}"/>`;
+  // волосы сверху
+  if(style==='spiky') s+=`<path d="M34 78 Q36 30 70 24 L76 6 L92 22 L104 2 L114 22 L132 8 L134 30 Q166 42 166 80 Q140 56 100 58 Q60 56 34 78Z" fill="${hair}" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"/>`;
+  if(style==='bun'||style==='braids'||style==='bob') s+=`<path d="M32 96 Q28 26 100 22 Q172 26 168 96 Q150 60 100 56 Q50 60 32 96Z" fill="${hair}" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"/>`;
+  if(style==='cap') s+=`<path d="M34 72 Q36 18 100 16 Q164 18 166 72Z" fill="${capc}" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"/><path d="M30 72 H200 Q196 88 170 86 H30Z" fill="${capc}" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"/>${letter?`<circle cx="100" cy="44" r="17" fill="#fff" stroke="${K}" stroke-width="4"/><text x="100" y="53" font-family="Unbounded" font-weight="900" font-size="22" text-anchor="middle" fill="${capc}">${letter}</text>`:''}`;
+  // глаза
+  const ey=brows==='angry'?98:94;
+  s+=`<circle cx="74" cy="${ey}" r="23" fill="#fff" stroke="${K}" stroke-width="6"/><circle cx="126" cy="${ey}" r="23" fill="#fff" stroke="${K}" stroke-width="6"/>
+      <circle cx="${brows==='angry'?78:76}" cy="${ey+2}" r="7" fill="${K}"/><circle cx="${brows==='angry'?122:124}" cy="${ey+2}" r="7" fill="${K}"/>`;
+  if(brows==='angry') s+=`<path d="M50 70 L94 84 M150 70 L106 84" stroke="${K}" stroke-width="9" stroke-linecap="round"/>`;
+  if(glasses) s+=`<rect x="44" y="80" width="54" height="34" rx="10" fill="#111"/><rect x="102" y="80" width="54" height="34" rx="10" fill="#111"/><path d="M96 92h8" stroke="#111" stroke-width="6"/><path d="M54 88h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+  // румянец
+  s+=`<ellipse cx="52" cy="124" rx="13" ry="8" fill="#FF8FA3" opacity=".8"/><ellipse cx="148" cy="124" rx="13" ry="8" fill="#FF8FA3" opacity=".8"/>`;
+  // рот
+  if(mouth==='shock') s+=`<ellipse cx="100" cy="134" rx="17" ry="21" fill="#7A1020" stroke="${K}" stroke-width="6"/><ellipse cx="100" cy="146" rx="10" ry="6" fill="#FF6B81"/>`;
+  else if(mouth==='smile') s+=`<path d="M80 128 Q100 150 120 128Z" fill="#7A1020" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`;
+  else if(mouth==='flat') s+=`<path d="M84 136 H116" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`;
+  else if(mouth==='yell') s+=`<path d="M72 124 Q100 118 128 124 Q122 160 100 160 Q78 160 72 124Z" fill="#7A1020" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M78 126 H122" stroke="#fff" stroke-width="6"/>`;
+  if(sweat) s+=`<path d="M170 60 Q182 80 176 90 Q168 96 162 88 Q160 78 170 60Z" fill="#7CC8FF" stroke="${K}" stroke-width="5"/>`;
+  return s;
+}
+function place(o,x,y,scale=1,flip=false){
+  return `<svg class="abs" style="left:0;top:0" width="1" height="1"><g transform="translate(${x},${y}) scale(${flip?-scale:scale},${scale}) translate(${flip?-200:0},0)">${guy(o)}</g></svg>`;
+}
+function tag(txt,cls,x,y,size,rot){return `<div class="tag ${cls}" style="left:${x}px;top:${y}px;font-size:${size}px;transform:rotate(${rot}deg)">${txt}</div>`}
+function prog(n,on){return `<div class="prog">${Array.from({length:n},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div>`}
+function rays(cx,cy,c1,c2,n=24){let s=`<svg class="abs" style="left:0;top:0" width="1" height="1">`;for(let i=0;i<n;i+=2){const a1=i/n*2*Math.PI,a2=(i+1)/n*2*Math.PI,R=3000;s+=`<path d="M${cx} ${cy} L${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} L${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}Z" fill="${c2}"/>`}return s+`</svg>`}
+
+const HERO={shirt:'#2F6FE4',style:'cap',capc:'#FF9F1C',letter:'А',pants:'#2B2B3A'};
+const frames=[];
+
+// 1. Крючок
+frames.push(`<div class="f v" style="background:#FFD83D">${rays(540,1150,'#FFD83D','#FFE77A')}${prog(7,0)}
+  ${tag('А что если…','t-black',300,200,62,-4)}
+  <div class="big abs" style="left:0;right:0;top:330px;font-size:84px">тебя зовут</div>
+  <div class="abs" style="left:150px;top:470px;width:780px;height:330px;background:#fff;border:9px solid #111;border-radius:34px;box-shadow:14px 14px 0 #111;transform:rotate(-2deg);overflow:hidden">
+    <div style="background:#E5294A;color:#fff;font-family:Unbounded;font-weight:900;font-size:44px;text-align:center;padding:18px;border-bottom:9px solid #111">МЕНЯ ЗОВУТ</div>
+    <div class="big" style="font-size:150px;margin-top:30px">АРТЁМ</div></div>
+  ${tag('Сочувствуем','t-red',330,850,54,3)}
+  ${place({...HERO,mouth:'shock',arms:'up',sweat:true},340,990,2.0)}
+  <div class="sub">А что, если тебя зовут <b>Артём</b>?</div></div>`);
+
+// 2. Карточка главы
+frames.push(`<div class="f v" style="background:#F3EBDD">${prog(7,1)}
+  <div class="big abs" style="left:0;right:0;top:700px;font-size:64px">последствие</div>
+  <div class="big abs" style="left:0;right:0;top:790px;font-size:330px;color:#E5294A;-webkit-text-stroke:20px #111;paint-order:stroke fill;text-shadow:16px 16px 0 #111">#1</div>
+  ${tag('школа','t-black',390,1230,70,-3)}
+  <div class="sub">Последствие номер один — <b>школа</b>.</div></div>`);
+
+// 3. Класс: «Артём, к доске» — встают четверо
+let kids='';const kc=['#2F6FE4','#3BB273','#9B5DE5','#FF9F1C'];
+kc.forEach((c,i)=>kids+=place({shirt:c,style:i==3?'cap':'spiky',capc:'#FF9F1C',letter:i==3?'А':'',hair:['#6B3E1F','#E0A030','#222','#6B3E1F'][i],mouth:i==3?'shock':'flat',arms:'down',sweat:i==3},60+i*245,1050,1.15));
+frames.push(`<div class="f v" style="background:#CFE6F5">
+  <div class="abs" style="left:0;right:0;bottom:0;height:720px;background:#C98B55;border-top:9px solid #111"></div>
+  <div class="abs" style="left:110px;top:230px;width:860px;height:360px;background:#2E6B4A;border:14px solid #8A5A2E;border-radius:10px;box-shadow:0 0 0 7px #111">
+    <div style="font-family:Rubik;font-weight:800;color:#F4F1E6;font-size:76px;text-align:center;margin-top:110px;transform:rotate(-2deg)">Артём, к доске!</div></div>
+  ${prog(7,1)}${kids}
+  ${tag('встают четверо','t-yellow',270,700,58,-4)}
+  ${tag('0 готовы','t-red',620,860,48,5)}
+  <div class="sub">Встают четыре человека. <b>Ни один</b> не готов.</div></div>`);
+
+// 4. Телефон с чатом
+frames.push(`<div class="f v dark" style="background:#1E1B3A">${prog(7,4)}
+  <div class="abs" style="left:170px;top:200px;width:740px;height:1240px;background:#111;border-radius:80px;padding:26px">
+   <div style="background:#EAF1F7;width:100%;height:100%;border-radius:58px;overflow:hidden;font-family:Rubik">
+    <div style="background:#fff;padding:60px 40px 26px;border-bottom:3px solid #ddd;display:flex;align-items:center;gap:22px">
+      <div style="width:80px;height:80px;border-radius:50%;background:#FF9F1C;border:5px solid #111;font:900 40px Unbounded;display:flex;align-items:center;justify-content:center">А</div>
+      <div><div style="font-weight:800;font-size:40px">Артёмы двора</div><div style="color:#888;font-size:28px">7 участников</div></div></div>
+    ${[['Артём','Кто взял мяч?','#2F6FE4'],['Артём','Не я','#3BB273'],['Артём','И не я','#9B5DE5'],['Артём','Я Артём, но другой','#E5294A']].map(([n,t,c])=>`<div style="margin:26px 40px 0;background:#fff;border-radius:30px;padding:20px 30px;width:max-content;max-width:560px;box-shadow:0 3px 0 #ccc"><div style="color:${c};font-weight:800;font-size:28px">${n}</div><div style="font-size:40px;font-weight:600">${t}</div></div>`).join('')}
+    <div style="margin:26px 40px 0 auto;background:#D4F5C4;border-radius:30px;padding:20px 30px;width:max-content;font-size:40px;font-weight:600;margin-left:auto;margin-right:40px">Артём, ты кто из вас?</div>
+   </div></div>
+  ${tag('7 артёмов','t-red',560,165,56,6)}
+  ${place({...HERO,mouth:'shock',arms:'phone',sweat:true},30,1180,1.4)}
+  <div class="sub">В чате двора — <b>семь Артёмов</b>.</div></div>`);
+
+// 5. Финал
+frames.push(`<div class="f v" style="background:#E5294A">${rays(540,1100,'#E5294A','#EF4A65')}${prog(7,7)}
+  ${tag('но самое страшное','t-white',170,260,56,-3)}
+  <div class="big abs" style="left:0;right:0;top:400px;font-size:120px;color:#FFD83D;-webkit-text-stroke:16px #111;paint-order:stroke fill;text-shadow:10px 10px 0 #111">В ФИНАЛЕ</div>
+  ${place({shirt:'#2B2B3A',pants:'#2B2B3A',style:'spiky',hair:'#6B3E1F',mouth:'flat',glasses:true,tie:true,arms:'down'},560,830,1.6)}
+  ${tag('Артём Сергеевич','t-black',330,690,52,2)}
+  ${place({shirt:'#9B5DE5',style:'bun',hair:'#8A8A8A',mouth:'yell',arms:'up'},110,1090,1.1)}
+  ${tag('АРТЁМКА, ДОМОЙ!','t-yellow',60,960,44,-5)}
+  <div class="sub">Но мама всё равно кричит: <b>«Артёмка, домой!»</b></div></div>`);
+
+// 6. Обложка 16:9 для длинного ролика
+let row='';['Соня','Ваня','Даша','Артём','Катя','Миша'].forEach((n,i)=>{const girl=i%2==0&&n!='Артём';row+=place({shirt:['#FF5D8F','#3BB273','#9B5DE5','#2F6FE4','#FF9F1C','#2EC4B6'][i],style:n=='Артём'?'cap':girl?(i==2?'braids':'bob'):'spiky',capc:'#FF9F1C',letter:'А',hair:['#E0A030','#6B3E1F','#C0392B','#6B3E1F','#222','#E0A030'][i],mouth:'shock',arms:'up',label:'Я '+n.toUpperCase()},120+i*290,690,1.1)});
+frames.push(`<div class="f h" style="background:#FF9F1C">${rays(960,700,'#FF9F1C','#FFB547',28)}
+  <div class="big abs" style="left:0;right:0;top:60px;font-size:104px;color:#fff;-webkit-text-stroke:9px #111;paint-order:stroke;text-shadow:9px 9px 0 #111">ЧТО БУДЕТ, ЕСЛИ</div>
+  <div class="big abs" style="left:0;right:0;top:190px;font-size:120px;color:#FFD83D;-webkit-text-stroke:9px #111;paint-order:stroke;text-shadow:9px 9px 0 #111">ТЕБЯ ЗОВУТ…</div>
+  ${tag('6 имён','t-red',1480,360,60,8)}
+  ${tag('Твоё имя?','t-white',690,380,64,-2)}
+  ${row}</div>`);
+
+document.getElementById('root').innerHTML=frames.map((f,i)=>`<div id="fr${i}" style="margin:20px;display:inline-block">${f}</div>`).join('');
+</script></body></html>

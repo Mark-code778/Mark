@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Rubik:wght@500;700;800;900&family=Caveat:wght@700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif;color:#111}
+#layer{position:absolute;inset:0;transform-origin:50% 45%}
+.abs,.el,.bgsvg{position:absolute}
+.bgsvg{left:0;top:0}
+.tag{display:inline-block;font-family:Unbounded,sans-serif;font-weight:900;text-transform:uppercase;padding:.28em .6em;border-radius:14px;white-space:nowrap;line-height:1.12;border:6px solid #111;box-shadow:8px 8px 0 #111;text-align:center}
+.tag s{text-decoration-thickness:10px;text-decoration-color:#E5294A}
+.t-black{background:#111;color:#FFD83D}.t-yellow{background:#FFD83D}.t-red{background:#E5294A;color:#fff}.t-white{background:#fff}.t-green{background:#3BD16F}
+.big{font-family:Unbounded,sans-serif;font-weight:900;text-transform:uppercase;text-align:center;line-height:1}
+.badge{width:780px;height:330px;background:#fff;border:9px solid #111;border-radius:34px;box-shadow:14px 14px 0 #111;transform:rotate(-2deg);overflow:hidden}
+.bh{background:#E5294A;color:#fff;font:900 44px Unbounded;text-align:center;padding:18px;border-bottom:9px solid #111}
+.bn{font-size:150px;margin-top:30px}
+.awning{background:repeating-linear-gradient(90deg,#E5294A 0 98px,#fff 98px 196px);border:9px solid #111;border-radius:0 0 40px 40px}
+.sign{background:#fff;border:9px solid #111;border-radius:18px;font:900 54px Unbounded;text-align:center;padding:24px;color:#E5294A;box-shadow:10px 10px 0 #111}
+.hand{font:700 150px Caveat;color:#111;transform:rotate(-8deg);width:420px;text-align:center}
+.cal{width:420px;height:420px;background:#fff;border:9px solid #111;border-radius:30px;box-shadow:12px 12px 0 #111;overflow:hidden}
+.ch{background:#E5294A;color:#fff;font:900 56px Unbounded;text-align:center;padding:22px;border-bottom:9px solid #111}
+.card{width:840px;background:#fff;border:8px solid #111;border-radius:22px;box-shadow:10px 10px 0 #111;font:900 56px Unbounded;padding:34px 20px;text-align:center;white-space:nowrap}
+.card span{color:#E5294A}
+.board{background:#2E6B4A;border:14px solid #8A5A2E;border-radius:10px;box-shadow:0 0 0 7px #111;display:flex;align-items:center;justify-content:center}
+.board div{font:800 120px Rubik;color:#F4F1E6}
+.phone{background:#111;border-radius:80px;padding:26px}
+.scr{background:#EAF1F7;width:100%;height:100%;border-radius:58px;overflow:hidden}
+.ph{background:#fff;padding:60px 40px 26px;border-bottom:3px solid #ddd;display:flex;align-items:center;gap:22px}
+.av{width:84px;height:84px;border-radius:50%;border:5px solid #111;font:900 32px Unbounded;display:flex;align-items:center;justify-content:center}
+.pt{font-weight:800;font-size:42px}.ps{color:#888;font-size:28px}
+.msg{background:#fff;border-radius:30px;padding:22px 32px;font:600 44px Rubik;box-shadow:0 4px 0 #bbb;width:max-content}
+.mn{font-weight:800;font-size:30px}
+.pill{width:480px;text-align:center;background:rgba(0,0,0,.45);color:#fff;border-radius:40px;padding:16px 20px;font:700 32px Rubik}
+.bubble{width:800px;background:#fff;border:9px solid #111;border-radius:40px;box-shadow:12px 12px 0 #111;font:900 50px Unbounded;padding:40px 30px;text-align:center;position:relative}
+.bubble:after{content:"";position:absolute;left:120px;bottom:-60px;border:30px solid transparent;border-top:40px solid #111}
+#prog{position:absolute;top:60px;left:60px;right:60px;display:flex;gap:10px;z-index:5}
+#prog i{flex:1;height:12px;border-radius:6px;background:rgba(0,0,0,.18)}#prog i.on{background:#111}
+.dark #prog i{background:rgba(255,255,255,.2)}.dark #prog i.on{background:#FFD83D}
+#sub{position:absolute;left:60px;right:60px;bottom:140px;text-align:center;font:800 56px Rubik;color:#fff;-webkit-text-stroke:10px #111;paint-order:stroke fill;line-height:1.3;letter-spacing:1px;word-spacing:6px;z-index:5}
+#sub b{color:#FFD83D}
+</style></head><body>
+<div id="stage"><div id="layer"></div><div id="prog"></div><div id="sub"></div></div>
+<script src="data.js"></script><script src="engine.js"></script><script src="scenes.js"></script>
+<script>renderAt(+(new URLSearchParams(location.search).get('t')||0));</script>
+</body></html>

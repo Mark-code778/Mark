@@ -116,10 +116,42 @@ const easeBack = x => { const c = 1.9; x = Math.min(Math.max(x, 0), 1); return 1
 const easeOut = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
 let cur = -1;
 const HL = /диан|дина|дана|даян|динар|диван|богин|охот|рифм|тезк|принцесс|беги|завещ|лассо|мусор|супергеро|средам|выпускн|домашк|сети|финал|хорошо|сделать|слогам|бесполезно|комментар|зовут/;
+// Субтитры: фразы режутся на куски не длиннее SUBMAX символов (≤ 2 строки), время куска — по словам Whisper.
+const SUBMAX = window.SUBMAX || 40;
+function buildSubs() {
+  const out = [];
+  SEGS.forEach(([s0, s1, text], si) => {
+    text = String(text);
+    const toks = text.split(' ');
+    const chunks = []; let curC = [];
+    if (text.includes('|')) { text.split('|').forEach(p => chunks.push(p.trim().split(' '))); text = text.replace(/\|/g, ' '); }
+    else toks.forEach((w, i) => {
+      const len = [...curC, w].join(' ').length;
+      if (curC.length && len > SUBMAX) { chunks.push(curC); curC = []; }
+      curC.push(w);
+      const rest = toks.slice(i + 1).join(' ').length;
+      if (/[,.?!:—»]$/.test(w) && curC.join(' ').length >= 14 && rest >= 8 && rest + curC.join(' ').length + 1 > SUBMAX) { chunks.push(curC); curC = []; }
+    });
+    if (curC.length) chunks.push(curC);
+    const ws = WORDS.filter(x => x.s >= s0 - 0.05 && x.s < s1);
+    const total = text.length; let pos = 0;
+    chunks.forEach((c, k) => {
+      const frac = pos / total;
+      let st = s0;
+      if (k > 0 && ws.length) { const wi = Math.min(ws.length - 1, Math.round(frac * ws.length)); st = ws[wi].s; }
+      out.push({ s: st, txt: c.join(' ') });
+      pos += c.join(' ').length + 1;
+    });
+    out[out.length - 1].segEnd = s1;
+  });
+  out.forEach((c, i) => { c.e = i + 1 < out.length ? Math.min(out[i + 1].s, (c.segEnd || 1e9) + 0.25) : c.segEnd + 0.25; if (c.segEnd === undefined) c.e = out[i + 1].s; });
+  return out;
+}
+window.SUBS = buildSubs();
 function subFor(t) {
-  const s = SEGS.find(s => t >= s[0] - 0.05 && t <= s[1] + 0.25);
-  if (!s) return '';
-  return s[2].split(' ').map(w => HL.test(norm(w)) ? `<b>${w}</b>` : w).join(' ');
+  const c = SUBS.find(c => t >= c.s - 0.05 && t < c.e);
+  if (!c) return '';
+  return c.txt.split(' ').map(w => HL.test(norm(w)) ? `<b>${w}</b>` : w).join(' ');
 }
 window.renderAt = function (t) {
   const i = SCENES.findIndex(s => t >= s.t0 && t < s.t1);
